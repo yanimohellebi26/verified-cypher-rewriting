@@ -1,0 +1,31 @@
+﻿rows returned: 1; total db hits: 72943004
+ProduceResults  rows=1 dbHits=0 est=1.0  count
+  EagerAggregation  rows=1 dbHits=0 est=1.0  count(*) AS count
+    SemiApply  rows=718 dbHits=0 est=0.0  
+      SemiApply  rows=15577 dbHits=0 est=0.0  
+        Filter  rows=1136273 dbHits=1142333 est=0.0  id(b) < id(c) AND c:Person
+          Expand(All)  rows=10881720 dbHits=12347820 est=0.1  (anon_7)<-[anon_8:IS_LOCATED_IN]-(c)
+            Filter  rows=720380 dbHits=720380 est=0.0  anon_7:City
+              Expand(All)  rows=720380 dbHits=731240 est=0.0  (country)<-[anon_6:IS_PART_OF]-(anon_7)
+                SemiApply  rows=3620 dbHits=0 est=0.0  
+                  Filter  rows=1110795 dbHits=0 est=2580.6  id(a) < id(b)
+                    NodeHashJoin  rows=2223081 dbHits=0 est=8602.1  country
+                      Filter  rows=1491 dbHits=3006 est=92.7  a:Person
+                        Expand(All)  rows=3006 dbHits=3411 est=150.2  (anon_1)<-[anon_2:IS_LOCATED_IN]-(a)
+                          Filter  rows=199 dbHits=199 est=12.1  anon_1:City
+                            Expand(All)  rows=199 dbHits=202 est=12.1  (country)<-[anon_0:IS_PART_OF]-(anon_1)
+                              NodeIndexSeek  rows=1 dbHits=2 est=1.0  RANGE INDEX country:Country(name) WHERE name = $country
+                      Filter  rows=1491 dbHits=3006 est=150.2  b:Person
+                        Expand(All)  rows=3006 dbHits=3411 est=150.2  (anon_4)<-[anon_5:IS_LOCATED_IN]-(b)
+                          Filter  rows=199 dbHits=199 est=12.1  anon_4:City
+                            Expand(All)  rows=199 dbHits=202 est=12.1  (country)<-[anon_3:IS_PART_OF]-(anon_4)
+                              NodeIndexSeek  rows=1 dbHits=2 est=1.0  RANGE INDEX country:Country(name) WHERE name = $country
+                  Filter  rows=0 dbHits=14859 est=0.1  (cache[ab.creationDate] >= RuntimeConstant(datetime($startDate)) AND cache[ab.creationDate] <= RuntimeConstant(datetime($endDate)))
+                    Expand(Into)  rows=14857 dbHits=24173042 est=8.4  (a)-[ab:KNOWS]-(b)
+                      Argument  rows=1110795 dbHits=0 est=2580.6  a, b
+        Filter  rows=0 dbHits=39358 est=0.0  (cache[bc.creationDate] >= RuntimeConstant(datetime($startDate)) AND cache[bc.creationDate] <= RuntimeConstant(datetime($endDate)))
+          Expand(Into)  rows=39356 dbHits=33044347 est=0.0  (b)-[bc:KNOWS]-(c)
+            Argument  rows=1136273 dbHits=0 est=0.0  b, c
+      Filter  rows=0 dbHits=1206 est=0.0  (cache[ca.creationDate] >= RuntimeConstant(datetime($startDate)) AND cache[ca.creationDate] <= RuntimeConstant(datetime($endDate)))
+        Expand(Into)  rows=1204 dbHits=714779 est=0.0  (c)-[ca:KNOWS]-(a)
+          Argument  rows=15577 dbHits=0 est=0.0  c, a

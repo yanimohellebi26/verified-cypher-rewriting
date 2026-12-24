@@ -1,0 +1,42 @@
+﻿rows returned: 91; total db hits: 6365320
+ProduceResults  rows=91 dbHits=0 est=5.5  `person.id`, score, friendsScore
+  Top  rows=91 dbHits=0 est=5.5  `score + friendsScore` DESC, `person.id` ASC LIMIT 100
+    Projection  rows=91 dbHits=0 est=5.5  score + friendsScore AS `score + friendsScore`
+      EagerAggregation  rows=91 dbHits=4483 est=5.5  person.id AS `person.id`, score, sum(friendScore) AS friendsScore
+        Projection  rows=4483 dbHits=0 est=30.8  anon_24 * $autoint_1 + anon_25 AS friendScore
+          Apply  rows=4483 dbHits=0 est=30.8  
+            Apply  rows=4483 dbHits=0 est=30.8  
+              OptionalExpand(All)  rows=4483 dbHits=5089 est=30.8  (person)-[anon_8:KNOWS]-(friend)
+                Projection  rows=91 dbHits=0 est=30.8  anon_22 * $autoint_0 + anon_23 AS score
+                  Apply  rows=91 dbHits=0 est=30.8  
+                    Apply  rows=91 dbHits=0 est=30.8  
+                      Distinct  rows=91 dbHits=0 est=30.8  tag, person
+                        Unwind  rows=98 dbHits=0 est=32.4  persons AS person
+                          Projection  rows=1 dbHits=0 est=3.2  anon_20 + anon_21 AS persons
+                            EagerAggregation  rows=1 dbHits=0 est=3.2  interestedPersons AS anon_20, tag, interestedPersons, collect(person) AS anon_21
+                              Apply  rows=7 dbHits=0 est=10.5  
+                                EagerAggregation  rows=1 dbHits=0 est=3.8  tag, collect(person) AS interestedPersons
+                                  OptionalExpand(All)  rows=91 dbHits=185 est=14.8  (tag)<-[interest:HAS_INTEREST]-(person) WHERE person:Person
+                                    NodeIndexSeek  rows=1 dbHits=2 est=1.0  RANGE INDEX tag:Tag(name) WHERE name = $tag
+                                Optional  rows=7 dbHits=0 est=10.5  tag, interestedPersons
+                                  Filter  rows=7 dbHits=7 est=10.5  person:Person
+                                    Expand(All)  rows=7 dbHits=77 est=10.5  (message)-[anon_5:HAS_CREATOR]->(person)
+                                      Filter  rows=7 dbHits=2762 est=10.5  (cache[message.creationDate] > $startDate AND cache[message.creationDate] < $endDate) AND message:Message
+                                        Expand(All)  rows=2753 dbHits=2757 est=779.3  (tag)<-[anon_4:HAS_TAG]-(message)
+                                          Argument  rows=1 dbHits=0 est=3.8  tag, interestedPersons
+                      EagerAggregation  rows=91 dbHits=0 est=30.8  count(*) AS anon_22
+                        Expand(Into)  rows=91 dbHits=2853 est=0.0  (tag)<-[interest:HAS_INTEREST]-(person)
+                          Argument  rows=91 dbHits=0 est=30.8  tag, person
+                    EagerAggregation  rows=91 dbHits=0 est=30.8  count(*) AS anon_23
+                      Expand(Into)  rows=7 dbHits=574 est=0.0  (tag)<-[anon_6:HAS_TAG]-(message)
+                        Filter  rows=62 dbHits=33238 est=0.4  (cache[message.creationDate] > $startDate AND cache[message.creationDate] < $endDate) AND message:Message
+                          Expand(All)  rows=33176 dbHits=34118 est=29.4  (person)<-[anon_7:HAS_CREATOR]-(message)
+                            Argument  rows=91 dbHits=0 est=30.8  person, tag
+              EagerAggregation  rows=4483 dbHits=0 est=30.8  count(*) AS anon_24
+                Expand(Into)  rows=610 dbHits=145638 est=0.0  (tag)<-[interest:HAS_INTEREST]-(friend)
+                  Argument  rows=4483 dbHits=0 est=30.8  tag, friend
+            EagerAggregation  rows=4483 dbHits=0 est=30.8  count(*) AS anon_25
+              Expand(Into)  rows=58 dbHits=56502 est=0.0  (tag)<-[anon_9:HAS_TAG]-(message)
+                Filter  rows=5968 dbHits=3020033 est=0.4  (cache[message.creationDate] > $startDate AND cache[message.creationDate] < $endDate) AND message:Message
+                  Expand(All)  rows=3014065 dbHits=3057002 est=29.4  (friend)<-[anon_10:HAS_CREATOR]-(message)
+                    Argument  rows=4483 dbHits=0 est=30.8  friend, tag

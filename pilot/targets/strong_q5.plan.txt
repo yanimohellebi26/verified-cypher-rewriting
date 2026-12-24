@@ -1,0 +1,20 @@
+﻿rows returned: 100; total db hits: 11843
+ProduceResults  rows=100 dbHits=0 est=13.5  `person.id`, replyCount, likeCount, messageCount, score
+  Top  rows=100 dbHits=0 est=13.5  score DESC, `person.id` ASC LIMIT 100
+    Projection  rows=246 dbHits=246 est=13.5  (messageCount + replyCount * $autoint_0) + likeCount * $autoint_1 AS score, person.id AS `person.id`
+      EagerAggregation  rows=246 dbHits=0 est=13.5  person, count(message) AS messageCount, sum(likes) AS likeCount, sum(replies) AS replyCount
+        Apply  rows=264 dbHits=0 est=182.1  
+          Apply  rows=264 dbHits=0 est=182.1  
+            Filter  rows=264 dbHits=264 est=182.1  person:Person
+              Expand(All)  rows=264 dbHits=3070 est=182.1  (message)-[anon_2:HAS_CREATOR]->(person)
+                Filter  rows=264 dbHits=264 est=182.1  message:Message
+                  Expand(All)  rows=264 dbHits=267 est=202.5  (anon_0)<-[anon_1:HAS_TAG]-(message)
+                    NodeIndexSeek  rows=1 dbHits=2 est=1.0  RANGE INDEX anon_0:Tag(name) WHERE name = $tag
+            EagerAggregation  rows=264 dbHits=0 est=182.1  count(*) AS likes
+              Filter  rows=595 dbHits=595 est=119.1  anon_4:Person
+                Expand(All)  rows=595 dbHits=3565 est=119.1  (message)<-[anon_3:LIKES]-(anon_4)
+                  Argument  rows=264 dbHits=0 est=182.1  message
+          EagerAggregation  rows=264 dbHits=0 est=182.1  count(*) AS replies
+            Filter  rows=508 dbHits=508 est=110.7  anon_6:Comment
+              Expand(All)  rows=508 dbHits=3062 est=110.7  (message)<-[anon_5:REPLY_OF]-(anon_6)
+                Argument  rows=264 dbHits=0 est=182.1  message

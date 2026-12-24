@@ -1,0 +1,290 @@
+{
+ "1": {
+  "params": [
+   [
+    "datetime",
+    "DateTime"
+   ]
+  ],
+  "ncols": 7,
+  "limit": "n/a",
+  "sort": [
+   "year desc",
+   "isComment asc",
+   "lengthCategory asc"
+  ]
+ },
+ "2": {
+  "params": [
+   [
+    "date",
+    "Date"
+   ],
+   [
+    "tagClass",
+    "Long String"
+   ]
+  ],
+  "ncols": 4,
+  "limit": 100,
+  "sort": [
+   "diff desc",
+   "tag.name asc"
+  ]
+ },
+ "3": {
+  "params": [
+   [
+    "tagClass",
+    "Long String"
+   ],
+   [
+    "country",
+    "Long String"
+   ]
+  ],
+  "ncols": 5,
+  "limit": 20,
+  "sort": [
+   "messageCount desc",
+   "forum.id asc"
+  ]
+ },
+ "4": {
+  "params": [
+   [
+    "date",
+    "Date"
+   ]
+  ],
+  "ncols": 5,
+  "limit": 100,
+  "sort": [
+   "messageCount desc",
+   "person.id asc"
+  ]
+ },
+ "5": {
+  "params": [
+   [
+    "tag",
+    "Long String"
+   ]
+  ],
+  "ncols": 5,
+  "limit": 100,
+  "sort": [
+   "score desc",
+   "person.id asc"
+  ]
+ },
+ "6": {
+  "params": [
+   [
+    "tag",
+    "Long String"
+   ]
+  ],
+  "ncols": 2,
+  "limit": 100,
+  "sort": [
+   "authorityScore desc",
+   "person1.id asc"
+  ]
+ },
+ "7": {
+  "params": [
+   [
+    "tag",
+    "Long String"
+   ]
+  ],
+  "ncols": 2,
+  "limit": 100,
+  "sort": [
+   "count desc",
+   "relatedTag.name asc"
+  ]
+ },
+ "8": {
+  "params": [
+   [
+    "tag",
+    "Long String"
+   ],
+   [
+    "startDate",
+    "Date"
+   ],
+   [
+    "endDate",
+    "Date"
+   ]
+  ],
+  "ncols": 3,
+  "limit": 100,
+  "sort": [
+   "score + friendsScore desc",
+   "person.id asc"
+  ]
+ },
+ "9": {
+  "params": [
+   [
+    "startDate",
+    "Date"
+   ],
+   [
+    "endDate",
+    "Date"
+   ]
+  ],
+  "ncols": 5,
+  "limit": 100,
+  "sort": [
+   "messageCount desc",
+   "person.id asc"
+  ]
+ },
+ "11": {
+  "params": [
+   [
+    "country",
+    "Long String"
+   ],
+   [
+    "startDate",
+    "Date"
+   ],
+   [
+    "endDate",
+    "Date"
+   ]
+  ],
+  "ncols": 1,
+  "limit": "n/a",
+  "sort": []
+ },
+ "12": {
+  "params": [
+   [
+    "startDate",
+    "Date"
+   ],
+   [
+    "lengthThreshold",
+    "32-bit Integer"
+   ],
+   [
+    "languages",
+    "\\{String\\}"
+   ]
+  ],
+  "ncols": 2,
+  "limit": "n/a",
+  "sort": [
+   "personCount desc",
+   "messageCount desc"
+  ]
+ },
+ "13": {
+  "params": [
+   [
+    "country",
+    "Long String"
+   ],
+   [
+    "endDate",
+    "Date"
+   ]
+  ],
+  "ncols": 4,
+  "limit": 100,
+  "sort": [
+   "zombieScore desc",
+   "zombie.id asc"
+  ]
+ },
+ "14": {
+  "params": [
+   [
+    "country1",
+    "Long String"
+   ],
+   [
+    "country2",
+    "Long String"
+   ]
+  ],
+  "ncols": 4,
+  "limit": 100,
+  "sort": [
+   "score desc",
+   "person1.id asc",
+   "person2.id asc"
+  ]
+ },
+ "16": {
+  "params": [
+   [
+    "tagA",
+    "Long String"
+   ],
+   [
+    "dateA",
+    "Date"
+   ],
+   [
+    "tagB",
+    "Long String"
+   ],
+   [
+    "dateB",
+    "Date"
+   ],
+   [
+    "maxKnowsLimit",
+    "32-bit Integer"
+   ]
+  ],
+  "ncols": 3,
+  "limit": 20,
+  "sort": [
+   "messageCountA + \\mbox{messageCountB} desc",
+   "person.id asc"
+  ]
+ },
+ "17": {
+  "params": [
+   [
+    "tag",
+    "Long String"
+   ],
+   [
+    "delta",
+    "32-bit Integer"
+   ]
+  ],
+  "ncols": 2,
+  "limit": 10,
+  "sort": [
+   "messageCount desc",
+   "person1.id asc"
+  ]
+ },
+ "18": {
+  "params": [
+   [
+    "tag",
+    "Long String"
+   ]
+  ],
+  "ncols": 3,
+  "limit": 20,
+  "sort": [
+   "mutualFriendCount desc",
+   "person1.id asc",
+   "person2.id asc"
+  ]
+ }
+}

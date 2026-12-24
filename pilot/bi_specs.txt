@@ -1,0 +1,209 @@
+### Q1: Posting summary
+Given a `$datetime`, find all *Messages* created before that moment.
+Group them by a 3-level grouping\:
+
+1. by year of creation
+2. for each year, group into *Message* types: is *Comment* or not
+3. for each year-type group, split into four groups based on length of their content
+    * `0`: $0 \leq \text{length} < 40$ (short)
+    * `1`: $40 \leq \text{length} < 80$ (one liner)
+    * `2`: $80 \leq \text{length} < 160$ (tweet)
+    * `3`: $160 \leq \text{length}$ (long)
+Parameters: $datetime (DateTime)
+Return columns, in this order: year (32-bit Integer); isComment (Boolean, meta); lengthCategory (32-bit Integer, calculated); messageCount (64-bit Integer, aggregated); averageMessageLength (32-bit Float, aggregated); sumMessageLength (64-bit Integer, aggregated); percentageOfMessages (32-bit Float, aggregated)
+Sort: year desc; isComment asc; lengthCategory asc
+Limit: n/a
+
+### Q2: Tag evolution
+Find the *Tags* under a given `$tagClass` that were used in *Messages* during in the 100-day time window starting at `$date` and compare it with the 100-day time window that follows.
+For the *Tags* and for both time windows, compute the count of *Messages*.
+Parameters: $date (Date); $tagClass (Long String)
+Return columns, in this order: tag.name (Long String); countWindow1 (32-bit Integer, aggregated); countWindow2 (32-bit Integer, aggregated); diff (32-bit Integer, aggregated)
+Sort: diff desc; tag.name asc
+Limit: 100
+
+### Q3: Popular topics in a country
+Given a `$tagClass` and a `$country`, find all the *Forums* created in the given `$country`, containing at least one *Message* with *Tags* belonging directly to the given `$tagClass`, and count the *Messages* by the *Forum* which contains them.
+
+The location of a *Forum* is identified by the location of the *Forum*'s moderator.
+Parameters: $tagClass (Long String); $country (Long String)
+Return columns, in this order: forum.id (ID); forum.title (Long String); forum.creationDate (DateTime); person.id (ID); messageCount (32-bit Integer, aggregated)
+Sort: messageCount desc; forum.id asc
+Limit: 20
+
+### Q4: Top message creators by country
+Find the most popular *Forums* by *Country*, where the popularity of a *Forum*
+is measured by the number of members that *Forum* has from a given *Country* and
+the *Forum* was created after a given `$date`.
+
+Calculate the top 100 most popular *Forums*.
+If a *Forum* is popular in multiple countries, it should only be calculated once with its largest membership.
+In case of a tie, the *Forum* with the smaller id value should be selected.
+
+For each member *Person* of the 100 most popular *Forums*, count the number of *Messages* (`messageCount`) they made in any of those (most popular) *Forums*. Also include those member *Persons* who have not posted any *Messages* (have a `messageCount` of 0).
+Parameters: $date (Date)
+Return columns, in this order: person.id (ID); person.firstName (String); person.lastName (String); person.creationDate (DateTime); messageCount (32-bit Integer, aggregated)
+Sort: messageCount desc; person.id asc
+Limit: 100
+
+### Q5: Most active posters of a given topic
+Get each *Person* (`person`) who has created a *Message* (`message`) with a given `$tag` (direct relation, not transitive). Considering only these *Messages*, for each *Person*\ node:
+
+* Count its *Messages* (`messageCount`).
+* Count *likes* (`likeCount`) to its *Messages*.
+* Count *Comments* (`replyCount`) in reply to its *Messages*.
+
+The `score` is calculated according to the following formula: $1 \times \texttt{messageCount} + 2 \times \texttt{replyCount} + 10 \times \texttt{likeCount}$.
+Parameters: $tag (Long String)
+Return columns, in this order: person.id (ID); replyCount (32-bit Integer, aggregated); likeCount (32-bit Integer, aggregated); messageCount (32-bit Integer, aggregated); score (32-bit Integer, aggregated)
+Sort: score desc; person.id asc
+Limit: 100
+
+### Q6: Most authoritative users on a given topic
+Given a `$tag`, find all *Persons* (`person1`) that ever created a *Message* with the `$tag`.
+For each of these *Persons* (`person1`) compute their "authority score" as follows\:
+
+* The "authority score" is the sum of "popularity scores" of the *Persons* (`person2`) that liked any of that *Person*'s *Messages* with the given `$tag` (same criterion as for `message1`).
+* A *Person*'s (`person2`) "popularity score" is defined as the total number of likes (by any *Person* `person3`) on any of their *Messages* (`message2`).
+Parameters: $tag (Long String)
+Return columns, in this order: person1.id (ID); authorityScore (32-bit Integer, aggregated)
+Sort: authorityScore desc; person1.id asc
+Limit: 100
+
+### Q7: Related topics
+Find all *Messages* that have a given `$tag`.
+Find the related *Tags* attached to (direct) reply *Comments* of these *Messages*, but only of those reply *Comments* that do not have the given `$tag`.
+
+Group the related *Tags* by name, and get the count of replies in each group.
+Parameters: $tag (Long String)
+Return columns, in this order: relatedTag.name (Long String); count (32-bit Integer, aggregated)
+Sort: count desc; relatedTag.name asc
+Limit: 100
+
+### Q8: Central person for a tag
+Given a `$tag`, find all *Persons* that are interested in the `$tag` and/or have written a *Message* (*Post* or *Comment*) with a `creationDate` after a given `$startDate` and that has a given `$tag`. For each *Person*, compute the `score` as the sum of the following two aspects\:
+
+* 100, if the *Person* has this `$tag` as their interest, or 0 otherwise
+* number of *Messages* by this *Person* with the given `$tag`
+
+Also, for each *Person*, compute the sum of the score of the *Person*'s friends (`friendsScore`).
+Parameters: $tag (Long String); $startDate (Date); $endDate (Date)
+Return columns, in this order: person.id (ID); score (32-bit Integer, aggregated); friendsScore (32-bit Integer, aggregated)
+Sort: score + friendsScore desc; person.id asc
+Limit: 100
+
+### Q9: Top thread initiators
+For each *Person*, count the number of *Posts* they created in the time interval `[$startDate, $endDate]` (equivalent to the number of threads they initiated) and the number of *Messages* in each of their (transitive) reply trees, including the root *Post* of each tree. When calculating *Message* counts only consider *Messages* created within the given time interval.
+
+Return each *Person*, number of *Posts* they created, and the count of all *Messages* that appeared in the reply trees (including the *Post* at the root of tree).
+Parameters: $startDate (Date); $endDate (Date)
+Return columns, in this order: person.id (ID); person.firstName (String); person.lastName (String); threadCount (32-bit Integer, aggregated); messageCount (32-bit Integer, aggregated)
+Sort: messageCount desc; person.id asc
+Limit: 100
+
+### Q11: Friend triangles
+For a given `$country`, count all the distinct triples of *Persons* such that:
+
+* `personA` is friend of `personB`,
+* `personB` is friend of `personC`,
+* `personC` is friend of `personA`,
+
+and these friendships were created in the range `[$startDate, $endDate]`.
+
+Distinct means that given a triple $t_1$ in the result set $R$ of all qualified triples, there is no triple $t_2$ in $R$ such that $t_1$ and $t_2$ have the same set of elements.
+Parameters: $country (Long String); $startDate (Date); $endDate (Date)
+Return columns, in this order: count (64-bit Integer, aggregated)
+Sort: none
+Limit: n/a
+
+### Q12: How many persons have a given number of messages
+For each *Person*, count the number of *Messages* they made (`messageCount`). Only count *Messages* with the following attributes:
+
+* Its `content` is not empty (and consequently, the `imageFile` attribute is empty for *Posts*).
+* Its `creationDate` is after `$startDate` (exclusive, equality is not allowed).
+* Its `length` is below the `$lengthThreshold` (exclusive, equality is not allowed).
+* It is written in any of the given `$languages`.
+
+    * The language of a *Post* is defined by its `language` attribute.
+    * The language of a *Comment* is that of the *Post* that initiates the thread where the *Comment* replies to.
+
+    The *Post* and *Comments* in the reply tree's path (from the *Message* to the *Post*) do not have to satisfy the constraints for `content`, `length`, and `creationDate`.
+
+For each `messageCount` value, count the number of *Persons* with exactly `messageCount` *Messages* (with the required attributes).
+Parameters: $startDate (Date); $lengthThreshold (32-bit Integer); $languages (\{String\})
+Return columns, in this order: messageCount (32-bit Integer, aggregated); personCount (32-bit Integer, aggregated)
+Sort: personCount desc; messageCount desc
+Limit: n/a
+
+### Q13: Zombies in a country
+Find zombies within the given `$country`, and return their zombie scores. A `zombie` is a *Person* created before the given `$endDate`, which has created an average of `[0, 1)` *Messages* per month, during the time range between profile's `creationDate` and the given `$endDate`. The number of months spans the time range from the `creationDate` of the profile to the `$endDate` with partial months on both end counting as one month (e.g. a `creationDate` of Jan 31 and an `$endDate` of Mar 1 result in 3 months).
+
+For each `zombie`, calculate the following\:
+
+* `zombieLikeCount`: the number of *likes* received from other zombies.
+* `totalLikeCount`: the total number of *likes* received.
+* `zombieScore`: `zombieLikeCount` / `totalLikeCount`. If the value of `totalLikeCount` is 0, the `zombieScore` of the `zombie` should be 0.0.
+
+For both `zombieLikeCount` and `totalLikeCount`, only consider *likes* received from profiles that were created before the given `$endDate`.
+Parameters: $country (Long String); $endDate (Date)
+Return columns, in this order: zombie.id (ID); zombieLikeCount (32-bit Integer, aggregated); totalLikeCount (32-bit Integer, aggregated); zombieScore (32-bit Float, aggregated)
+Sort: zombieScore desc; zombie.id asc
+Limit: 100
+
+### Q14: International dialog
+Consider all pairs of people `(person1, person2)` such that
+(1) they know each other,
+(2) one is located in a *City* of `$country1`, and
+(3) the other is located in a *City* of `$country2`. For each *City* of `$country1`, return the highest scoring pair.
+If there are multiple top-scoring pairs in a city, return the pair with the lowest (`person1.id`, `person2.id`) using a lexicographical ordering.
+
+The score of a pair is defined as the sum of the subscores awarded for the following kinds of interaction. The initial value is `score = 0`.
+
+1. `person1` has created a reply *Comment* to at least one *Message* by `person2`\: `score += 4`
+2. `person1` has created at least one *Message* that `person2` has created a reply to\: `score += 1`
+3. `person1` liked at least one *Message* by `person2`\: `score += 10`
+4. `person1` has created at least one *Message* that was liked by `person2`\: `score += 1`
+
+Consequently, the maximum score a pair can obtain is\: `4 + 1 + 10 + 1 = 16`.
+Parameters: $country1 (Long String); $country2 (Long String)
+Return columns, in this order: person1.id (ID); person2.id (ID); city1.name (Long String); score (32-bit Integer, calculated)
+Sort: score desc; person1.id asc; person2.id asc
+Limit: 100
+
+### Q16: Fake news detection
+Given two *Tag*/date pairs (`$tagA`/`$dateA` and `$tagB`/`$dateB`), for each pair `$tagX`/`$dateX`:
+
+* Create an induced subgraph between *Persons* where for each pair of *Persons* `person1`/`person2`, both have created a *Message* on the day of `$dateX` with *Tag* `$tagX`.
+* In the induced subgraph, only keep pairs of *Persons* who have at most `maxKnowsLimit` friends (in the induced subgraph).
+* For these *Persons*, count the number of *Messages* created on `$dateX` with *Tag* `$tagX`.
+
+Return *Persons* who had at least one *Messages* for both `$tagA`/`$dateA` and `$tagB`/`$dateB` ranked by their total number of *Messages* (descending).
+Parameters: $tagA (Long String); $dateA (Date); $tagB (Long String); $dateB (Date); $maxKnowsLimit (32-bit Integer)
+Return columns, in this order: person.id (ID); messageCountA (32-bit Integer, aggregated); messageCountB (32-bit Integer, aggregated)
+Sort: messageCountA + \mbox{messageCountB} desc; person.id asc
+Limit: 20
+
+### Q17: Information propagation analysis
+This query aims to identify instances of "information propagation" when a *Person* (`person1`) submits a *Message* (`message1`) with a given `$tag` to a *Forum* (`forum1`).
+This is read by other members of `forum1`, *Persons* `person2` and `person3` (who must be different *Persons*).
+Some time later (specified by the `$delta` parameter), these persons have a discussion with the same `$tag` in a different *Forum* (`forum2`) where `person1` is not a member.
+The discussion consists of a *Message* (`message2`) by `person2` and a direct reply *Comment* (`comment`) by `person3`.
+
+Return IDs of `person1` with the number of interactions their *Messages* (might have) caused.
+Parameters: $tag (Long String); $delta (32-bit Integer)
+Return columns, in this order: person1.id (ID); messageCount (32-bit Integer, aggregated)
+Sort: messageCount desc; person1.id asc
+Limit: 10
+
+### Q18: Friend recommendation
+For a given `$tag`, for each `person1` interested in `$tag`, recommend new friends (`person2`) who
+
+* do not yet know `person1`
+* have at least one mutual friend with `person1`
+* are also interested in `$tag`.
+
+Rank *Persons* `person2` based on the number of mutual friends with `person1`.
+Parameters: $tag (Long String)
+Return columns, in this order: person1.id (ID); person2.id (ID); mutualFriendCount (32-bit Integer, aggregated)
+Sort: mutualFriendCount desc; person1.id asc; person2.id asc
+Limit: 20

@@ -1,0 +1,25 @@
+﻿rows returned: 27; total db hits: 297978318
+ProduceResults  rows=27 dbHits=0 est=12.1  `person1.id`, `person2.id`, `city1.name`, score
+  Projection  rows=27 dbHits=27 est=12.1  city1.name AS `city1.name`
+    Top  rows=27 dbHits=0 est=12.1  score DESC, `person1.id` ASC, `person2.id` ASC LIMIT 100
+      Projection  rows=27 dbHits=0 est=12.1  cache[person1.id] AS `person1.id`, cache[person2.id] AS `person2.id`
+        Apply  rows=27 dbHits=0 est=12.1  
+          Filter  rows=39 dbHits=39 est=12.1  city1:City
+            Expand(All)  rows=39 dbHits=42 est=12.1  (anon_0)<-[anon_1:IS_PART_OF]-(city1)
+              NodeIndexSeek  rows=1 dbHits=2 est=1.0  RANGE INDEX anon_0:Country(name) WHERE name = $country1
+          Limit  rows=27 dbHits=0 est=12.1  1
+            NodeHashJoin  rows=27 dbHits=0 est=12.1  anon_5
+              Filter  rows=312 dbHits=312 est=146.4  anon_5:City
+                Expand(All)  rows=312 dbHits=429 est=146.4  (anon_7)<-[anon_6:IS_PART_OF]-(anon_5)
+                  NodeIndexSeek  rows=39 dbHits=78 est=12.1  RANGE INDEX anon_7:Country(name) WHERE name = $country2
+              Filter  rows=4841 dbHits=0 est=1356.6  NOT anon_4 = anon_2
+                Expand(All)  rows=4841 dbHits=19405 est=1356.6  (person2)-[anon_4:IS_LOCATED_IN]->(anon_5)
+                  Sort  rows=4841 dbHits=0 est=1356.6  score DESC, `person1.id` ASC, `person2.id` ASC
+                    Projection  rows=11659 dbHits=23318 est=3117.4  cache[person1.id] AS `person1.id`, cache[person2.id] AS `person2.id`
+                      Projection  rows=11659 dbHits=297907660 est=3117.4  ((CASE   WHEN EXISTS { MATCH (person1)<-[`anon_8`:HAS_CREATOR]-(`anon_9`)-[`anon_10`:REPLY_OF]->(`anon_11`)-[`anon_12`:HAS_CREATOR]->(person2)   WHERE
+                        Filter  rows=11659 dbHits=11659 est=3117.4  person2:Person
+                          Expand(All)  rows=11659 dbHits=13765 est=3117.4  (person1)-[anon_3:KNOWS]-(person2)
+                            CacheProperties  rows=318 dbHits=318 est=92.7  person1.id
+                              Filter  rows=318 dbHits=593 est=92.7  person1:Person
+                                Expand(All)  rows=593 dbHits=671 est=150.2  (city1)<-[anon_2:IS_LOCATED_IN]-(person1)
+                                  Argument  rows=39 dbHits=0 est=12.1  city1

@@ -1,0 +1,37 @@
+﻿rows returned: 91; total db hits: 26492741
+ProduceResults  rows=91 dbHits=0 est=2.0  `person.id`, score, friendsScore
+  Top  rows=91 dbHits=0 est=2.0  `score + friendsScore` DESC, `person.id` ASC LIMIT 100
+    Projection  rows=91 dbHits=0 est=2.0  score + friendsScore AS `score + friendsScore`
+      Projection  rows=91 dbHits=91 est=2.0  person.id AS `person.id`
+        EagerAggregation  rows=91 dbHits=26406520 est=2.0  person, score, sum(CASE   WHEN friend IS NULL THEN $autoint_2   ELSE CASE   WHEN EXISTS { MATCH (friend)-[`anon_7`:HAS_INTEREST]->(`anon_8`)   WHERE `
+          OptionalExpand(All)  rows=4483 dbHits=9567 est=4.0  (person)-[anon_6:KNOWS]-(friend) WHERE friend:Person
+            Projection  rows=91 dbHits=0 est=4.0  CASE   WHEN interested THEN $autoint_0   ELSE $autoint_1 END + authoredCount AS score
+              EagerAggregation  rows=91 dbHits=0 est=4.0  person, interested, count(DISTINCT m) AS authoredCount
+                Apply  rows=93 dbHits=0 est=15.8  
+                  Distinct  rows=91 dbHits=0 est=15.8  person, tag, interested
+                    LetSemiApply  rows=91 dbHits=0 est=16.7  interested
+                      Apply  rows=91 dbHits=0 est=16.7  
+                        NodeIndexSeek  rows=1 dbHits=2 est=1.0  RANGE INDEX tag:Tag(name) WHERE name = $tag
+                        Distinct  rows=91 dbHits=0 est=16.7  person, tag
+                          Union  rows=98 dbHits=0 est=17.5  
+                            Projection  rows=91 dbHits=0 est=14.8  person
+                              Projection  rows=91 dbHits=0 est=14.8  p AS person
+                                Filter  rows=91 dbHits=91 est=14.8  p:Person
+                                  Expand(All)  rows=91 dbHits=94 est=14.8  (tag)<-[anon_0:HAS_INTEREST]-(p)
+                                    Argument  rows=1 dbHits=0 est=1.0  tag
+                            Projection  rows=7 dbHits=0 est=2.7  person
+                              Projection  rows=7 dbHits=0 est=2.7  p AS person
+                                Filter  rows=7 dbHits=7 est=2.7  p:Person
+                                  Expand(All)  rows=7 dbHits=77 est=2.7  (m)-[anon_2:HAS_CREATOR]->(p)
+                                    Filter  rows=7 dbHits=2764 est=2.7  (cache[m.creationDate] > RuntimeConstant(datetime($startDate)) AND cache[m.creationDate] < RuntimeConstant(datetime($endDate))) AND m:Message
+                                      Expand(All)  rows=2753 dbHits=2757 est=202.5  (tag)<-[anon_1:HAS_TAG]-(m)
+                                        Argument  rows=1 dbHits=0 est=1.0  tag
+                      Expand(Into)  rows=0 dbHits=2828 est=0.0  (person)-[anon_3:HAS_INTEREST]->(tag)
+                        Argument  rows=91 dbHits=0 est=16.7  tag, person
+                  Optional  rows=93 dbHits=0 est=15.8  person, tag, interested
+                    SemiApply  rows=7 dbHits=0 est=0.0  
+                      Filter  rows=62 dbHits=33240 est=0.2  (cache[m.creationDate] > RuntimeConstant(datetime($startDate)) AND cache[m.creationDate] < RuntimeConstant(datetime($endDate))) AND m:Message
+                        Expand(All)  rows=33176 dbHits=34118 est=15.1  (person)<-[anon_4:HAS_CREATOR]-(m)
+                          Argument  rows=91 dbHits=0 est=15.8  person, tag, interested
+                      Expand(Into)  rows=0 dbHits=585 est=0.0  (m)-[anon_5:HAS_TAG]->(tag)
+                        Argument  rows=62 dbHits=0 est=0.2  m, tag, person, interested

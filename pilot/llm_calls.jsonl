@@ -1,0 +1,839 @@
+{"t": "2026-12-07T22:16:27", "model": "gemini-3.8-flash", "in": 1679, "out": 737, "thoughts": 1647, "version": "gemini-3.8-flash", "seconds": 18.3}
+{"t": "2026-12-07T22:16:44", "model": "gpt-oss-120b", "in": 1621, "out": 3580, "version": "openai/gpt-oss-120b-maas", "seconds": 15.1}
+{"t": "2026-12-07T22:17:02", "model": "gemini-3.8-flash", "in": 1470, "out": 2586, "thoughts": 498, "version": "gemini-3.8-flash", "seconds": 17.4}
+{"t": "2026-12-07T22:17:17", "model": "gpt-oss-120b", "in": 1437, "out": 3706, "version": "openai/gpt-oss-120b-maas", "seconds": 14.5}
+{"t": "2026-12-07T22:18:12", "model": "gemini-3.8-flash", "in": 1561, "out": 326, "thoughts": 7862, "version": "gemini-3.8-flash", "seconds": 55.3}
+{"t": "2026-12-07T22:18:56", "model": "gemini-3.8-flash", "in": 1923, "out": 420, "thoughts": 5320, "version": "gemini-3.8-flash", "seconds": 43.6}
+{"t": "2026-12-07T22:19:53", "model": "gemini-3.8-flash", "in": 2398, "out": 327, "thoughts": 7861, "version": "gemini-3.8-flash", "seconds": 56.4}
+{"t": "2026-12-07T22:20:01", "model": "gpt-oss-120b", "in": 1505, "out": 1947, "version": "openai/gpt-oss-120b-maas", "seconds": 8.3}
+{"t": "2026-12-07T22:20:05", "model": "gpt-oss-120b", "in": 1641, "out": 796, "version": "openai/gpt-oss-120b-maas", "seconds": 3.9}
+{"t": "2026-12-07T22:20:07", "model": "gpt-oss-120b", "in": 1781, "out": 255, "version": "openai/gpt-oss-120b-maas", "seconds": 2.0}
+{"t": "2026-12-07T22:20:32", "model": "gemini-3.8-flash", "in": 1871, "out": 459, "thoughts": 1016, "version": "gemini-3.8-flash", "seconds": 13.2}
+{"t": "2026-12-07T22:20:52", "model": "gpt-oss-120b", "in": 1808, "out": 2407, "version": "openai/gpt-oss-120b-maas", "seconds": 19.9}
+{"t": "2026-12-07T22:21:11", "model": "gemini-3.8-flash", "in": 1753, "out": 651, "thoughts": 1464, "version": "gemini-3.8-flash", "seconds": 18.9}
+{"t": "2026-12-07T22:21:20", "model": "gpt-oss-120b", "in": 1685, "out": 2033, "version": "openai/gpt-oss-120b-maas", "seconds": 8.2}
+{"t": "2026-12-07T22:21:43", "model": "gemini-3.8-flash", "in": 1908, "out": 1172, "thoughts": 2387, "version": "gemini-3.8-flash", "seconds": 23.1}
+{"t": "2026-12-07T22:22:01", "model": "gpt-oss-120b", "in": 1837, "out": 4153, "version": "openai/gpt-oss-120b-maas", "seconds": 16.8}
+{"t": "2026-12-07T22:22:08", "model": "gemini-3.8-flash", "in": 1469, "out": 590, "thoughts": 422, "version": "gemini-3.8-flash", "seconds": 7.0}
+{"t": "2026-12-07T22:22:17", "model": "gpt-oss-120b", "in": 1437, "out": 2019, "version": "openai/gpt-oss-120b-maas", "seconds": 8.7}
+{"t": "2026-12-07T22:22:25", "model": "gemini-3.8-flash", "in": 1422, "out": 365, "thoughts": 685, "version": "gemini-3.8-flash", "seconds": 7.9}
+{"t": "2026-12-07T22:22:36", "model": "gpt-oss-120b", "in": 1391, "out": 1882, "version": "openai/gpt-oss-120b-maas", "seconds": 10.6}
+{"t": "2026-12-07T22:22:53", "model": "gemini-3.8-flash", "in": 1779, "out": 1777, "thoughts": 1039, "version": "gemini-3.8-flash", "seconds": 17.1}
+{"t": "2026-12-07T22:23:09", "model": "gpt-oss-120b", "in": 1707, "out": 4027, "version": "openai/gpt-oss-120b-maas", "seconds": 15.8}
+{"t": "2026-12-07T22:23:24", "model": "gemini-3.8-flash", "in": 1754, "out": 541, "thoughts": 1501, "version": "gemini-3.8-flash", "seconds": 14.6}
+{"t": "2026-12-07T22:23:48", "model": "gemini-3.8-flash", "in": 2350, "out": 831, "thoughts": 2811, "version": "gemini-3.8-flash", "seconds": 23.6}
+{"t": "2026-12-07T22:23:58", "model": "gpt-oss-120b", "in": 1687, "out": 2213, "version": "openai/gpt-oss-120b-maas", "seconds": 10.0}
+{"t": "2026-12-07T22:24:12", "model": "gpt-oss-120b", "in": 2190, "out": 3451, "version": "openai/gpt-oss-120b-maas", "seconds": 13.8}
+{"t": "2026-12-07T22:24:25", "model": "gpt-oss-120b", "in": 3117, "out": 2690, "version": "openai/gpt-oss-120b-maas", "seconds": 12.1}
+{"t": "2026-12-07T22:24:33", "model": "gemini-3.8-flash", "in": 1496, "out": 439, "thoughts": 608, "version": "gemini-3.8-flash", "seconds": 8.0}
+{"t": "2026-12-07T22:24:39", "model": "gpt-oss-120b", "in": 1455, "out": 1377, "version": "openai/gpt-oss-120b-maas", "seconds": 6.5}
+{"t": "2026-12-07T22:24:53", "model": "gemini-3.8-flash", "in": 1656, "out": 610, "thoughts": 1417, "version": "gemini-3.8-flash", "seconds": 13.6}
+{"t": "2026-12-07T22:25:05", "model": "gpt-oss-120b", "in": 1594, "out": 2792, "version": "openai/gpt-oss-120b-maas", "seconds": 11.6}
+{"t": "2026-12-07T22:25:23", "model": "gemini-3.8-flash", "in": 1663, "out": 519, "thoughts": 2147, "version": "gemini-3.8-flash", "seconds": 17.8}
+{"t": "2026-12-07T22:25:48", "model": "gpt-oss-120b", "in": 1603, "out": 6541, "version": "openai/gpt-oss-120b-maas", "seconds": 24.0}
+{"t": "2026-12-07T22:26:05", "model": "gpt-oss-120b", "in": 2430, "out": 4421, "version": "openai/gpt-oss-120b-maas", "seconds": 17.8}
+{"t": "2026-12-07T22:26:30", "model": "gemini-3.8-flash", "in": 1420, "out": 189, "thoughts": 391, "version": "gemini-3.8-flash", "seconds": 24.1}
+{"t": "2026-12-07T22:26:37", "model": "gpt-oss-120b", "in": 1389, "out": 1619, "version": "openai/gpt-oss-120b-maas", "seconds": 7.2}
+{"t": "2026-12-07T22:27:02", "model": "gemini-3.8-flash", "in": 1429, "out": 245, "thoughts": 1135, "version": "gemini-3.8-flash", "seconds": 25.3}
+{"t": "2026-12-07T22:27:13", "model": "gpt-oss-120b", "in": 1398, "out": 2772, "version": "openai/gpt-oss-120b-maas", "seconds": 11.1}
+{"t": "2026-12-07T22:27:22", "model": "gemini-3.8-flash", "in": 1420, "out": 187, "thoughts": 490, "version": "gemini-3.8-flash", "seconds": 8.5}
+{"t": "2026-12-07T22:27:31", "model": "gpt-oss-120b", "in": 1390, "out": 2095, "version": "openai/gpt-oss-120b-maas", "seconds": 8.6}
+{"t": "2026-12-07T22:27:41", "model": "gemini-3.8-flash", "in": 1750, "out": 387, "thoughts": 1029, "version": "gemini-3.8-flash", "seconds": 10.5}
+{"t": "2026-12-07T22:27:48", "model": "gpt-oss-120b", "in": 1683, "out": 1483, "version": "openai/gpt-oss-120b-maas", "seconds": 6.4}
+{"t": "2026-12-07T22:27:59", "model": "gemini-3.8-flash", "in": 1870, "out": 800, "thoughts": 676, "version": "gemini-3.8-flash", "seconds": 10.7}
+{"t": "2026-12-07T22:28:10", "model": "gpt-oss-120b", "in": 1800, "out": 2024, "version": "openai/gpt-oss-120b-maas", "seconds": 9.4}
+{"t": "2026-12-07T22:28:31", "model": "gemini-3.8-flash", "in": 1466, "out": 546, "thoughts": 297, "version": "gemini-3.8-flash", "seconds": 20.8}
+{"t": "2026-12-07T22:28:39", "model": "gpt-oss-120b", "in": 1433, "out": 1787, "version": "openai/gpt-oss-120b-maas", "seconds": 7.6}
+{"t": "2026-12-07T22:28:58", "model": "gemini-3.8-flash", "in": 1906, "out": 910, "thoughts": 1769, "version": "gemini-3.8-flash", "seconds": 19.5}
+{"t": "2026-12-07T22:29:14", "model": "gpt-oss-120b", "in": 1834, "out": 4019, "version": "openai/gpt-oss-120b-maas", "seconds": 15.1}
+{"t": "2026-12-07T22:29:33", "model": "gpt-oss-120b", "in": 3397, "out": 5080, "version": "openai/gpt-oss-120b-maas", "seconds": 19.6}
+{"t": "2026-12-07T22:29:38", "model": "gemini-3.8-flash", "in": 1489, "out": 396, "thoughts": 215, "version": "gemini-3.8-flash", "seconds": 4.2}
+{"t": "2026-12-07T22:29:45", "model": "gpt-oss-120b", "in": 1448, "out": 1724, "version": "openai/gpt-oss-120b-maas", "seconds": 7.6}
+{"t": "2026-12-07T22:30:01", "model": "gemini-3.8-flash", "in": 1870, "out": 623, "thoughts": 1852, "version": "gemini-3.8-flash", "seconds": 15.7}
+{"t": "2026-12-07T22:30:50", "model": "gemini-3.8-flash", "in": 2580, "out": 328, "thoughts": 7860, "version": "gemini-3.8-flash", "seconds": 47.8}
+{"t": "2026-12-07T22:32:15", "model": "gemini-3.8-flash", "in": 2945, "out": 326, "thoughts": 7862, "version": "gemini-3.8-flash", "seconds": 85.0}
+{"t": "2026-12-07T22:33:08", "model": "gemini-3.8-flash", "in": 3308, "out": 326, "thoughts": 7862, "version": "gemini-3.8-flash", "seconds": 53.1}
+{"t": "2026-12-07T22:33:56", "model": "gemini-3.8-flash", "in": 3671, "out": 286, "thoughts": 4866, "version": "gemini-3.8-flash", "seconds": 47.8}
+{"t": "2026-12-07T22:34:11", "model": "gpt-oss-120b", "in": 1800, "out": 3217, "version": "openai/gpt-oss-120b-maas", "seconds": 15.3}
+{"t": "2026-12-07T22:34:24", "model": "gpt-oss-120b", "in": 2440, "out": 3164, "version": "openai/gpt-oss-120b-maas", "seconds": 12.6}
+{"t": "2026-12-07T22:34:41", "model": "gpt-oss-120b", "in": 3119, "out": 4769, "version": "openai/gpt-oss-120b-maas", "seconds": 17.6}
+{"t": "2026-12-07T22:35:05", "model": "gpt-oss-120b", "in": 3797, "out": 5840, "version": "openai/gpt-oss-120b-maas", "seconds": 23.3}
+{"t": "2026-12-07T22:35:13", "model": "gpt-oss-120b", "in": 4475, "out": 1988, "version": "openai/gpt-oss-120b-maas", "seconds": 8.1}
+{"t": "2026-12-07T22:36:15", "model": "gemini-3.8-flash", "in": 1422, "out": 326, "thoughts": 7862, "version": "gemini-3.8-flash", "seconds": 61.5}
+{"t": "2026-12-07T22:36:30", "model": "gemini-3.8-flash", "in": 1784, "out": 376, "thoughts": 2188, "version": "gemini-3.8-flash", "seconds": 15.4}
+{"t": "2026-12-07T22:37:34", "model": "gemini-3.8-flash", "in": 2208, "out": 203, "thoughts": 7865, "version": "gemini-3.8-flash", "seconds": 63.5}
+{"t": "2026-12-07T22:38:30", "model": "gemini-3.8-flash", "in": 2458, "out": 204, "thoughts": 7863, "version": "gemini-3.8-flash", "seconds": 56.5}
+{"t": "2026-12-07T22:39:42", "model": "gemini-3.8-flash", "in": 2709, "out": 327, "thoughts": 7861, "version": "gemini-3.8-flash", "seconds": 72.0}
+{"t": "2026-12-07T22:40:00", "model": "gpt-oss-120b", "in": 1391, "out": 2852, "version": "openai/gpt-oss-120b-maas", "seconds": 18.2}
+{"t": "2026-12-07T22:40:08", "model": "gpt-oss-120b", "in": 1537, "out": 1697, "version": "openai/gpt-oss-120b-maas", "seconds": 7.3}
+{"t": "2026-12-07T22:40:14", "model": "gpt-oss-120b", "in": 1684, "out": 707, "version": "openai/gpt-oss-120b-maas", "seconds": 5.8}
+{"t": "2026-12-07T22:40:18", "model": "gpt-oss-120b", "in": 1839, "out": 508, "version": "openai/gpt-oss-120b-maas", "seconds": 4.9}
+{"t": "2026-12-07T22:40:25", "model": "gpt-oss-120b", "in": 1998, "out": 1030, "version": "openai/gpt-oss-120b-maas", "seconds": 6.4}
+{"t": "2026-12-07T22:42:09", "model": "gemini-3.8-flash", "in": 1463, "out": 485, "thoughts": 12380, "version": "gemini-3.8-flash", "seconds": 103.9}
+{"t": "2026-12-07T22:43:05", "model": "gemini-3.8-flash", "in": 2004, "out": 325, "thoughts": 7863, "version": "gemini-3.8-flash", "seconds": 56.3}
+{"t": "2026-12-07T22:43:59", "model": "gemini-3.8-flash", "in": 2361, "out": 325, "thoughts": 7863, "version": "gemini-3.8-flash", "seconds": 54.0}
+{"t": "2026-12-07T22:44:47", "model": "gemini-3.8-flash", "in": 2722, "out": 694, "thoughts": 6840, "version": "gemini-3.8-flash", "seconds": 47.9}
+{"t": "2026-12-07T22:45:42", "model": "gemini-3.8-flash", "in": 3459, "out": 327, "thoughts": 7861, "version": "gemini-3.8-flash", "seconds": 54.6}
+{"t": "2026-12-07T22:45:55", "model": "gpt-oss-120b", "in": 1432, "out": 2249, "version": "openai/gpt-oss-120b-maas", "seconds": 13.3}
+{"t": "2026-12-07T22:46:04", "model": "gpt-oss-120b", "in": 1941, "out": 2226, "version": "openai/gpt-oss-120b-maas", "seconds": 8.7}
+{"t": "2026-12-07T22:46:10", "model": "gpt-oss-120b", "in": 2463, "out": 1403, "version": "openai/gpt-oss-120b-maas", "seconds": 5.9}
+{"t": "2026-12-07T22:46:22", "model": "gpt-oss-120b", "in": 2965, "out": 3067, "version": "openai/gpt-oss-120b-maas", "seconds": 12.1}
+{"t": "2026-12-07T22:46:30", "model": "gpt-oss-120b", "in": 3463, "out": 1919, "version": "openai/gpt-oss-120b-maas", "seconds": 8.1}
+{"t": "2026-12-07T22:47:25", "model": "gemini-3.8-flash", "in": 1764, "out": 328, "thoughts": 7860, "version": "gemini-3.8-flash", "seconds": 55.1}
+{"t": "2026-12-07T22:48:17", "model": "gemini-3.8-flash", "in": 2129, "out": 328, "thoughts": 7860, "version": "gemini-3.8-flash", "seconds": 52.0}
+{"t": "2026-12-07T22:49:10", "model": "gemini-3.8-flash", "in": 2494, "out": 307, "thoughts": 6353, "version": "gemini-3.8-flash", "seconds": 52.3}
+{"t": "2026-12-07T22:50:09", "model": "gemini-3.8-flash", "in": 2856, "out": 326, "thoughts": 7862, "version": "gemini-3.8-flash", "seconds": 58.7}
+{"t": "2026-12-07T22:52:15", "model": "gemini-3.8-flash", "in": 3218, "out": 326, "thoughts": 15728, "version": "gemini-3.8-flash", "seconds": 126.3}
+{"t": "2026-12-07T22:52:36", "model": "gpt-oss-120b", "in": 1696, "out": 5878, "version": "openai/gpt-oss-120b-maas", "seconds": 21.5}
+{"t": "2026-12-07T22:52:40", "model": "gpt-oss-120b", "in": 2295, "out": 802, "version": "openai/gpt-oss-120b-maas", "seconds": 3.6}
+{"t": "2026-12-07T22:52:58", "model": "gpt-oss-120b", "in": 2868, "out": 4841, "version": "openai/gpt-oss-120b-maas", "seconds": 18.0}
+{"t": "2026-12-07T22:53:07", "model": "gpt-oss-120b", "in": 3766, "out": 2074, "version": "openai/gpt-oss-120b-maas", "seconds": 8.4}
+{"t": "2026-12-07T22:53:22", "model": "gpt-oss-120b", "in": 4718, "out": 4114, "version": "openai/gpt-oss-120b-maas", "seconds": 15.5}
+{"t": "2026-12-07T22:54:22", "model": "gemini-3.8-flash", "in": 1665, "out": 327, "thoughts": 7861, "version": "gemini-3.8-flash", "seconds": 60.2}
+{"t": "2026-12-07T22:55:20", "model": "gemini-3.8-flash", "in": 2029, "out": 328, "thoughts": 7860, "version": "gemini-3.8-flash", "seconds": 57.4}
+{"t": "2026-12-07T22:56:26", "model": "gemini-3.8-flash", "in": 2394, "out": 327, "thoughts": 7861, "version": "gemini-3.8-flash", "seconds": 65.7}
+{"t": "2026-12-07T22:57:23", "model": "gemini-3.8-flash", "in": 2758, "out": 325, "thoughts": 7863, "version": "gemini-3.8-flash", "seconds": 57.7}
+{"t": "2026-12-07T22:58:20", "model": "gemini-3.8-flash", "in": 3120, "out": 626, "thoughts": 7502, "version": "gemini-3.8-flash", "seconds": 56.4}
+{"t": "2026-12-07T22:58:30", "model": "gpt-oss-120b", "in": 1603, "out": 2647, "version": "openai/gpt-oss-120b-maas", "seconds": 10.3}
+{"t": "2026-12-07T22:58:36", "model": "gpt-oss-120b", "in": 1772, "out": 1281, "version": "openai/gpt-oss-120b-maas", "seconds": 5.2}
+{"t": "2026-12-07T22:58:43", "model": "gpt-oss-120b", "in": 1958, "out": 1507, "version": "openai/gpt-oss-120b-maas", "seconds": 6.9}
+{"t": "2026-12-07T22:58:48", "model": "gpt-oss-120b", "in": 2182, "out": 1129, "version": "openai/gpt-oss-120b-maas", "seconds": 5.0}
+{"t": "2026-12-07T22:58:55", "model": "gpt-oss-120b", "in": 2355, "out": 1707, "version": "openai/gpt-oss-120b-maas", "seconds": 6.8}
+{"t": "2026-12-07T22:59:43", "model": "gemini-3.8-flash", "in": 1873, "out": 328, "thoughts": 7860, "version": "gemini-3.8-flash", "seconds": 47.6}
+{"t": "2026-12-07T23:00:31", "model": "gemini-3.8-flash", "in": 2238, "out": 626, "thoughts": 6378, "version": "gemini-3.8-flash", "seconds": 48.8}
+{"t": "2026-12-07T23:01:29", "model": "gemini-3.8-flash", "in": 2914, "out": 325, "thoughts": 7863, "version": "gemini-3.8-flash", "seconds": 57.2}
+{"t": "2026-12-07T23:02:20", "model": "gemini-3.8-flash", "in": 3276, "out": 324, "thoughts": 7864, "version": "gemini-3.8-flash", "seconds": 51.3}
+{"t": "2026-12-07T23:03:12", "model": "gemini-3.8-flash", "in": 3636, "out": 327, "thoughts": 7861, "version": "gemini-3.8-flash", "seconds": 52.0}
+{"t": "2026-12-07T23:03:26", "model": "gpt-oss-120b", "in": 1810, "out": 3267, "version": "openai/gpt-oss-120b-maas", "seconds": 13.8}
+{"t": "2026-12-07T23:03:32", "model": "gpt-oss-120b", "in": 1997, "out": 1338, "version": "openai/gpt-oss-120b-maas", "seconds": 6.2}
+{"t": "2026-12-07T23:03:37", "model": "gpt-oss-120b", "in": 2197, "out": 1065, "version": "openai/gpt-oss-120b-maas", "seconds": 5.2}
+{"t": "2026-12-07T23:03:40", "model": "gpt-oss-120b", "in": 2402, "out": 423, "version": "openai/gpt-oss-120b-maas", "seconds": 2.5}
+{"t": "2026-12-07T23:03:45", "model": "gpt-oss-120b", "in": 2594, "out": 1214, "version": "openai/gpt-oss-120b-maas", "seconds": 5.2}
+{"t": "2026-12-08T00:51:09", "model": "gemini-3.8-flash", "in": 2431, "out": 321, "thoughts": 7867, "version": "gemini-3.8-flash", "seconds": 70.1}
+{"t": "2026-12-08T00:51:35", "model": "gemini-3.8-flash", "in": 2788, "out": 447, "thoughts": 2523, "version": "gemini-3.8-flash", "seconds": 26.2}
+{"t": "2026-12-08T00:53:53", "model": "gemini-3.8-flash", "in": 4073, "out": 653, "thoughts": 15727, "version": "gemini-3.8-flash", "seconds": 114.2}
+{"t": "2026-12-08T00:56:04", "model": "gemini-3.8-flash", "in": 4753, "out": 656, "thoughts": 15723, "version": "gemini-3.8-flash", "seconds": 131.4}
+{"t": "2026-12-08T00:57:40", "model": "gemini-3.8-flash", "in": 4094, "out": 654, "thoughts": 15726, "version": "gemini-3.8-flash", "seconds": 95.6}
+{"t": "2026-12-08T00:58:07", "model": "gemini-3.8-flash", "in": 4782, "out": 1632, "thoughts": 3017, "version": "gemini-3.8-flash", "seconds": 27.4}
+{"t": "2026-12-08T00:59:43", "model": "gemini-3.8-flash", "in": 2860, "out": 328, "thoughts": 7860, "version": "gemini-3.8-flash", "seconds": 53.1}
+{"t": "2026-12-08T01:00:35", "model": "gemini-3.8-flash", "in": 3225, "out": 326, "thoughts": 7862, "version": "gemini-3.8-flash", "seconds": 52.2}
+{"t": "2026-12-08T01:02:06", "model": "gemini-3.8-flash", "in": 3583, "out": 323, "thoughts": 7865, "version": "gemini-3.8-flash", "seconds": 91.4}
+{"t": "2026-12-08T01:03:05", "model": "gemini-3.8-flash", "in": 3, "out": 1, "thoughts": 115, "version": "gemini-3.8-flash", "seconds": 4.6}
+{"t": "2026-12-08T01:11:41", "model": "gemini-3.8-flash", "in": 4040, "out": 1132, "thoughts": 27248, "version": "gemini-3.8-flash", "seconds": 255.4}
+{"t": "2026-12-08T01:15:24", "model": "gemini-3.8-flash", "in": 5204, "out": 1131, "thoughts": 27249, "version": "gemini-3.8-flash", "seconds": 222.5}
+{"t": "2026-12-08T01:16:43", "model": "gpt-oss-120b", "in": 3550, "out": 4016, "version": "openai/gpt-oss-120b-maas", "seconds": 15.6}
+{"t": "2026-12-08T01:22:55", "model": "gemini-3.8-flash", "in": 2541, "out": 2129, "thoughts": 31317, "version": "gemini-3.8-flash", "seconds": 252.0}
+{"t": "2026-12-08T01:27:31", "model": "gemini-3.8-flash", "in": 4040, "out": 2136, "thoughts": 25699, "version": "gemini-3.8-flash", "seconds": 198.8}
+{"t": "2026-12-08T01:29:17", "model": "gpt-oss-120b", "in": 2650, "out": 8129, "version": "openai/gpt-oss-120b-maas", "seconds": 30.8}
+{"t": "2026-12-08T01:29:46", "model": "gpt-oss-120b", "in": 3807, "out": 7713, "version": "openai/gpt-oss-120b-maas", "seconds": 28.3}
+{"t": "2026-12-08T01:29:58", "model": "gpt-oss-120b", "in": 4586, "out": 3041, "version": "openai/gpt-oss-120b-maas", "seconds": 12.2}
+{"t": "2026-12-08T01:30:49", "model": "gpt-oss-120b", "in": 2640, "out": 5169, "version": "openai/gpt-oss-120b-maas", "seconds": 19.1}
+{"t": "2026-12-08T01:30:58", "model": "gpt-oss-120b", "in": 2751, "out": 2208, "version": "openai/gpt-oss-120b-maas", "seconds": 9.6}
+{"t": "2026-12-08T01:31:08", "model": "gpt-oss-120b", "in": 2861, "out": 2645, "version": "openai/gpt-oss-120b-maas", "seconds": 10.1}
+{"t": "2026-12-08T01:32:04", "model": "gpt-oss-120b", "in": 2656, "out": 6837, "version": "openai/gpt-oss-120b-maas", "seconds": 25.7}
+{"t": "2026-12-08T01:32:34", "model": "gpt-oss-120b", "in": 3425, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.1}
+{"t": "2026-12-08T01:32:54", "model": "gpt-oss-120b", "in": 3468, "out": 5274, "version": "openai/gpt-oss-120b-maas", "seconds": 19.9}
+{"t": "2026-12-08T01:33:45", "model": "gpt-oss-120b", "in": 2656, "out": 5057, "version": "openai/gpt-oss-120b-maas", "seconds": 19.4}
+{"t": "2026-12-08T01:34:01", "model": "gpt-oss-120b", "in": 2765, "out": 4136, "version": "openai/gpt-oss-120b-maas", "seconds": 16.0}
+{"t": "2026-12-08T01:34:11", "model": "gpt-oss-120b", "in": 3666, "out": 2280, "version": "openai/gpt-oss-120b-maas", "seconds": 10.1}
+{"t": "2026-12-08T01:34:55", "model": "gpt-oss-120b", "in": 2641, "out": 2162, "version": "openai/gpt-oss-120b-maas", "seconds": 8.9}
+{"t": "2026-12-08T01:35:18", "model": "gpt-oss-120b", "in": 3286, "out": 6091, "version": "openai/gpt-oss-120b-maas", "seconds": 22.6}
+{"t": "2026-12-08T01:35:49", "model": "gpt-oss-120b", "in": 4145, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.5}
+{"t": "2026-12-08T01:42:15", "model": "gemini-3.8-flash", "in": 3045, "out": 1106, "thoughts": 26345, "version": "gemini-3.8-flash", "seconds": 170.8}
+{"t": "2026-12-08T01:43:09", "model": "gpt-oss-120b", "in": 2325, "out": 5787, "version": "openai/gpt-oss-120b-maas", "seconds": 21.7}
+{"t": "2026-12-08T01:43:21", "model": "gpt-oss-120b", "in": 2716, "out": 2809, "version": "openai/gpt-oss-120b-maas", "seconds": 11.5}
+{"t": "2026-12-08T01:43:54", "model": "gpt-oss-120b", "in": 3662, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 32.9}
+{"t": "2026-12-08T01:44:43", "model": "gpt-oss-120b", "in": 2287, "out": 7126, "version": "openai/gpt-oss-120b-maas", "seconds": 26.7}
+{"t": "2026-12-08T01:44:50", "model": "gpt-oss-120b", "in": 3179, "out": 1685, "version": "openai/gpt-oss-120b-maas", "seconds": 7.1}
+{"t": "2026-12-08T01:45:08", "model": "gpt-oss-120b", "in": 4340, "out": 4701, "version": "openai/gpt-oss-120b-maas", "seconds": 17.6}
+{"t": "2026-12-08T01:45:55", "model": "gpt-oss-120b", "in": 2317, "out": 6645, "version": "openai/gpt-oss-120b-maas", "seconds": 24.2}
+{"t": "2026-12-08T01:46:04", "model": "gpt-oss-120b", "in": 2972, "out": 2397, "version": "openai/gpt-oss-120b-maas", "seconds": 9.2}
+{"t": "2026-12-08T01:46:25", "model": "gpt-oss-120b", "in": 3628, "out": 5661, "version": "openai/gpt-oss-120b-maas", "seconds": 21.3}
+{"t": "2026-12-08T01:47:00", "model": "gpt-oss-120b", "in": 2323, "out": 2863, "version": "openai/gpt-oss-120b-maas", "seconds": 11.6}
+{"t": "2026-12-08T01:47:15", "model": "gpt-oss-120b", "in": 2777, "out": 3462, "version": "openai/gpt-oss-120b-maas", "seconds": 15.7}
+{"t": "2026-12-08T01:47:25", "model": "gpt-oss-120b", "in": 3385, "out": 2566, "version": "openai/gpt-oss-120b-maas", "seconds": 10.1}
+{"t": "2026-12-08T01:48:09", "model": "gpt-oss-120b", "in": 2303, "out": 5449, "version": "openai/gpt-oss-120b-maas", "seconds": 19.8}
+{"t": "2026-12-08T01:48:31", "model": "gpt-oss-120b", "in": 3260, "out": 5830, "version": "openai/gpt-oss-120b-maas", "seconds": 21.8}
+{"t": "2026-12-08T01:48:35", "model": "gpt-oss-120b", "in": 4379, "out": 1139, "version": "openai/gpt-oss-120b-maas", "seconds": 4.8}
+{"t": "2026-12-08T01:49:13", "model": "gpt-oss-120b", "in": 2776, "out": 4836, "version": "openai/gpt-oss-120b-maas", "seconds": 18.4}
+{"t": "2026-12-08T01:52:56", "model": "gemini-3.8-flash", "in": 4073, "out": 1825, "thoughts": 25427, "version": "gemini-3.8-flash", "seconds": 212.4}
+{"t": "2026-12-08T01:54:47", "model": "gpt-oss-120b", "in": 2673, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 31.9}
+{"t": "2026-12-08T01:54:52", "model": "gpt-oss-120b", "in": 3154, "out": 991, "version": "openai/gpt-oss-120b-maas", "seconds": 5.2}
+{"t": "2026-12-08T01:55:34", "model": "gpt-oss-120b", "in": 3669, "out": 5889, "version": "openai/gpt-oss-120b-maas", "seconds": 24.1}
+{"t": "2026-12-08T01:58:04", "model": "gemini-3.8-flash", "in": 2822, "out": 1287, "thoughts": 19207, "version": "gemini-3.8-flash", "seconds": 145.3}
+{"t": "2026-12-08T01:59:10", "model": "gpt-oss-120b", "in": 2333, "out": 7225, "version": "openai/gpt-oss-120b-maas", "seconds": 30.6}
+{"t": "2026-12-08T01:59:25", "model": "gpt-oss-120b", "in": 2793, "out": 3407, "version": "openai/gpt-oss-120b-maas", "seconds": 15.1}
+{"t": "2026-12-08T01:59:35", "model": "gpt-oss-120b", "in": 3258, "out": 2316, "version": "openai/gpt-oss-120b-maas", "seconds": 10.1}
+{"t": "2026-12-08T02:00:24", "model": "gpt-oss-120b", "in": 2306, "out": 4462, "version": "openai/gpt-oss-120b-maas", "seconds": 22.4}
+{"t": "2026-12-08T02:00:38", "model": "gpt-oss-120b", "in": 2445, "out": 2383, "version": "openai/gpt-oss-120b-maas", "seconds": 13.8}
+{"t": "2026-12-08T02:00:48", "model": "gpt-oss-120b", "in": 2604, "out": 1832, "version": "openai/gpt-oss-120b-maas", "seconds": 9.9}
+{"t": "2026-12-08T02:01:50", "model": "gpt-oss-120b", "in": 2317, "out": 7441, "version": "openai/gpt-oss-120b-maas", "seconds": 37.6}
+{"t": "2026-12-08T02:02:00", "model": "gpt-oss-120b", "in": 2769, "out": 1823, "version": "openai/gpt-oss-120b-maas", "seconds": 10.1}
+{"t": "2026-12-08T02:02:13", "model": "gpt-oss-120b", "in": 2909, "out": 2487, "version": "openai/gpt-oss-120b-maas", "seconds": 12.4}
+{"t": "2026-12-08T02:03:00", "model": "gpt-oss-120b", "in": 2322, "out": 4262, "version": "openai/gpt-oss-120b-maas", "seconds": 23.2}
+{"t": "2026-12-08T02:03:18", "model": "gpt-oss-120b", "in": 2678, "out": 3603, "version": "openai/gpt-oss-120b-maas", "seconds": 17.3}
+{"t": "2026-12-08T02:03:32", "model": "gpt-oss-120b", "in": 2823, "out": 2863, "version": "openai/gpt-oss-120b-maas", "seconds": 14.2}
+{"t": "2026-12-08T02:04:25", "model": "gpt-oss-120b", "in": 2311, "out": 6084, "version": "openai/gpt-oss-120b-maas", "seconds": 27.5}
+{"t": "2026-12-08T02:04:47", "model": "gpt-oss-120b", "in": 2971, "out": 4669, "version": "openai/gpt-oss-120b-maas", "seconds": 22.3}
+{"t": "2026-12-08T02:05:14", "model": "gpt-oss-120b", "in": 3467, "out": 5980, "version": "openai/gpt-oss-120b-maas", "seconds": 26.8}
+{"t": "2026-12-08T02:06:11", "model": "gpt-oss-120b", "in": 2606, "out": 6764, "version": "openai/gpt-oss-120b-maas", "seconds": 32.9}
+{"t": "2026-12-08T02:09:39", "model": "gemini-3.8-flash", "in": 2421, "out": 345, "thoughts": 23656, "version": "gemini-3.8-flash", "seconds": 183.3}
+{"t": "2026-12-08T02:13:57", "model": "gemini-3.8-flash", "in": 2842, "out": 434, "thoughts": 35866, "version": "gemini-3.8-flash", "seconds": 257.0}
+{"t": "2026-12-08T02:25:20", "model": "gpt-oss-120b", "in": 2567, "out": 3554, "version": "openai/gpt-oss-120b-maas", "seconds": 16.5}
+{"t": "2026-12-08T02:30:01", "model": "gemini-3.8-flash", "in": 5099, "out": 2481, "thoughts": 23216, "version": "gemini-3.8-flash", "seconds": 172.0}
+{"t": "2026-12-08T02:31:16", "model": "gpt-oss-120b", "in": 2852, "out": 8138, "version": "openai/gpt-oss-120b-maas", "seconds": 36.1}
+{"t": "2026-12-08T02:31:33", "model": "gpt-oss-120b", "in": 3718, "out": 3856, "version": "openai/gpt-oss-120b-maas", "seconds": 17.0}
+{"t": "2026-12-08T02:31:59", "model": "gpt-oss-120b", "in": 4750, "out": 5872, "version": "openai/gpt-oss-120b-maas", "seconds": 26.4}
+{"t": "2026-12-08T02:33:05", "model": "gpt-oss-120b", "in": 2874, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 35.7}
+{"t": "2026-12-08T02:33:45", "model": "gpt-oss-120b", "in": 2917, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 40.0}
+{"t": "2026-12-08T02:34:15", "model": "gpt-oss-120b", "in": 2960, "out": 6807, "version": "openai/gpt-oss-120b-maas", "seconds": 30.0}
+{"t": "2026-12-08T02:35:23", "model": "gpt-oss-120b", "in": 2855, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 38.2}
+{"t": "2026-12-08T02:35:50", "model": "gpt-oss-120b", "in": 3752, "out": 6092, "version": "openai/gpt-oss-120b-maas", "seconds": 27.0}
+{"t": "2026-12-08T02:36:23", "model": "gpt-oss-120b", "in": 4880, "out": 7346, "version": "openai/gpt-oss-120b-maas", "seconds": 33.2}
+{"t": "2026-12-08T02:37:30", "model": "gpt-oss-120b", "in": 2856, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 37.1}
+{"t": "2026-12-08T02:38:04", "model": "gpt-oss-120b", "in": 2899, "out": 7710, "version": "openai/gpt-oss-120b-maas", "seconds": 34.2}
+{"t": "2026-12-08T02:38:21", "model": "gpt-oss-120b", "in": 3639, "out": 3708, "version": "openai/gpt-oss-120b-maas", "seconds": 16.8}
+{"t": "2026-12-08T02:39:29", "model": "gpt-oss-120b", "in": 4455, "out": 6179, "version": "openai/gpt-oss-120b-maas", "seconds": 28.9}
+{"t": "2026-12-08T02:41:45", "model": "gemini-3.8-flash", "in": 3019, "out": 560, "thoughts": 13844, "version": "gemini-3.8-flash", "seconds": 87.9}
+{"t": "2026-12-08T02:46:23", "model": "gemini-3.8-flash", "in": 3032, "out": 685, "thoughts": 43709, "version": "gemini-3.8-flash", "seconds": 248.7}
+{"t": "2026-12-08T02:49:33", "model": "gemini-3.8-flash", "in": 3708, "out": 2518, "thoughts": 28516, "version": "gemini-3.8-flash", "seconds": 183.2}
+{"t": "2026-12-08T02:50:13", "model": "gpt-oss-120b", "in": 2824, "out": 3677, "version": "openai/gpt-oss-120b-maas", "seconds": 16.5}
+{"t": "2026-12-08T02:50:58", "model": "gpt-oss-120b", "in": 2813, "out": 5136, "version": "openai/gpt-oss-120b-maas", "seconds": 22.7}
+{"t": "2026-12-08T02:51:51", "model": "gpt-oss-120b", "in": 2829, "out": 6140, "version": "openai/gpt-oss-120b-maas", "seconds": 27.9}
+{"t": "2026-12-08T02:52:18", "model": "gpt-oss-120b", "in": 3393, "out": 4492, "version": "openai/gpt-oss-120b-maas", "seconds": 20.2}
+{"t": "2026-12-08T02:55:01", "model": "gemini-3.8-flash", "in": 3247, "out": 1146, "thoughts": 25367, "version": "gemini-3.8-flash", "seconds": 159.3}
+{"t": "2026-12-08T02:56:16", "model": "gpt-oss-120b", "in": 2256, "out": 6454, "version": "openai/gpt-oss-120b-maas", "seconds": 41.0}
+{"t": "2026-12-08T02:56:55", "model": "gpt-oss-120b", "in": 3229, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 38.8}
+{"t": "2026-12-08T02:57:31", "model": "gpt-oss-120b", "in": 3272, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 36.1}
+{"t": "2026-12-08T02:58:40", "model": "gpt-oss-120b", "in": 2245, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 38.8}
+{"t": "2026-12-08T02:58:51", "model": "gpt-oss-120b", "in": 2678, "out": 2359, "version": "openai/gpt-oss-120b-maas", "seconds": 11.0}
+{"t": "2026-12-08T02:59:18", "model": "gpt-oss-120b", "in": 3361, "out": 6010, "version": "openai/gpt-oss-120b-maas", "seconds": 27.3}
+{"t": "2026-12-08T03:00:21", "model": "gpt-oss-120b", "in": 2237, "out": 7474, "version": "openai/gpt-oss-120b-maas", "seconds": 32.9}
+{"t": "2026-12-08T03:00:57", "model": "gpt-oss-120b", "in": 3340, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 36.0}
+{"t": "2026-12-08T03:01:33", "model": "gpt-oss-120b", "in": 3383, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 36.1}
+{"t": "2026-12-08T03:02:21", "model": "gpt-oss-120b", "in": 2258, "out": 4119, "version": "openai/gpt-oss-120b-maas", "seconds": 18.5}
+{"t": "2026-12-08T03:02:47", "model": "gpt-oss-120b", "in": 3047, "out": 5802, "version": "openai/gpt-oss-120b-maas", "seconds": 26.0}
+{"t": "2026-12-08T03:03:12", "model": "gpt-oss-120b", "in": 3845, "out": 5507, "version": "openai/gpt-oss-120b-maas", "seconds": 24.8}
+{"t": "2026-12-08T03:04:08", "model": "gpt-oss-120b", "in": 2254, "out": 5411, "version": "openai/gpt-oss-120b-maas", "seconds": 27.0}
+{"t": "2026-12-08T03:04:44", "model": "gpt-oss-120b", "in": 3334, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 36.3}
+{"t": "2026-12-08T03:05:17", "model": "gpt-oss-120b", "in": 4010, "out": 7151, "version": "openai/gpt-oss-120b-maas", "seconds": 32.1}
+{"t": "2026-12-08T03:05:51", "model": "gpt-oss-120b", "in": 2902, "out": 4128, "version": "openai/gpt-oss-120b-maas", "seconds": 19.4}
+{"t": "2026-12-08T03:11:21", "model": "gemini-3.8-flash", "in": 3869, "out": 1729, "thoughts": 39392, "version": "gemini-3.8-flash", "seconds": 270.7}
+{"t": "2026-12-08T03:13:03", "model": "gpt-oss-120b", "in": 2497, "out": 4360, "version": "openai/gpt-oss-120b-maas", "seconds": 24.2}
+{"t": "2026-12-08T03:13:31", "model": "gpt-oss-120b", "in": 3328, "out": 6307, "version": "openai/gpt-oss-120b-maas", "seconds": 27.9}
+{"t": "2026-12-08T03:13:49", "model": "gpt-oss-120b", "in": 3979, "out": 3745, "version": "openai/gpt-oss-120b-maas", "seconds": 17.3}
+{"t": "2026-12-08T03:14:36", "model": "gpt-oss-120b", "in": 2459, "out": 3879, "version": "openai/gpt-oss-120b-maas", "seconds": 17.4}
+{"t": "2026-12-08T03:15:13", "model": "gpt-oss-120b", "in": 3352, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 37.2}
+{"t": "2026-12-08T03:15:38", "model": "gpt-oss-120b", "in": 3635, "out": 5406, "version": "openai/gpt-oss-120b-maas", "seconds": 24.7}
+{"t": "2026-12-08T03:16:25", "model": "gpt-oss-120b", "in": 2448, "out": 3747, "version": "openai/gpt-oss-120b-maas", "seconds": 16.6}
+{"t": "2026-12-08T03:17:04", "model": "gpt-oss-120b", "in": 3206, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 38.0}
+{"t": "2026-12-08T03:17:23", "model": "gpt-oss-120b", "in": 3781, "out": 4317, "version": "openai/gpt-oss-120b-maas", "seconds": 19.7}
+{"t": "2026-12-08T03:18:14", "model": "gpt-oss-120b", "in": 2457, "out": 4613, "version": "openai/gpt-oss-120b-maas", "seconds": 20.9}
+{"t": "2026-12-08T03:18:34", "model": "gpt-oss-120b", "in": 3359, "out": 4393, "version": "openai/gpt-oss-120b-maas", "seconds": 20.4}
+{"t": "2026-12-08T03:18:52", "model": "gpt-oss-120b", "in": 4425, "out": 3658, "version": "openai/gpt-oss-120b-maas", "seconds": 17.3}
+{"t": "2026-12-08T03:19:41", "model": "gpt-oss-120b", "in": 2493, "out": 3417, "version": "openai/gpt-oss-120b-maas", "seconds": 15.8}
+{"t": "2026-12-08T03:20:05", "model": "gpt-oss-120b", "in": 3142, "out": 5369, "version": "openai/gpt-oss-120b-maas", "seconds": 24.4}
+{"t": "2026-12-08T03:20:24", "model": "gpt-oss-120b", "in": 3648, "out": 3977, "version": "openai/gpt-oss-120b-maas", "seconds": 18.6}
+{"t": "2026-12-08T03:20:51", "model": "gpt-oss-120b", "in": 3431, "out": 4881, "version": "openai/gpt-oss-120b-maas", "seconds": 22.6}
+{"t": "2026-12-08T03:23:33", "model": "gemini-3.8-flash", "in": 2810, "out": 1121, "thoughts": 23991, "version": "gemini-3.8-flash", "seconds": 148.5}
+{"t": "2026-12-08T03:24:33", "model": "gpt-oss-120b", "in": 2240, "out": 3866, "version": "openai/gpt-oss-120b-maas", "seconds": 24.6}
+{"t": "2026-12-08T03:24:46", "model": "gpt-oss-120b", "in": 2379, "out": 2166, "version": "openai/gpt-oss-120b-maas", "seconds": 12.3}
+{"t": "2026-12-08T03:24:54", "model": "gpt-oss-120b", "in": 2521, "out": 1734, "version": "openai/gpt-oss-120b-maas", "seconds": 8.7}
+{"t": "2026-12-08T03:26:00", "model": "gpt-oss-120b", "in": 2257, "out": 5773, "version": "openai/gpt-oss-120b-maas", "seconds": 41.4}
+{"t": "2026-12-08T03:26:22", "model": "gpt-oss-120b", "in": 2394, "out": 3090, "version": "openai/gpt-oss-120b-maas", "seconds": 21.8}
+{"t": "2026-12-08T03:26:41", "model": "gpt-oss-120b", "in": 2533, "out": 2826, "version": "openai/gpt-oss-120b-maas", "seconds": 19.2}
+{"t": "2026-12-08T03:27:22", "model": "gpt-oss-120b", "in": 2237, "out": 3481, "version": "openai/gpt-oss-120b-maas", "seconds": 16.2}
+{"t": "2026-12-08T03:27:31", "model": "gpt-oss-120b", "in": 2673, "out": 1710, "version": "openai/gpt-oss-120b-maas", "seconds": 8.1}
+{"t": "2026-12-08T03:27:36", "model": "gpt-oss-120b", "in": 2811, "out": 1033, "version": "openai/gpt-oss-120b-maas", "seconds": 5.5}
+{"t": "2026-12-08T03:28:21", "model": "gpt-oss-120b", "in": 2263, "out": 4671, "version": "openai/gpt-oss-120b-maas", "seconds": 20.9}
+{"t": "2026-12-08T03:28:29", "model": "gpt-oss-120b", "in": 2402, "out": 1644, "version": "openai/gpt-oss-120b-maas", "seconds": 8.0}
+{"t": "2026-12-08T03:28:38", "model": "gpt-oss-120b", "in": 2552, "out": 1723, "version": "openai/gpt-oss-120b-maas", "seconds": 8.3}
+{"t": "2026-12-08T03:29:29", "model": "gpt-oss-120b", "in": 2254, "out": 5630, "version": "openai/gpt-oss-120b-maas", "seconds": 25.5}
+{"t": "2026-12-08T03:29:45", "model": "gpt-oss-120b", "in": 2399, "out": 3547, "version": "openai/gpt-oss-120b-maas", "seconds": 15.8}
+{"t": "2026-12-08T03:29:54", "model": "gpt-oss-120b", "in": 2549, "out": 1724, "version": "openai/gpt-oss-120b-maas", "seconds": 8.7}
+{"t": "2026-12-08T03:30:34", "model": "gpt-oss-120b", "in": 2597, "out": 4630, "version": "openai/gpt-oss-120b-maas", "seconds": 21.3}
+{"t": "2026-12-08T03:44:53", "model": "gemini-3.8-flash", "in": 3477, "out": 1577, "thoughts": 23467, "version": "gemini-3.8-flash", "seconds": 179.4}
+{"t": "2026-12-08T03:46:00", "model": "gpt-oss-120b", "in": 2431, "out": 6548, "version": "openai/gpt-oss-120b-maas", "seconds": 29.7}
+{"t": "2026-12-08T03:46:20", "model": "gpt-oss-120b", "in": 3306, "out": 4267, "version": "openai/gpt-oss-120b-maas", "seconds": 19.3}
+{"t": "2026-12-08T03:46:55", "model": "gpt-oss-120b", "in": 4193, "out": 7810, "version": "openai/gpt-oss-120b-maas", "seconds": 34.5}
+{"t": "2026-12-08T03:47:51", "model": "gpt-oss-120b", "in": 2442, "out": 6729, "version": "openai/gpt-oss-120b-maas", "seconds": 29.6}
+{"t": "2026-12-08T03:48:07", "model": "gpt-oss-120b", "in": 3238, "out": 3479, "version": "openai/gpt-oss-120b-maas", "seconds": 16.5}
+{"t": "2026-12-08T03:48:36", "model": "gpt-oss-120b", "in": 4018, "out": 6330, "version": "openai/gpt-oss-120b-maas", "seconds": 28.4}
+{"t": "2026-12-08T03:49:37", "model": "gpt-oss-120b", "in": 2431, "out": 7785, "version": "openai/gpt-oss-120b-maas", "seconds": 35.0}
+{"t": "2026-12-08T03:49:41", "model": "gpt-oss-120b", "in": 3181, "out": 852, "version": "openai/gpt-oss-120b-maas", "seconds": 4.4}
+{"t": "2026-12-08T03:50:17", "model": "gpt-oss-120b", "in": 3963, "out": 7848, "version": "openai/gpt-oss-120b-maas", "seconds": 35.0}
+{"t": "2026-12-08T03:51:13", "model": "gpt-oss-120b", "in": 2434, "out": 6640, "version": "openai/gpt-oss-120b-maas", "seconds": 29.5}
+{"t": "2026-12-08T03:51:49", "model": "gpt-oss-120b", "in": 3354, "out": 7836, "version": "openai/gpt-oss-120b-maas", "seconds": 35.5}
+{"t": "2026-12-08T03:52:20", "model": "gpt-oss-120b", "in": 4231, "out": 6791, "version": "openai/gpt-oss-120b-maas", "seconds": 30.6}
+{"t": "2026-12-08T03:53:04", "model": "gpt-oss-120b", "in": 2412, "out": 3682, "version": "openai/gpt-oss-120b-maas", "seconds": 17.2}
+{"t": "2026-12-08T03:53:15", "model": "gpt-oss-120b", "in": 2579, "out": 2370, "version": "openai/gpt-oss-120b-maas", "seconds": 11.1}
+{"t": "2026-12-08T03:53:24", "model": "gpt-oss-120b", "in": 2747, "out": 1889, "version": "openai/gpt-oss-120b-maas", "seconds": 8.7}
+{"t": "2026-12-08T03:54:28", "model": "gpt-oss-120b", "in": 3131, "out": 3536, "version": "openai/gpt-oss-120b-maas", "seconds": 16.3}
+{"t": "2026-12-08T04:11:51", "model": "gpt-oss-120b", "in": 2509, "out": 4563, "version": "openai/gpt-oss-120b-maas", "seconds": 23.9}
+{"t": "2026-12-08T04:19:02", "model": "gemini-3.8-flash", "in": 3464, "out": 2195, "thoughts": 20757, "version": "gemini-3.8-flash", "seconds": 156.9}
+{"t": "2026-12-08T04:20:40", "model": "gpt-oss-120b", "in": 2616, "out": 8047, "version": "openai/gpt-oss-120b-maas", "seconds": 35.6}
+{"t": "2026-12-08T04:20:56", "model": "gpt-oss-120b", "in": 3891, "out": 3337, "version": "openai/gpt-oss-120b-maas", "seconds": 15.7}
+{"t": "2026-12-08T04:21:19", "model": "gpt-oss-120b", "in": 5370, "out": 4904, "version": "openai/gpt-oss-120b-maas", "seconds": 22.0}
+{"t": "2026-12-08T04:22:16", "model": "gpt-oss-120b", "in": 2605, "out": 5273, "version": "openai/gpt-oss-120b-maas", "seconds": 24.0}
+{"t": "2026-12-08T04:22:44", "model": "gpt-oss-120b", "in": 3498, "out": 6071, "version": "openai/gpt-oss-120b-maas", "seconds": 27.8}
+{"t": "2026-12-08T04:23:12", "model": "gpt-oss-120b", "in": 4485, "out": 5788, "version": "openai/gpt-oss-120b-maas", "seconds": 27.2}
+{"t": "2026-12-08T04:24:18", "model": "gpt-oss-120b", "in": 2625, "out": 7317, "version": "openai/gpt-oss-120b-maas", "seconds": 33.4}
+{"t": "2026-12-08T04:40:10", "model": "gpt-oss-120b", "in": 3139, "out": 5150, "version": "openai/gpt-oss-120b-maas", "seconds": 27.5}
+{"t": "2026-12-08T04:45:57", "model": "gemini-3.8-flash", "in": 2863, "out": 695, "thoughts": 17429, "version": "gemini-3.8-flash", "seconds": 122.4}
+{"t": "2026-12-08T04:48:37", "model": "gemini-3.8-flash", "in": 2802, "out": 572, "thoughts": 15591, "version": "gemini-3.8-flash", "seconds": 123.9}
+{"t": "2026-12-08T04:51:16", "model": "gemini-3.8-flash", "in": 2858, "out": 519, "thoughts": 20741, "version": "gemini-3.8-flash", "seconds": 124.4}
+{"t": "2026-12-08T04:53:15", "model": "gemini-3.8-flash", "in": 2854, "out": 691, "thoughts": 13911, "version": "gemini-3.8-flash", "seconds": 84.6}
+{"t": "2026-12-08T04:54:24", "model": "gemini-3.8-flash", "in": 2784, "out": 684, "thoughts": 5173, "version": "gemini-3.8-flash", "seconds": 38.7}
+{"t": "2026-12-08T04:58:31", "model": "gemini-3.8-flash", "in": 3807, "out": 2118, "thoughts": 30573, "version": "gemini-3.8-flash", "seconds": 217.9}
+{"t": "2026-12-08T04:59:44", "model": "gpt-oss-120b", "in": 3475, "out": 5579, "version": "openai/gpt-oss-120b-maas", "seconds": 20.5}
+{"t": "2026-12-08T05:04:29", "model": "gemini-3.8-flash", "in": 3554, "out": 1742, "thoughts": 29149, "version": "gemini-3.8-flash", "seconds": 209.5}
+{"t": "2026-12-08T05:05:50", "model": "gpt-oss-120b", "in": 2473, "out": 7861, "version": "openai/gpt-oss-120b-maas", "seconds": 32.3}
+{"t": "2026-12-08T05:06:20", "model": "gpt-oss-120b", "in": 3278, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.1}
+{"t": "2026-12-08T05:06:42", "model": "gpt-oss-120b", "in": 3866, "out": 5844, "version": "openai/gpt-oss-120b-maas", "seconds": 21.6}
+{"t": "2026-12-08T05:07:37", "model": "gpt-oss-120b", "in": 2462, "out": 7713, "version": "openai/gpt-oss-120b-maas", "seconds": 27.7}
+{"t": "2026-12-08T05:07:53", "model": "gpt-oss-120b", "in": 3528, "out": 3857, "version": "openai/gpt-oss-120b-maas", "seconds": 16.0}
+{"t": "2026-12-08T05:08:17", "model": "gpt-oss-120b", "in": 4375, "out": 5948, "version": "openai/gpt-oss-120b-maas", "seconds": 24.3}
+{"t": "2026-12-08T05:09:15", "model": "gpt-oss-120b", "in": 2485, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.7}
+{"t": "2026-12-08T05:09:41", "model": "gpt-oss-120b", "in": 2528, "out": 6152, "version": "openai/gpt-oss-120b-maas", "seconds": 25.2}
+{"t": "2026-12-08T05:10:03", "model": "gpt-oss-120b", "in": 2678, "out": 6032, "version": "openai/gpt-oss-120b-maas", "seconds": 22.1}
+{"t": "2026-12-08T05:11:01", "model": "gpt-oss-120b", "in": 2446, "out": 7593, "version": "openai/gpt-oss-120b-maas", "seconds": 31.4}
+{"t": "2026-12-08T05:11:27", "model": "gpt-oss-120b", "in": 3398, "out": 7048, "version": "openai/gpt-oss-120b-maas", "seconds": 26.1}
+{"t": "2026-12-08T05:11:55", "model": "gpt-oss-120b", "in": 4570, "out": 7559, "version": "openai/gpt-oss-120b-maas", "seconds": 27.5}
+{"t": "2026-12-08T05:12:36", "model": "gpt-oss-120b", "in": 2433, "out": 4035, "version": "openai/gpt-oss-120b-maas", "seconds": 15.4}
+{"t": "2026-12-08T05:12:52", "model": "gpt-oss-120b", "in": 3490, "out": 4235, "version": "openai/gpt-oss-120b-maas", "seconds": 15.9}
+{"t": "2026-12-08T05:13:01", "model": "gpt-oss-120b", "in": 3635, "out": 2305, "version": "openai/gpt-oss-120b-maas", "seconds": 9.2}
+{"t": "2026-12-08T05:14:45", "model": "gpt-oss-120b", "in": 3194, "out": 4523, "version": "openai/gpt-oss-120b-maas", "seconds": 17.1}
+{"t": "2026-12-08T05:21:10", "model": "gemini-3.8-flash", "in": 2569, "out": 207, "thoughts": 40672, "version": "gemini-3.8-flash", "seconds": 262.6}
+{"t": "2026-12-08T05:24:44", "model": "gemini-3.8-flash", "in": 2821, "out": 1290, "thoughts": 31940, "version": "gemini-3.8-flash", "seconds": 214.3}
+{"t": "2026-12-08T05:26:40", "model": "gemini-3.8-flash", "in": 4155, "out": 1400, "thoughts": 16481, "version": "gemini-3.8-flash", "seconds": 115.9}
+{"t": "2026-12-08T05:30:28", "model": "gemini-3.8-flash", "in": 3239, "out": 1488, "thoughts": 25283, "version": "gemini-3.8-flash", "seconds": 176.9}
+{"t": "2026-12-08T05:32:53", "model": "gpt-oss-120b", "in": 2340, "out": 5955, "version": "openai/gpt-oss-120b-maas", "seconds": 26.6}
+{"t": "2026-12-08T05:33:22", "model": "gpt-oss-120b", "in": 2766, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 29.5}
+{"t": "2026-12-08T05:33:48", "model": "gpt-oss-120b", "in": 2809, "out": 7136, "version": "openai/gpt-oss-120b-maas", "seconds": 26.2}
+{"t": "2026-12-08T05:34:36", "model": "gpt-oss-120b", "in": 2356, "out": 5609, "version": "openai/gpt-oss-120b-maas", "seconds": 21.1}
+{"t": "2026-12-08T05:35:02", "model": "gpt-oss-120b", "in": 2931, "out": 7204, "version": "openai/gpt-oss-120b-maas", "seconds": 26.2}
+{"t": "2026-12-08T05:35:11", "model": "gpt-oss-120b", "in": 3573, "out": 2104, "version": "openai/gpt-oss-120b-maas", "seconds": 9.1}
+{"t": "2026-12-08T05:36:01", "model": "gpt-oss-120b", "in": 2336, "out": 6655, "version": "openai/gpt-oss-120b-maas", "seconds": 24.4}
+{"t": "2026-12-08T05:36:26", "model": "gpt-oss-120b", "in": 2750, "out": 6748, "version": "openai/gpt-oss-120b-maas", "seconds": 24.1}
+{"t": "2026-12-08T05:36:57", "model": "gpt-oss-120b", "in": 3176, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 31.1}
+{"t": "2026-12-08T05:37:31", "model": "gpt-oss-120b", "in": 2352, "out": 2056, "version": "openai/gpt-oss-120b-maas", "seconds": 7.9}
+{"t": "2026-12-08T05:37:54", "model": "gpt-oss-120b", "in": 2778, "out": 6226, "version": "openai/gpt-oss-120b-maas", "seconds": 23.1}
+{"t": "2026-12-08T05:38:14", "model": "gpt-oss-120b", "in": 3204, "out": 5189, "version": "openai/gpt-oss-120b-maas", "seconds": 19.5}
+{"t": "2026-12-08T05:38:54", "model": "gpt-oss-120b", "in": 2257, "out": 3437, "version": "openai/gpt-oss-120b-maas", "seconds": 14.7}
+{"t": "2026-12-08T05:39:10", "model": "gpt-oss-120b", "in": 2935, "out": 3449, "version": "openai/gpt-oss-120b-maas", "seconds": 15.9}
+{"t": "2026-12-08T05:39:17", "model": "gpt-oss-120b", "in": 3079, "out": 1219, "version": "openai/gpt-oss-120b-maas", "seconds": 6.2}
+{"t": "2026-12-08T05:43:15", "model": "gpt-oss-120b", "in": 70, "out": 42, "version": "openai/gpt-oss-120b-maas", "seconds": 2.7}
+{"t": "2026-12-08T05:48:06", "model": "gemini-3.8-flash", "in": 2795, "out": 1758, "thoughts": 33941, "version": "gemini-3.8-flash", "seconds": 249.8}
+{"t": "2026-12-08T05:49:35", "model": "gpt-oss-120b", "in": 2375, "out": 6549, "version": "openai/gpt-oss-120b-maas", "seconds": 23.9}
+{"t": "2026-12-08T05:49:43", "model": "gpt-oss-120b", "in": 2731, "out": 1957, "version": "openai/gpt-oss-120b-maas", "seconds": 7.8}
+{"t": "2026-12-08T05:50:01", "model": "gpt-oss-120b", "in": 3156, "out": 4940, "version": "openai/gpt-oss-120b-maas", "seconds": 18.0}
+{"t": "2026-12-08T05:50:41", "model": "gpt-oss-120b", "in": 2438, "out": 3683, "version": "openai/gpt-oss-120b-maas", "seconds": 14.7}
+{"t": "2026-12-08T05:50:52", "model": "gpt-oss-120b", "in": 2858, "out": 2807, "version": "openai/gpt-oss-120b-maas", "seconds": 11.1}
+{"t": "2026-12-08T05:51:13", "model": "gpt-oss-120b", "in": 3479, "out": 5567, "version": "openai/gpt-oss-120b-maas", "seconds": 21.3}
+{"t": "2026-12-08T05:52:08", "model": "gpt-oss-120b", "in": 2374, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.2}
+{"t": "2026-12-08T05:52:20", "model": "gpt-oss-120b", "in": 2851, "out": 2786, "version": "openai/gpt-oss-120b-maas", "seconds": 12.6}
+{"t": "2026-12-08T05:52:45", "model": "gpt-oss-120b", "in": 3403, "out": 6689, "version": "openai/gpt-oss-120b-maas", "seconds": 24.6}
+{"t": "2026-12-08T05:53:29", "model": "gpt-oss-120b", "in": 2415, "out": 5646, "version": "openai/gpt-oss-120b-maas", "seconds": 20.6}
+{"t": "2026-12-08T05:53:45", "model": "gpt-oss-120b", "in": 2824, "out": 3722, "version": "openai/gpt-oss-120b-maas", "seconds": 15.5}
+{"t": "2026-12-08T05:54:14", "model": "gpt-oss-120b", "in": 3241, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 29.4}
+{"t": "2026-12-08T06:00:37", "model": "gemini-3.8-flash", "in": 2722, "out": 1207, "thoughts": 36505, "version": "gemini-3.8-flash", "seconds": 281.7}
+{"t": "2026-12-08T06:02:37", "model": "gpt-oss-120b", "in": 2294, "out": 5078, "version": "openai/gpt-oss-120b-maas", "seconds": 20.0}
+{"t": "2026-12-08T06:03:07", "model": "gpt-oss-120b", "in": 2467, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 29.8}
+{"t": "2026-12-08T06:03:15", "model": "gpt-oss-120b", "in": 2510, "out": 2224, "version": "openai/gpt-oss-120b-maas", "seconds": 8.5}
+{"t": "2026-12-08T06:04:06", "model": "gpt-oss-120b", "in": 2228, "out": 7341, "version": "openai/gpt-oss-120b-maas", "seconds": 26.8}
+{"t": "2026-12-08T06:04:37", "model": "gpt-oss-120b", "in": 3057, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.4}
+{"t": "2026-12-08T06:05:03", "model": "gpt-oss-120b", "in": 3654, "out": 7240, "version": "openai/gpt-oss-120b-maas", "seconds": 26.6}
+{"t": "2026-12-08T06:05:42", "model": "gpt-oss-120b", "in": 2220, "out": 3225, "version": "openai/gpt-oss-120b-maas", "seconds": 12.5}
+{"t": "2026-12-08T06:06:17", "model": "gpt-oss-120b", "in": 2194, "out": 2861, "version": "openai/gpt-oss-120b-maas", "seconds": 11.9}
+{"t": "2026-12-08T06:06:42", "model": "gpt-oss-120b", "in": 2616, "out": 6738, "version": "openai/gpt-oss-120b-maas", "seconds": 25.2}
+{"t": "2026-12-08T06:06:59", "model": "gpt-oss-120b", "in": 3033, "out": 4712, "version": "openai/gpt-oss-120b-maas", "seconds": 17.2}
+{"t": "2026-12-08T06:07:52", "model": "gpt-oss-120b", "in": 2887, "out": 5717, "version": "openai/gpt-oss-120b-maas", "seconds": 21.1}
+{"t": "2026-12-08T06:12:47", "model": "gemini-3.8-flash", "in": 2441, "out": 377, "thoughts": 40195, "version": "gemini-3.8-flash", "seconds": 252.3}
+{"t": "2026-12-08T06:19:02", "model": "gemini-3.8-flash", "in": 2866, "out": 596, "thoughts": 62912, "version": "gemini-3.8-flash", "seconds": 374.3}
+{"t": "2026-12-08T06:25:20", "model": "gemini-3.8-flash", "in": 3509, "out": 945, "thoughts": 62911, "version": "gemini-3.8-flash", "seconds": 377.5}
+{"t": "2026-12-08T06:30:25", "model": "gemini-3.8-flash", "in": 3651, "out": 2567, "thoughts": 20604, "version": "gemini-3.8-flash", "seconds": 138.0}
+{"t": "2026-12-08T06:31:34", "model": "gpt-oss-120b", "in": 2787, "out": 7496, "version": "openai/gpt-oss-120b-maas", "seconds": 29.8}
+{"t": "2026-12-08T06:31:59", "model": "gpt-oss-120b", "in": 3717, "out": 6181, "version": "openai/gpt-oss-120b-maas", "seconds": 24.5}
+{"t": "2026-12-08T06:32:25", "model": "gpt-oss-120b", "in": 4650, "out": 6267, "version": "openai/gpt-oss-120b-maas", "seconds": 25.4}
+{"t": "2026-12-08T06:33:23", "model": "gpt-oss-120b", "in": 2797, "out": 6713, "version": "openai/gpt-oss-120b-maas", "seconds": 26.1}
+{"t": "2026-12-08T06:33:35", "model": "gpt-oss-120b", "in": 2907, "out": 3166, "version": "openai/gpt-oss-120b-maas", "seconds": 12.3}
+{"t": "2026-12-08T06:33:47", "model": "gpt-oss-120b", "in": 3022, "out": 3037, "version": "openai/gpt-oss-120b-maas", "seconds": 11.7}
+{"t": "2026-12-08T06:34:37", "model": "gpt-oss-120b", "in": 2792, "out": 5204, "version": "openai/gpt-oss-120b-maas", "seconds": 19.5}
+{"t": "2026-12-08T06:35:05", "model": "gpt-oss-120b", "in": 4020, "out": 7492, "version": "openai/gpt-oss-120b-maas", "seconds": 27.4}
+{"t": "2026-12-08T06:35:31", "model": "gpt-oss-120b", "in": 4989, "out": 6946, "version": "openai/gpt-oss-120b-maas", "seconds": 25.4}
+{"t": "2026-12-08T06:36:26", "model": "gpt-oss-120b", "in": 2779, "out": 6972, "version": "openai/gpt-oss-120b-maas", "seconds": 25.4}
+{"t": "2026-12-08T06:36:53", "model": "gpt-oss-120b", "in": 3796, "out": 7457, "version": "openai/gpt-oss-120b-maas", "seconds": 27.1}
+{"t": "2026-12-08T06:37:02", "model": "gpt-oss-120b", "in": 3914, "out": 2087, "version": "openai/gpt-oss-120b-maas", "seconds": 8.2}
+{"t": "2026-12-08T06:38:02", "model": "gpt-oss-120b", "in": 2774, "out": 7714, "version": "openai/gpt-oss-120b-maas", "seconds": 29.6}
+{"t": "2026-12-08T06:38:39", "model": "gpt-oss-120b", "in": 4641, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 36.8}
+{"t": "2026-12-08T06:39:00", "model": "gpt-oss-120b", "in": 5769, "out": 5703, "version": "openai/gpt-oss-120b-maas", "seconds": 21.2}
+{"t": "2026-12-08T06:39:43", "model": "gpt-oss-120b", "in": 3308, "out": 7139, "version": "openai/gpt-oss-120b-maas", "seconds": 27.7}
+{"t": "2026-12-08T06:47:10", "model": "gemini-3.8-flash", "in": 3002, "out": 883, "thoughts": 62912, "version": "gemini-3.8-flash", "seconds": 410.8}
+{"t": "2026-12-08T06:53:51", "model": "gemini-3.8-flash", "in": 3960, "out": 1185, "thoughts": 62910, "version": "gemini-3.8-flash", "seconds": 400.8}
+{"t": "2026-12-08T07:00:32", "model": "gemini-3.8-flash", "in": 5220, "out": 879, "thoughts": 62913, "version": "gemini-3.8-flash", "seconds": 400.8}
+{"t": "2026-12-08T07:03:55", "model": "gpt-oss-120b", "in": 2513, "out": 5807, "version": "openai/gpt-oss-120b-maas", "seconds": 25.9}
+{"t": "2026-12-08T07:04:08", "model": "gpt-oss-120b", "in": 2659, "out": 3341, "version": "openai/gpt-oss-120b-maas", "seconds": 12.7}
+{"t": "2026-12-08T07:04:19", "model": "gpt-oss-120b", "in": 2815, "out": 2863, "version": "openai/gpt-oss-120b-maas", "seconds": 11.9}
+{"t": "2026-12-08T07:04:50", "model": "gpt-oss-120b", "in": 2492, "out": 6757, "version": "openai/gpt-oss-120b-maas", "seconds": 25.0}
+{"t": "2026-12-08T07:05:10", "model": "gpt-oss-120b", "in": 3741, "out": 5316, "version": "openai/gpt-oss-120b-maas", "seconds": 19.6}
+{"t": "2026-12-08T07:05:39", "model": "gpt-oss-120b", "in": 4526, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 29.1}
+{"t": "2026-12-08T07:06:13", "model": "gpt-oss-120b", "in": 2502, "out": 7309, "version": "openai/gpt-oss-120b-maas", "seconds": 27.6}
+{"t": "2026-12-08T07:06:24", "model": "gpt-oss-120b", "in": 2655, "out": 3053, "version": "openai/gpt-oss-120b-maas", "seconds": 11.2}
+{"t": "2026-12-08T07:06:44", "model": "gpt-oss-120b", "in": 3416, "out": 5173, "version": "openai/gpt-oss-120b-maas", "seconds": 19.0}
+{"t": "2026-12-08T07:07:04", "model": "gpt-oss-120b", "in": 2481, "out": 4113, "version": "openai/gpt-oss-120b-maas", "seconds": 15.1}
+{"t": "2026-12-08T07:07:35", "model": "gpt-oss-120b", "in": 3468, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.5}
+{"t": "2026-12-08T07:08:04", "model": "gpt-oss-120b", "in": 3511, "out": 8027, "version": "openai/gpt-oss-120b-maas", "seconds": 28.6}
+{"t": "2026-12-08T07:08:30", "model": "gpt-oss-120b", "in": 2525, "out": 5823, "version": "openai/gpt-oss-120b-maas", "seconds": 21.1}
+{"t": "2026-12-08T07:08:59", "model": "gpt-oss-120b", "in": 3330, "out": 7834, "version": "openai/gpt-oss-120b-maas", "seconds": 28.8}
+{"t": "2026-12-08T07:09:27", "model": "gpt-oss-120b", "in": 4300, "out": 7645, "version": "openai/gpt-oss-120b-maas", "seconds": 27.5}
+{"t": "2026-12-08T07:09:43", "model": "gpt-oss-120b", "in": 2504, "out": 2691, "version": "openai/gpt-oss-120b-maas", "seconds": 10.2}
+{"t": "2026-12-08T07:09:56", "model": "gpt-oss-120b", "in": 3361, "out": 3506, "version": "openai/gpt-oss-120b-maas", "seconds": 13.1}
+{"t": "2026-12-08T07:10:23", "model": "gpt-oss-120b", "in": 4340, "out": 7662, "version": "openai/gpt-oss-120b-maas", "seconds": 27.3}
+{"t": "2026-12-08T07:10:56", "model": "gpt-oss-120b", "in": 2486, "out": 7475, "version": "openai/gpt-oss-120b-maas", "seconds": 27.3}
+{"t": "2026-12-08T07:11:09", "model": "gpt-oss-120b", "in": 3260, "out": 3357, "version": "openai/gpt-oss-120b-maas", "seconds": 12.6}
+{"t": "2026-12-08T07:11:18", "model": "gpt-oss-120b", "in": 3409, "out": 2258, "version": "openai/gpt-oss-120b-maas", "seconds": 9.3}
+{"t": "2026-12-08T07:11:43", "model": "gpt-oss-120b", "in": 2465, "out": 5259, "version": "openai/gpt-oss-120b-maas", "seconds": 19.4}
+{"t": "2026-12-08T07:12:00", "model": "gpt-oss-120b", "in": 2620, "out": 4424, "version": "openai/gpt-oss-120b-maas", "seconds": 16.6}
+{"t": "2026-12-08T07:12:11", "model": "gpt-oss-120b", "in": 2786, "out": 2733, "version": "openai/gpt-oss-120b-maas", "seconds": 10.4}
+{"t": "2026-12-08T07:12:28", "model": "gpt-oss-120b", "in": 2473, "out": 3090, "version": "openai/gpt-oss-120b-maas", "seconds": 12.0}
+{"t": "2026-12-08T07:12:37", "model": "gpt-oss-120b", "in": 2615, "out": 2382, "version": "openai/gpt-oss-120b-maas", "seconds": 9.2}
+{"t": "2026-12-08T07:12:45", "model": "gpt-oss-120b", "in": 2769, "out": 1959, "version": "openai/gpt-oss-120b-maas", "seconds": 7.9}
+{"t": "2026-12-08T07:13:10", "model": "gpt-oss-120b", "in": 2452, "out": 4950, "version": "openai/gpt-oss-120b-maas", "seconds": 18.4}
+{"t": "2026-12-08T07:13:16", "model": "gpt-oss-120b", "in": 3349, "out": 1452, "version": "openai/gpt-oss-120b-maas", "seconds": 6.0}
+{"t": "2026-12-08T07:13:36", "model": "gpt-oss-120b", "in": 4204, "out": 5464, "version": "openai/gpt-oss-120b-maas", "seconds": 20.3}
+{"t": "2026-12-08T07:13:59", "model": "gemini-3.8-flash", "in": 2643, "out": 643, "thoughts": 1661, "version": "gemini-3.8-flash", "seconds": 15.9}
+{"t": "2026-12-08T07:21:20", "model": "gemini-3.8-flash", "in": 2631, "out": 875, "thoughts": 62911, "version": "gemini-3.8-flash", "seconds": 434.7}
+{"t": "2026-12-08T07:27:50", "model": "gemini-3.8-flash", "in": 3550, "out": 835, "thoughts": 62911, "version": "gemini-3.8-flash", "seconds": 389.6}
+{"t": "2026-12-08T07:34:05", "model": "gemini-3.8-flash", "in": 4429, "out": 845, "thoughts": 62914, "version": "gemini-3.8-flash", "seconds": 375.0}
+{"t": "2026-12-08T07:40:26", "model": "gemini-3.8-flash", "in": 2609, "out": 979, "thoughts": 62912, "version": "gemini-3.8-flash", "seconds": 375.2}
+{"t": "2026-12-08T07:46:06", "model": "gemini-3.8-flash", "in": 3632, "out": 1087, "thoughts": 62912, "version": "gemini-3.8-flash", "seconds": 339.7}
+{"t": "2026-12-08T07:49:24", "model": "gemini-3.8-flash", "in": 4763, "out": 1027, "thoughts": 36202, "version": "gemini-3.8-flash", "seconds": 198.0}
+{"t": "2026-12-08T07:52:46", "model": "gemini-3.8-flash", "in": 2611, "out": 199, "thoughts": 33985, "version": "gemini-3.8-flash", "seconds": 197.2}
+{"t": "2026-12-08T07:57:59", "model": "gemini-3.8-flash", "in": 2854, "out": 1385, "thoughts": 52362, "version": "gemini-3.8-flash", "seconds": 312.2}
+{"t": "2026-12-08T08:00:15", "model": "gemini-3.8-flash", "in": 4283, "out": 589, "thoughts": 18625, "version": "gemini-3.8-flash", "seconds": 135.7}
+{"t": "2026-12-08T08:04:29", "model": "gemini-3.8-flash", "in": 2589, "out": 158, "thoughts": 32149, "version": "gemini-3.8-flash", "seconds": 248.9}
+{"t": "2026-12-08T08:08:38", "model": "gemini-3.8-flash", "in": 2791, "out": 939, "thoughts": 32674, "version": "gemini-3.8-flash", "seconds": 248.7}
+{"t": "2026-12-08T08:12:26", "model": "gemini-3.8-flash", "in": 3774, "out": 1126, "thoughts": 39637, "version": "gemini-3.8-flash", "seconds": 228.4}
+{"t": "2026-12-08T08:15:24", "model": "gpt-oss-120b", "in": 2380, "out": 6606, "version": "openai/gpt-oss-120b-maas", "seconds": 24.6}
+{"t": "2026-12-08T08:15:36", "model": "gpt-oss-120b", "in": 2880, "out": 2994, "version": "openai/gpt-oss-120b-maas", "seconds": 11.1}
+{"t": "2026-12-08T08:16:01", "model": "gpt-oss-120b", "in": 3269, "out": 7009, "version": "openai/gpt-oss-120b-maas", "seconds": 25.6}
+{"t": "2026-12-08T08:16:15", "model": "gpt-oss-120b", "in": 2359, "out": 2216, "version": "openai/gpt-oss-120b-maas", "seconds": 8.4}
+{"t": "2026-12-08T08:16:34", "model": "gpt-oss-120b", "in": 2749, "out": 4877, "version": "openai/gpt-oss-120b-maas", "seconds": 19.5}
+{"t": "2026-12-08T08:17:01", "model": "gpt-oss-120b", "in": 3281, "out": 7202, "version": "openai/gpt-oss-120b-maas", "seconds": 27.0}
+{"t": "2026-12-08T08:17:31", "model": "gpt-oss-120b", "in": 2396, "out": 6752, "version": "openai/gpt-oss-120b-maas", "seconds": 24.3}
+{"t": "2026-12-08T08:17:53", "model": "gpt-oss-120b", "in": 3232, "out": 5754, "version": "openai/gpt-oss-120b-maas", "seconds": 21.5}
+{"t": "2026-12-08T08:18:07", "model": "gpt-oss-120b", "in": 3882, "out": 3894, "version": "openai/gpt-oss-120b-maas", "seconds": 14.2}
+{"t": "2026-12-08T08:18:19", "model": "gpt-oss-120b", "in": 2375, "out": 1828, "version": "openai/gpt-oss-120b-maas", "seconds": 7.3}
+{"t": "2026-12-08T08:18:37", "model": "gpt-oss-120b", "in": 2753, "out": 4761, "version": "openai/gpt-oss-120b-maas", "seconds": 17.9}
+{"t": "2026-12-08T08:18:59", "model": "gpt-oss-120b", "in": 3259, "out": 6044, "version": "openai/gpt-oss-120b-maas", "seconds": 22.2}
+{"t": "2026-12-08T08:19:12", "model": "gpt-oss-120b", "in": 2376, "out": 1713, "version": "openai/gpt-oss-120b-maas", "seconds": 7.3}
+{"t": "2026-12-08T08:19:34", "model": "gpt-oss-120b", "in": 2773, "out": 5959, "version": "openai/gpt-oss-120b-maas", "seconds": 21.9}
+{"t": "2026-12-08T08:19:41", "model": "gpt-oss-120b", "in": 3302, "out": 1867, "version": "openai/gpt-oss-120b-maas", "seconds": 7.3}
+{"t": "2026-12-08T08:19:59", "model": "gpt-oss-120b", "in": 2355, "out": 3408, "version": "openai/gpt-oss-120b-maas", "seconds": 12.7}
+{"t": "2026-12-08T08:20:21", "model": "gpt-oss-120b", "in": 2776, "out": 5744, "version": "openai/gpt-oss-120b-maas", "seconds": 21.6}
+{"t": "2026-12-08T08:20:50", "model": "gpt-oss-120b", "in": 3337, "out": 8144, "version": "openai/gpt-oss-120b-maas", "seconds": 29.4}
+{"t": "2026-12-08T08:21:13", "model": "gpt-oss-120b", "in": 2392, "out": 4507, "version": "openai/gpt-oss-120b-maas", "seconds": 16.6}
+{"t": "2026-12-08T08:21:41", "model": "gpt-oss-120b", "in": 2843, "out": 7604, "version": "openai/gpt-oss-120b-maas", "seconds": 28.0}
+{"t": "2026-12-08T08:22:04", "model": "gpt-oss-120b", "in": 3339, "out": 6411, "version": "openai/gpt-oss-120b-maas", "seconds": 23.4}
+{"t": "2026-12-08T08:22:31", "model": "gpt-oss-120b", "in": 2371, "out": 5857, "version": "openai/gpt-oss-120b-maas", "seconds": 21.5}
+{"t": "2026-12-08T08:22:42", "model": "gpt-oss-120b", "in": 2895, "out": 2953, "version": "openai/gpt-oss-120b-maas", "seconds": 11.2}
+{"t": "2026-12-08T08:23:00", "model": "gpt-oss-120b", "in": 3313, "out": 4603, "version": "openai/gpt-oss-120b-maas", "seconds": 17.1}
+{"t": "2026-12-08T08:23:22", "model": "gpt-oss-120b", "in": 2297, "out": 4429, "version": "openai/gpt-oss-120b-maas", "seconds": 17.1}
+{"t": "2026-12-08T08:23:37", "model": "gpt-oss-120b", "in": 3074, "out": 3821, "version": "openai/gpt-oss-120b-maas", "seconds": 14.5}
+{"t": "2026-12-08T08:23:49", "model": "gpt-oss-120b", "in": 3551, "out": 3193, "version": "openai/gpt-oss-120b-maas", "seconds": 11.8}
+{"t": "2026-12-08T08:24:05", "model": "gpt-oss-120b", "in": 2276, "out": 2706, "version": "openai/gpt-oss-120b-maas", "seconds": 10.5}
+{"t": "2026-12-08T08:24:13", "model": "gpt-oss-120b", "in": 2451, "out": 2147, "version": "openai/gpt-oss-120b-maas", "seconds": 8.8}
+{"t": "2026-12-08T08:24:22", "model": "gpt-oss-120b", "in": 2902, "out": 2008, "version": "openai/gpt-oss-120b-maas", "seconds": 8.4}
+{"t": "2026-12-08T08:28:21", "model": "gemini-3.8-flash", "in": 2483, "out": 493, "thoughts": 34349, "version": "gemini-3.8-flash", "seconds": 233.1}
+{"t": "2026-12-08T08:34:21", "model": "gemini-3.8-flash", "in": 3023, "out": 688, "thoughts": 62912, "version": "gemini-3.8-flash", "seconds": 359.7}
+{"t": "2026-12-08T08:40:48", "model": "gemini-3.8-flash", "in": 3758, "out": 837, "thoughts": 62914, "version": "gemini-3.8-flash", "seconds": 387.5}
+{"t": "2026-12-08T08:44:39", "model": "gemini-3.8-flash", "in": 2461, "out": 369, "thoughts": 33911, "version": "gemini-3.8-flash", "seconds": 224.9}
+{"t": "2026-12-08T08:51:01", "model": "gemini-3.8-flash", "in": 2877, "out": 802, "thoughts": 62912, "version": "gemini-3.8-flash", "seconds": 382.2}
+{"t": "2026-12-08T08:57:28", "model": "gemini-3.8-flash", "in": 3726, "out": 908, "thoughts": 62914, "version": "gemini-3.8-flash", "seconds": 386.9}
+{"t": "2026-12-08T08:58:00", "model": "gpt-oss-120b", "in": 2827, "out": 6008, "version": "openai/gpt-oss-120b-maas", "seconds": 24.5}
+{"t": "2026-12-08T08:58:13", "model": "gpt-oss-120b", "in": 4316, "out": 3290, "version": "openai/gpt-oss-120b-maas", "seconds": 13.1}
+{"t": "2026-12-08T08:58:39", "model": "gpt-oss-120b", "in": 5341, "out": 7059, "version": "openai/gpt-oss-120b-maas", "seconds": 26.2}
+{"t": "2026-12-08T08:59:04", "model": "gpt-oss-120b", "in": 2806, "out": 5013, "version": "openai/gpt-oss-120b-maas", "seconds": 18.5}
+{"t": "2026-12-08T08:59:14", "model": "gpt-oss-120b", "in": 2923, "out": 2503, "version": "openai/gpt-oss-120b-maas", "seconds": 10.4}
+{"t": "2026-12-08T08:59:23", "model": "gpt-oss-120b", "in": 3045, "out": 2026, "version": "openai/gpt-oss-120b-maas", "seconds": 8.4}
+{"t": "2026-12-08T08:59:59", "model": "gpt-oss-120b", "in": 2837, "out": 6940, "version": "openai/gpt-oss-120b-maas", "seconds": 29.8}
+{"t": "2026-12-08T09:00:30", "model": "gpt-oss-120b", "in": 3864, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.7}
+{"t": "2026-12-08T09:00:52", "model": "gpt-oss-120b", "in": 5279, "out": 6176, "version": "openai/gpt-oss-120b-maas", "seconds": 22.3}
+{"t": "2026-12-08T09:01:16", "model": "gpt-oss-120b", "in": 2816, "out": 4794, "version": "openai/gpt-oss-120b-maas", "seconds": 18.3}
+{"t": "2026-12-08T09:01:33", "model": "gpt-oss-120b", "in": 2934, "out": 4231, "version": "openai/gpt-oss-120b-maas", "seconds": 16.0}
+{"t": "2026-12-08T09:01:40", "model": "gpt-oss-120b", "in": 3055, "out": 1881, "version": "openai/gpt-oss-120b-maas", "seconds": 7.7}
+{"t": "2026-12-08T09:02:17", "model": "gpt-oss-120b", "in": 2832, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.2}
+{"t": "2026-12-08T09:02:44", "model": "gpt-oss-120b", "in": 3147, "out": 7008, "version": "openai/gpt-oss-120b-maas", "seconds": 26.5}
+{"t": "2026-12-08T09:03:06", "model": "gpt-oss-120b", "in": 4487, "out": 6013, "version": "openai/gpt-oss-120b-maas", "seconds": 22.6}
+{"t": "2026-12-08T09:03:36", "model": "gpt-oss-120b", "in": 2811, "out": 6249, "version": "openai/gpt-oss-120b-maas", "seconds": 23.2}
+{"t": "2026-12-08T09:03:48", "model": "gpt-oss-120b", "in": 2931, "out": 3031, "version": "openai/gpt-oss-120b-maas", "seconds": 11.4}
+{"t": "2026-12-08T09:04:01", "model": "gpt-oss-120b", "in": 3601, "out": 3155, "version": "openai/gpt-oss-120b-maas", "seconds": 12.7}
+{"t": "2026-12-08T09:04:32", "model": "gpt-oss-120b", "in": 2819, "out": 6419, "version": "openai/gpt-oss-120b-maas", "seconds": 24.6}
+{"t": "2026-12-08T09:04:56", "model": "gpt-oss-120b", "in": 3683, "out": 6394, "version": "openai/gpt-oss-120b-maas", "seconds": 23.7}
+{"t": "2026-12-08T09:05:08", "model": "gpt-oss-120b", "in": 3869, "out": 3259, "version": "openai/gpt-oss-120b-maas", "seconds": 12.4}
+{"t": "2026-12-08T09:05:39", "model": "gpt-oss-120b", "in": 2798, "out": 6796, "version": "openai/gpt-oss-120b-maas", "seconds": 24.7}
+{"t": "2026-12-08T09:06:10", "model": "gpt-oss-120b", "in": 3932, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.1}
+{"t": "2026-12-08T09:06:24", "model": "gpt-oss-120b", "in": 3975, "out": 3722, "version": "openai/gpt-oss-120b-maas", "seconds": 14.3}
+{"t": "2026-12-08T09:07:06", "model": "gpt-oss-120b", "in": 2814, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 36.3}
+{"t": "2026-12-08T09:07:33", "model": "gpt-oss-120b", "in": 3816, "out": 7496, "version": "openai/gpt-oss-120b-maas", "seconds": 27.4}
+{"t": "2026-12-08T09:07:54", "model": "gpt-oss-120b", "in": 4593, "out": 5613, "version": "openai/gpt-oss-120b-maas", "seconds": 20.9}
+{"t": "2026-12-08T09:08:26", "model": "gpt-oss-120b", "in": 2793, "out": 7092, "version": "openai/gpt-oss-120b-maas", "seconds": 26.3}
+{"t": "2026-12-08T09:08:57", "model": "gpt-oss-120b", "in": 3945, "out": 7337, "version": "openai/gpt-oss-120b-maas", "seconds": 30.7}
+{"t": "2026-12-08T09:09:19", "model": "gpt-oss-120b", "in": 5134, "out": 5520, "version": "openai/gpt-oss-120b-maas", "seconds": 21.0}
+{"t": "2026-12-08T09:16:15", "model": "gemini-3.8-flash", "in": 3044, "out": null, "thoughts": 62914, "version": "gemini-3.8-flash", "seconds": 409.3}
+{"t": "2026-12-08T09:23:09", "model": "gemini-3.8-flash", "in": 3076, "out": 814, "thoughts": 62910, "version": "gemini-3.8-flash", "seconds": 414.0}
+{"t": "2026-12-08T09:30:00", "model": "gemini-3.8-flash", "in": 3948, "out": 632, "thoughts": 62912, "version": "gemini-3.8-flash", "seconds": 410.4}
+{"t": "2026-12-08T09:37:09", "model": "gemini-3.8-flash", "in": 3022, "out": 1045, "thoughts": 62913, "version": "gemini-3.8-flash", "seconds": 422.4}
+{"t": "2026-12-08T09:44:08", "model": "gemini-3.8-flash", "in": 4125, "out": null, "thoughts": 62912, "version": "gemini-3.8-flash", "seconds": 418.7}
+{"t": "2026-12-08T09:51:16", "model": "gemini-3.8-flash", "in": 4157, "out": 2619, "thoughts": 62912, "version": "gemini-3.8-flash", "seconds": 427.8}
+{"t": "2026-12-08T09:52:32", "model": "gpt-oss-120b", "in": 2415, "out": 7866, "version": "openai/gpt-oss-120b-maas", "seconds": 28.0}
+{"t": "2026-12-08T09:52:46", "model": "gpt-oss-120b", "in": 3072, "out": 3606, "version": "openai/gpt-oss-120b-maas", "seconds": 14.1}
+{"t": "2026-12-08T09:53:01", "model": "gpt-oss-120b", "in": 3519, "out": 3718, "version": "openai/gpt-oss-120b-maas", "seconds": 14.7}
+{"t": "2026-12-08T09:53:40", "model": "gpt-oss-120b", "in": 2394, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 32.8}
+{"t": "2026-12-08T09:53:54", "model": "gpt-oss-120b", "in": 2733, "out": 3903, "version": "openai/gpt-oss-120b-maas", "seconds": 14.5}
+{"t": "2026-12-08T09:54:06", "model": "gpt-oss-120b", "in": 3279, "out": 3092, "version": "openai/gpt-oss-120b-maas", "seconds": 12.3}
+{"t": "2026-12-08T09:54:38", "model": "gpt-oss-120b", "in": 2478, "out": 6776, "version": "openai/gpt-oss-120b-maas", "seconds": 26.3}
+{"t": "2026-12-08T09:54:57", "model": "gpt-oss-120b", "in": 2630, "out": 4630, "version": "openai/gpt-oss-120b-maas", "seconds": 19.0}
+{"t": "2026-12-08T09:55:19", "model": "gpt-oss-120b", "in": 2785, "out": 5536, "version": "openai/gpt-oss-120b-maas", "seconds": 22.2}
+{"t": "2026-12-08T09:55:55", "model": "gpt-oss-120b", "in": 2457, "out": 7001, "version": "openai/gpt-oss-120b-maas", "seconds": 30.2}
+{"t": "2026-12-08T09:56:26", "model": "gpt-oss-120b", "in": 3071, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 31.4}
+{"t": "2026-12-08T09:56:46", "model": "gpt-oss-120b", "in": 3651, "out": 5127, "version": "openai/gpt-oss-120b-maas", "seconds": 19.4}
+{"t": "2026-12-08T09:57:20", "model": "gpt-oss-120b", "in": 2414, "out": 8000, "version": "openai/gpt-oss-120b-maas", "seconds": 28.9}
+{"t": "2026-12-08T09:57:44", "model": "gpt-oss-120b", "in": 3119, "out": 6483, "version": "openai/gpt-oss-120b-maas", "seconds": 23.7}
+{"t": "2026-12-08T09:57:56", "model": "gpt-oss-120b", "in": 3258, "out": 3345, "version": "openai/gpt-oss-120b-maas", "seconds": 12.6}
+{"t": "2026-12-08T09:58:10", "model": "gpt-oss-120b", "in": 2393, "out": 2025, "version": "openai/gpt-oss-120b-maas", "seconds": 8.1}
+{"t": "2026-12-08T09:58:23", "model": "gpt-oss-120b", "in": 2759, "out": 3125, "version": "openai/gpt-oss-120b-maas", "seconds": 12.6}
+{"t": "2026-12-08T09:58:36", "model": "gpt-oss-120b", "in": 3121, "out": 3013, "version": "openai/gpt-oss-120b-maas", "seconds": 12.5}
+{"t": "2026-12-08T09:58:55", "model": "gpt-oss-120b", "in": 2455, "out": 3299, "version": "openai/gpt-oss-120b-maas", "seconds": 14.2}
+{"t": "2026-12-08T09:59:24", "model": "gpt-oss-120b", "in": 2874, "out": 8090, "version": "openai/gpt-oss-120b-maas", "seconds": 28.9}
+{"t": "2026-12-08T09:59:57", "model": "gpt-oss-120b", "in": 3526, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 32.8}
+{"t": "2026-12-08T10:00:36", "model": "gpt-oss-120b", "in": 2434, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 31.5}
+{"t": "2026-12-08T10:00:48", "model": "gpt-oss-120b", "in": 3064, "out": 2933, "version": "openai/gpt-oss-120b-maas", "seconds": 11.8}
+{"t": "2026-12-08T10:01:19", "model": "gpt-oss-120b", "in": 3435, "out": 7900, "version": "openai/gpt-oss-120b-maas", "seconds": 31.5}
+{"t": "2026-12-08T10:01:45", "model": "gemini-3.8-flash", "in": 2419, "out": 655, "thoughts": 2223, "version": "gemini-3.8-flash", "seconds": 19.9}
+{"t": "2026-12-08T10:02:22", "model": "gpt-oss-120b", "in": 2892, "out": 3602, "version": "openai/gpt-oss-120b-maas", "seconds": 13.9}
+{"t": "2026-12-08T10:02:52", "model": "gpt-oss-120b", "in": 3713, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 29.9}
+{"t": "2026-12-08T10:03:24", "model": "gpt-oss-120b", "in": 4395, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 31.5}
+{"t": "2026-12-08T10:03:54", "model": "gpt-oss-120b", "in": 2871, "out": 6415, "version": "openai/gpt-oss-120b-maas", "seconds": 24.5}
+{"t": "2026-12-08T10:04:24", "model": "gpt-oss-120b", "in": 3783, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 29.7}
+{"t": "2026-12-08T10:04:47", "model": "gpt-oss-120b", "in": 3826, "out": 6242, "version": "openai/gpt-oss-120b-maas", "seconds": 22.6}
+{"t": "2026-12-08T10:05:22", "model": "gpt-oss-120b", "in": 2914, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 29.1}
+{"t": "2026-12-08T10:05:41", "model": "gpt-oss-120b", "in": 2957, "out": 4707, "version": "openai/gpt-oss-120b-maas", "seconds": 18.8}
+{"t": "2026-12-08T10:05:53", "model": "gpt-oss-120b", "in": 3663, "out": 3034, "version": "openai/gpt-oss-120b-maas", "seconds": 11.8}
+{"t": "2026-12-08T10:06:29", "model": "gpt-oss-120b", "in": 2893, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 29.5}
+{"t": "2026-12-08T10:06:55", "model": "gpt-oss-120b", "in": 2936, "out": 7209, "version": "openai/gpt-oss-120b-maas", "seconds": 26.3}
+{"t": "2026-12-08T10:07:22", "model": "gpt-oss-120b", "in": 3792, "out": 7517, "version": "openai/gpt-oss-120b-maas", "seconds": 27.3}
+{"t": "2026-12-08T10:07:52", "model": "gpt-oss-120b", "in": 2895, "out": 6377, "version": "openai/gpt-oss-120b-maas", "seconds": 23.1}
+{"t": "2026-12-08T10:08:02", "model": "gpt-oss-120b", "in": 3090, "out": 2618, "version": "openai/gpt-oss-120b-maas", "seconds": 10.0}
+{"t": "2026-12-08T10:08:11", "model": "gpt-oss-120b", "in": 3286, "out": 2191, "version": "openai/gpt-oss-120b-maas", "seconds": 8.9}
+{"t": "2026-12-08T10:08:47", "model": "gpt-oss-120b", "in": 2874, "out": 8088, "version": "openai/gpt-oss-120b-maas", "seconds": 29.6}
+{"t": "2026-12-08T10:09:03", "model": "gpt-oss-120b", "in": 2982, "out": 4269, "version": "openai/gpt-oss-120b-maas", "seconds": 15.9}
+{"t": "2026-12-08T10:09:25", "model": "gpt-oss-120b", "in": 3091, "out": 5753, "version": "openai/gpt-oss-120b-maas", "seconds": 21.3}
+{"t": "2026-12-08T10:10:01", "model": "gpt-oss-120b", "in": 2896, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.5}
+{"t": "2026-12-08T10:10:26", "model": "gpt-oss-120b", "in": 3464, "out": 6701, "version": "openai/gpt-oss-120b-maas", "seconds": 24.8}
+{"t": "2026-12-08T10:10:42", "model": "gpt-oss-120b", "in": 4941, "out": 3957, "version": "openai/gpt-oss-120b-maas", "seconds": 15.6}
+{"t": "2026-12-08T10:11:17", "model": "gpt-oss-120b", "in": 2875, "out": 7614, "version": "openai/gpt-oss-120b-maas", "seconds": 29.0}
+{"t": "2026-12-08T10:11:35", "model": "gpt-oss-120b", "in": 4292, "out": 4657, "version": "openai/gpt-oss-120b-maas", "seconds": 18.2}
+{"t": "2026-12-08T10:11:50", "model": "gpt-oss-120b", "in": 5139, "out": 3824, "version": "openai/gpt-oss-120b-maas", "seconds": 14.2}
+{"t": "2026-12-08T10:12:27", "model": "gpt-oss-120b", "in": 2893, "out": 7627, "version": "openai/gpt-oss-120b-maas", "seconds": 30.9}
+{"t": "2026-12-08T10:12:43", "model": "gpt-oss-120b", "in": 3015, "out": 4169, "version": "openai/gpt-oss-120b-maas", "seconds": 15.9}
+{"t": "2026-12-08T10:12:59", "model": "gpt-oss-120b", "in": 3137, "out": 4197, "version": "openai/gpt-oss-120b-maas", "seconds": 15.6}
+{"t": "2026-12-08T10:20:20", "model": "gemini-3.8-flash", "in": 3061, "out": 2617, "thoughts": 62915, "version": "gemini-3.8-flash", "seconds": 428.8}
+{"t": "2026-12-08T10:25:56", "model": "gemini-3.8-flash", "in": 4591, "out": 686, "thoughts": 49187, "version": "gemini-3.8-flash", "seconds": 335.8}
+{"t": "2026-12-08T10:29:34", "model": "gemini-3.8-flash", "in": 3074, "out": 528, "thoughts": 28518, "version": "gemini-3.8-flash", "seconds": 211.2}
+{"t": "2026-12-08T10:30:08", "model": "gpt-oss-120b", "in": 2864, "out": 7512, "version": "openai/gpt-oss-120b-maas", "seconds": 27.3}
+{"t": "2026-12-08T10:30:21", "model": "gpt-oss-120b", "in": 4283, "out": 3164, "version": "openai/gpt-oss-120b-maas", "seconds": 12.5}
+{"t": "2026-12-08T10:30:51", "model": "gpt-oss-120b", "in": 2853, "out": 6581, "version": "openai/gpt-oss-120b-maas", "seconds": 24.1}
+{"t": "2026-12-08T10:31:00", "model": "gpt-oss-120b", "in": 4061, "out": 2125, "version": "openai/gpt-oss-120b-maas", "seconds": 8.8}
+{"t": "2026-12-08T10:31:30", "model": "gpt-oss-120b", "in": 2869, "out": 6358, "version": "openai/gpt-oss-120b-maas", "seconds": 23.4}
+{"t": "2026-12-08T10:32:06", "model": "gpt-oss-120b", "in": 2690, "out": 7380, "version": "openai/gpt-oss-120b-maas", "seconds": 28.8}
+{"t": "2026-12-08T10:32:27", "model": "gpt-oss-120b", "in": 3338, "out": 5706, "version": "openai/gpt-oss-120b-maas", "seconds": 20.7}
+{"t": "2026-12-08T10:32:55", "model": "gpt-oss-120b", "in": 4038, "out": 7530, "version": "openai/gpt-oss-120b-maas", "seconds": 28.1}
+{"t": "2026-12-08T10:33:33", "model": "gpt-oss-120b", "in": 2669, "out": 6551, "version": "openai/gpt-oss-120b-maas", "seconds": 30.7}
+{"t": "2026-12-08T10:34:00", "model": "gpt-oss-120b", "in": 3488, "out": 6810, "version": "openai/gpt-oss-120b-maas", "seconds": 26.8}
+{"t": "2026-12-08T10:34:31", "model": "gpt-oss-120b", "in": 4304, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.9}
+{"t": "2026-12-08T10:35:01", "model": "gpt-oss-120b", "in": 2680, "out": 6338, "version": "openai/gpt-oss-120b-maas", "seconds": 22.9}
+{"t": "2026-12-08T10:35:13", "model": "gpt-oss-120b", "in": 3791, "out": 3192, "version": "openai/gpt-oss-120b-maas", "seconds": 12.6}
+{"t": "2026-12-08T10:35:44", "model": "gpt-oss-120b", "in": 4690, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 31.0}
+{"t": "2026-12-08T10:36:10", "model": "gpt-oss-120b", "in": 2659, "out": 5065, "version": "openai/gpt-oss-120b-maas", "seconds": 19.2}
+{"t": "2026-12-08T10:36:40", "model": "gpt-oss-120b", "in": 3580, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.4}
+{"t": "2026-12-08T10:37:09", "model": "gpt-oss-120b", "in": 4334, "out": 8043, "version": "openai/gpt-oss-120b-maas", "seconds": 28.9}
+{"t": "2026-12-08T10:37:44", "model": "gpt-oss-120b", "in": 2696, "out": 7172, "version": "openai/gpt-oss-120b-maas", "seconds": 26.1}
+{"t": "2026-12-08T10:38:17", "model": "gpt-oss-120b", "in": 3806, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 32.9}
+{"t": "2026-12-08T10:38:41", "model": "gpt-oss-120b", "in": 4821, "out": 6458, "version": "openai/gpt-oss-120b-maas", "seconds": 23.7}
+{"t": "2026-12-08T10:39:15", "model": "gpt-oss-120b", "in": 2675, "out": 7524, "version": "openai/gpt-oss-120b-maas", "seconds": 27.5}
+{"t": "2026-12-08T10:39:27", "model": "gpt-oss-120b", "in": 3861, "out": 3185, "version": "openai/gpt-oss-120b-maas", "seconds": 11.9}
+{"t": "2026-12-08T10:39:56", "model": "gpt-oss-120b", "in": 4791, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 29.2}
+{"t": "2026-12-08T10:40:24", "model": "gpt-oss-120b", "in": 2696, "out": 6079, "version": "openai/gpt-oss-120b-maas", "seconds": 22.4}
+{"t": "2026-12-08T10:40:52", "model": "gpt-oss-120b", "in": 3550, "out": 7382, "version": "openai/gpt-oss-120b-maas", "seconds": 27.2}
+{"t": "2026-12-08T10:41:17", "model": "gpt-oss-120b", "in": 4310, "out": 6729, "version": "openai/gpt-oss-120b-maas", "seconds": 25.0}
+{"t": "2026-12-08T10:41:53", "model": "gpt-oss-120b", "in": 2675, "out": 7579, "version": "openai/gpt-oss-120b-maas", "seconds": 29.9}
+{"t": "2026-12-08T10:42:04", "model": "gpt-oss-120b", "in": 3440, "out": 3054, "version": "openai/gpt-oss-120b-maas", "seconds": 11.6}
+{"t": "2026-12-08T10:42:31", "model": "gpt-oss-120b", "in": 4298, "out": 6538, "version": "openai/gpt-oss-120b-maas", "seconds": 26.1}
+{"t": "2026-12-08T10:42:54", "model": "gpt-oss-120b", "in": 2681, "out": 3969, "version": "openai/gpt-oss-120b-maas", "seconds": 16.4}
+{"t": "2026-12-08T10:43:17", "model": "gpt-oss-120b", "in": 3449, "out": 6519, "version": "openai/gpt-oss-120b-maas", "seconds": 23.5}
+{"t": "2026-12-08T10:43:47", "model": "gpt-oss-120b", "in": 4152, "out": 8052, "version": "openai/gpt-oss-120b-maas", "seconds": 29.3}
+{"t": "2026-12-08T10:44:33", "model": "gpt-oss-120b", "in": 2660, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 39.9}
+{"t": "2026-12-08T10:44:53", "model": "gpt-oss-120b", "in": 2796, "out": 5445, "version": "openai/gpt-oss-120b-maas", "seconds": 19.9}
+{"t": "2026-12-08T10:45:17", "model": "gpt-oss-120b", "in": 3883, "out": 6366, "version": "openai/gpt-oss-120b-maas", "seconds": 23.9}
+{"t": "2026-12-08T10:45:32", "model": "gpt-oss-120b", "in": 2365, "out": 2328, "version": "openai/gpt-oss-120b-maas", "seconds": 9.8}
+{"t": "2026-12-08T10:45:50", "model": "gpt-oss-120b", "in": 3188, "out": 4503, "version": "openai/gpt-oss-120b-maas", "seconds": 17.9}
+{"t": "2026-12-08T10:46:07", "model": "gpt-oss-120b", "in": 4074, "out": 4200, "version": "openai/gpt-oss-120b-maas", "seconds": 16.0}
+{"t": "2026-12-08T10:46:25", "model": "gpt-oss-120b", "in": 2344, "out": 3380, "version": "openai/gpt-oss-120b-maas", "seconds": 13.0}
+{"t": "2026-12-08T10:46:36", "model": "gpt-oss-120b", "in": 3230, "out": 2685, "version": "openai/gpt-oss-120b-maas", "seconds": 10.5}
+{"t": "2026-12-08T10:47:02", "model": "gpt-oss-120b", "in": 4262, "out": 7101, "version": "openai/gpt-oss-120b-maas", "seconds": 25.9}
+{"t": "2026-12-08T10:47:26", "model": "gpt-oss-120b", "in": 2327, "out": 4943, "version": "openai/gpt-oss-120b-maas", "seconds": 18.4}
+{"t": "2026-12-08T10:47:37", "model": "gpt-oss-120b", "in": 2439, "out": 2900, "version": "openai/gpt-oss-120b-maas", "seconds": 11.0}
+{"t": "2026-12-08T10:47:50", "model": "gpt-oss-120b", "in": 2560, "out": 3080, "version": "openai/gpt-oss-120b-maas", "seconds": 13.1}
+{"t": "2026-12-08T10:48:20", "model": "gpt-oss-120b", "in": 2306, "out": 6879, "version": "openai/gpt-oss-120b-maas", "seconds": 24.5}
+{"t": "2026-12-08T10:48:44", "model": "gpt-oss-120b", "in": 3453, "out": 6840, "version": "openai/gpt-oss-120b-maas", "seconds": 24.7}
+{"t": "2026-12-08T10:48:58", "model": "gpt-oss-120b", "in": 4387, "out": 3664, "version": "openai/gpt-oss-120b-maas", "seconds": 13.4}
+{"t": "2026-12-08T10:49:30", "model": "gpt-oss-120b", "in": 2357, "out": 7383, "version": "openai/gpt-oss-120b-maas", "seconds": 26.6}
+{"t": "2026-12-08T10:49:43", "model": "gpt-oss-120b", "in": 3841, "out": 3517, "version": "openai/gpt-oss-120b-maas", "seconds": 13.9}
+{"t": "2026-12-08T10:49:50", "model": "gpt-oss-120b", "in": 4734, "out": 1643, "version": "openai/gpt-oss-120b-maas", "seconds": 6.7}
+{"t": "2026-12-08T10:50:20", "model": "gpt-oss-120b", "in": 2336, "out": 6257, "version": "openai/gpt-oss-120b-maas", "seconds": 23.7}
+{"t": "2026-12-08T10:50:45", "model": "gpt-oss-120b", "in": 3483, "out": 6890, "version": "openai/gpt-oss-120b-maas", "seconds": 24.8}
+{"t": "2026-12-08T10:51:03", "model": "gpt-oss-120b", "in": 4549, "out": 5061, "version": "openai/gpt-oss-120b-maas", "seconds": 18.7}
+{"t": "2026-12-08T10:51:22", "model": "gpt-oss-120b", "in": 2363, "out": 2781, "version": "openai/gpt-oss-120b-maas", "seconds": 13.0}
+{"t": "2026-12-08T10:51:33", "model": "gpt-oss-120b", "in": 2900, "out": 2821, "version": "openai/gpt-oss-120b-maas", "seconds": 10.6}
+{"t": "2026-12-08T10:52:05", "model": "gpt-oss-120b", "in": 4245, "out": 8090, "version": "openai/gpt-oss-120b-maas", "seconds": 31.9}
+{"t": "2026-12-08T10:52:34", "model": "gpt-oss-120b", "in": 2342, "out": 6667, "version": "openai/gpt-oss-120b-maas", "seconds": 24.6}
+{"t": "2026-12-08T10:52:45", "model": "gpt-oss-120b", "in": 3318, "out": 2722, "version": "openai/gpt-oss-120b-maas", "seconds": 10.5}
+{"t": "2026-12-08T10:52:53", "model": "gpt-oss-120b", "in": 3695, "out": 2203, "version": "openai/gpt-oss-120b-maas", "seconds": 8.7}
+{"t": "2026-12-08T10:53:15", "model": "gpt-oss-120b", "in": 2343, "out": 4095, "version": "openai/gpt-oss-120b-maas", "seconds": 16.2}
+{"t": "2026-12-08T10:53:30", "model": "gpt-oss-120b", "in": 3493, "out": 4022, "version": "openai/gpt-oss-120b-maas", "seconds": 14.9}
+{"t": "2026-12-08T10:53:47", "model": "gpt-oss-120b", "in": 4773, "out": 4416, "version": "openai/gpt-oss-120b-maas", "seconds": 16.8}
+{"t": "2026-12-08T10:54:16", "model": "gpt-oss-120b", "in": 2322, "out": 5186, "version": "openai/gpt-oss-120b-maas", "seconds": 20.6}
+{"t": "2026-12-08T10:54:21", "model": "gpt-oss-120b", "in": 3336, "out": 1018, "version": "openai/gpt-oss-120b-maas", "seconds": 4.8}
+{"t": "2026-12-08T10:54:40", "model": "gpt-oss-120b", "in": 4325, "out": 5422, "version": "openai/gpt-oss-120b-maas", "seconds": 19.8}
+{"t": "2026-12-08T10:55:20", "model": "gpt-oss-120b", "in": 2713, "out": 3330, "version": "openai/gpt-oss-120b-maas", "seconds": 12.7}
+{"t": "2026-12-08T10:55:49", "model": "gpt-oss-120b", "in": 2953, "out": 7987, "version": "openai/gpt-oss-120b-maas", "seconds": 29.3}
+{"t": "2026-12-08T10:56:14", "model": "gpt-oss-120b", "in": 3379, "out": 5879, "version": "openai/gpt-oss-120b-maas", "seconds": 24.4}
+{"t": "2026-12-08T10:56:42", "model": "gpt-oss-120b", "in": 2692, "out": 6253, "version": "openai/gpt-oss-120b-maas", "seconds": 22.9}
+{"t": "2026-12-08T10:57:46", "model": "gpt-oss-120b", "in": 2373, "out": 5375, "version": "openai/gpt-oss-120b-maas", "seconds": 19.4}
+{"t": "2026-12-08T10:57:56", "model": "gpt-oss-120b", "in": 2514, "out": 2468, "version": "openai/gpt-oss-120b-maas", "seconds": 9.8}
+{"t": "2026-12-08T10:58:04", "model": "gpt-oss-120b", "in": 2658, "out": 1575, "version": "openai/gpt-oss-120b-maas", "seconds": 7.9}
+{"t": "2026-12-08T10:58:33", "model": "gpt-oss-120b", "in": 2352, "out": 6560, "version": "openai/gpt-oss-120b-maas", "seconds": 23.8}
+{"t": "2026-12-08T10:58:53", "model": "gpt-oss-120b", "in": 2761, "out": 5281, "version": "openai/gpt-oss-120b-maas", "seconds": 19.5}
+{"t": "2026-12-08T10:59:15", "model": "gpt-oss-120b", "in": 3184, "out": 6045, "version": "openai/gpt-oss-120b-maas", "seconds": 22.2}
+{"t": "2026-12-08T10:59:39", "model": "gpt-oss-120b", "in": 2346, "out": 4224, "version": "openai/gpt-oss-120b-maas", "seconds": 18.1}
+{"t": "2026-12-08T10:59:47", "model": "gpt-oss-120b", "in": 2492, "out": 2187, "version": "openai/gpt-oss-120b-maas", "seconds": 8.5}
+{"t": "2026-12-08T10:59:54", "model": "gpt-oss-120b", "in": 2636, "out": 1722, "version": "openai/gpt-oss-120b-maas", "seconds": 7.0}
+{"t": "2026-12-08T11:00:16", "model": "gpt-oss-120b", "in": 2325, "out": 4129, "version": "openai/gpt-oss-120b-maas", "seconds": 16.0}
+{"t": "2026-12-08T11:00:33", "model": "gpt-oss-120b", "in": 2693, "out": 4779, "version": "openai/gpt-oss-120b-maas", "seconds": 17.4}
+{"t": "2026-12-08T11:00:51", "model": "gpt-oss-120b", "in": 3196, "out": 4855, "version": "openai/gpt-oss-120b-maas", "seconds": 18.0}
+{"t": "2026-12-08T11:01:19", "model": "gpt-oss-120b", "in": 2357, "out": 6008, "version": "openai/gpt-oss-120b-maas", "seconds": 22.4}
+{"t": "2026-12-08T11:01:27", "model": "gpt-oss-120b", "in": 2799, "out": 2044, "version": "openai/gpt-oss-120b-maas", "seconds": 7.9}
+{"t": "2026-12-08T11:01:34", "model": "gpt-oss-120b", "in": 2938, "out": 1880, "version": "openai/gpt-oss-120b-maas", "seconds": 7.6}
+{"t": "2026-12-08T11:01:57", "model": "gpt-oss-120b", "in": 2336, "out": 4230, "version": "openai/gpt-oss-120b-maas", "seconds": 17.2}
+{"t": "2026-12-08T11:02:08", "model": "gpt-oss-120b", "in": 2472, "out": 2820, "version": "openai/gpt-oss-120b-maas", "seconds": 10.8}
+{"t": "2026-12-08T11:02:17", "model": "gpt-oss-120b", "in": 2615, "out": 2291, "version": "openai/gpt-oss-120b-maas", "seconds": 8.7}
+{"t": "2026-12-08T11:02:40", "model": "gpt-oss-120b", "in": 2362, "out": 4446, "version": "openai/gpt-oss-120b-maas", "seconds": 17.1}
+{"t": "2026-12-08T11:03:03", "model": "gpt-oss-120b", "in": 2820, "out": 5852, "version": "openai/gpt-oss-120b-maas", "seconds": 23.0}
+{"t": "2026-12-08T11:03:19", "model": "gpt-oss-120b", "in": 3286, "out": 4151, "version": "openai/gpt-oss-120b-maas", "seconds": 16.7}
+{"t": "2026-12-08T11:03:45", "model": "gpt-oss-120b", "in": 2341, "out": 5553, "version": "openai/gpt-oss-120b-maas", "seconds": 20.2}
+{"t": "2026-12-08T11:03:54", "model": "gpt-oss-120b", "in": 2687, "out": 2378, "version": "openai/gpt-oss-120b-maas", "seconds": 8.7}
+{"t": "2026-12-08T11:04:03", "model": "gpt-oss-120b", "in": 2837, "out": 2273, "version": "openai/gpt-oss-120b-maas", "seconds": 8.9}
+{"t": "2026-12-08T11:04:22", "model": "gpt-oss-120b", "in": 2351, "out": 3719, "version": "openai/gpt-oss-120b-maas", "seconds": 13.8}
+{"t": "2026-12-08T11:04:45", "model": "gpt-oss-120b", "in": 2711, "out": 6357, "version": "openai/gpt-oss-120b-maas", "seconds": 23.1}
+{"t": "2026-12-08T11:05:11", "model": "gpt-oss-120b", "in": 3072, "out": 7097, "version": "openai/gpt-oss-120b-maas", "seconds": 26.6}
+{"t": "2026-12-08T11:05:35", "model": "gpt-oss-120b", "in": 2330, "out": 4575, "version": "openai/gpt-oss-120b-maas", "seconds": 17.3}
+{"t": "2026-12-08T11:05:43", "model": "gpt-oss-120b", "in": 2484, "out": 1962, "version": "openai/gpt-oss-120b-maas", "seconds": 7.6}
+{"t": "2026-12-08T11:05:50", "model": "gpt-oss-120b", "in": 2631, "out": 1906, "version": "openai/gpt-oss-120b-maas", "seconds": 7.5}
+{"t": "2026-12-08T11:10:47", "model": "gemini-3.8-flash", "in": 2463, "out": 440, "thoughts": 45286, "version": "gemini-3.8-flash", "seconds": 291.6}
+{"t": "2026-12-08T11:14:37", "model": "gemini-3.8-flash", "in": 2984, "out": 458, "thoughts": 34486, "version": "gemini-3.8-flash", "seconds": 230.2}
+{"t": "2026-12-08T11:21:28", "model": "gemini-3.8-flash", "in": 3518, "out": 2617, "thoughts": 62915, "version": "gemini-3.8-flash", "seconds": 410.9}
+{"t": "2026-12-08T11:22:23", "model": "gemini-3.8-flash", "in": 2441, "out": 536, "thoughts": 6673, "version": "gemini-3.8-flash", "seconds": 50.1}
+{"t": "2026-12-08T11:24:29", "model": "gemini-3.8-flash", "in": 3053, "out": 522, "thoughts": 19820, "version": "gemini-3.8-flash", "seconds": 126.0}
+{"t": "2026-12-08T11:30:43", "model": "gemini-3.8-flash", "in": 3656, "out": 548, "thoughts": 62910, "version": "gemini-3.8-flash", "seconds": 374.0}
+{"t": "2026-12-08T11:31:17", "model": "gpt-oss-120b", "in": 2471, "out": 6505, "version": "openai/gpt-oss-120b-maas", "seconds": 27.1}
+{"t": "2026-12-08T11:31:29", "model": "gpt-oss-120b", "in": 2628, "out": 3283, "version": "openai/gpt-oss-120b-maas", "seconds": 12.3}
+{"t": "2026-12-08T11:31:38", "model": "gpt-oss-120b", "in": 2782, "out": 2373, "version": "openai/gpt-oss-120b-maas", "seconds": 9.0}
+{"t": "2026-12-08T11:32:10", "model": "gpt-oss-120b", "in": 2450, "out": 6985, "version": "openai/gpt-oss-120b-maas", "seconds": 25.1}
+{"t": "2026-12-08T11:32:39", "model": "gpt-oss-120b", "in": 3258, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 29.9}
+{"t": "2026-12-08T11:33:03", "model": "gpt-oss-120b", "in": 4000, "out": 6389, "version": "openai/gpt-oss-120b-maas", "seconds": 23.7}
+{"t": "2026-12-08T11:33:33", "model": "gpt-oss-120b", "in": 2482, "out": 6315, "version": "openai/gpt-oss-120b-maas", "seconds": 23.8}
+{"t": "2026-12-08T11:33:54", "model": "gpt-oss-120b", "in": 3366, "out": 5637, "version": "openai/gpt-oss-120b-maas", "seconds": 21.1}
+{"t": "2026-12-08T11:34:16", "model": "gpt-oss-120b", "in": 4258, "out": 5919, "version": "openai/gpt-oss-120b-maas", "seconds": 21.6}
+{"t": "2026-12-08T11:34:42", "model": "gpt-oss-120b", "in": 2461, "out": 5400, "version": "openai/gpt-oss-120b-maas", "seconds": 19.8}
+{"t": "2026-12-08T11:34:52", "model": "gpt-oss-120b", "in": 2617, "out": 2463, "version": "openai/gpt-oss-120b-maas", "seconds": 9.7}
+{"t": "2026-12-08T11:35:01", "model": "gpt-oss-120b", "in": 2773, "out": 2365, "version": "openai/gpt-oss-120b-maas", "seconds": 9.5}
+{"t": "2026-12-08T11:35:33", "model": "gpt-oss-120b", "in": 2471, "out": 7117, "version": "openai/gpt-oss-120b-maas", "seconds": 26.1}
+{"t": "2026-12-08T11:35:51", "model": "gpt-oss-120b", "in": 3406, "out": 4856, "version": "openai/gpt-oss-120b-maas", "seconds": 18.0}
+{"t": "2026-12-08T11:36:16", "model": "gpt-oss-120b", "in": 4349, "out": 6797, "version": "openai/gpt-oss-120b-maas", "seconds": 25.2}
+{"t": "2026-12-08T11:36:50", "model": "gpt-oss-120b", "in": 2450, "out": 7894, "version": "openai/gpt-oss-120b-maas", "seconds": 28.8}
+{"t": "2026-12-08T11:37:13", "model": "gpt-oss-120b", "in": 3355, "out": 6063, "version": "openai/gpt-oss-120b-maas", "seconds": 22.7}
+{"t": "2026-12-08T11:37:37", "model": "gpt-oss-120b", "in": 4255, "out": 6273, "version": "openai/gpt-oss-120b-maas", "seconds": 23.7}
+{"t": "2026-12-08T11:38:05", "model": "gpt-oss-120b", "in": 2474, "out": 5659, "version": "openai/gpt-oss-120b-maas", "seconds": 22.7}
+{"t": "2026-12-08T11:38:36", "model": "gpt-oss-120b", "in": 3417, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.2}
+{"t": "2026-12-08T11:38:55", "model": "gpt-oss-120b", "in": 4175, "out": 4787, "version": "openai/gpt-oss-120b-maas", "seconds": 19.2}
+{"t": "2026-12-08T11:39:16", "model": "gpt-oss-120b", "in": 2453, "out": 4175, "version": "openai/gpt-oss-120b-maas", "seconds": 15.5}
+{"t": "2026-12-08T11:39:30", "model": "gpt-oss-120b", "in": 2621, "out": 3469, "version": "openai/gpt-oss-120b-maas", "seconds": 14.3}
+{"t": "2026-12-08T11:39:44", "model": "gpt-oss-120b", "in": 2793, "out": 3554, "version": "openai/gpt-oss-120b-maas", "seconds": 14.0}
+{"t": "2026-12-08T11:40:10", "model": "gpt-oss-120b", "in": 2452, "out": 5244, "version": "openai/gpt-oss-120b-maas", "seconds": 19.9}
+{"t": "2026-12-08T11:40:18", "model": "gpt-oss-120b", "in": 2598, "out": 1958, "version": "openai/gpt-oss-120b-maas", "seconds": 7.7}
+{"t": "2026-12-08T11:40:28", "model": "gpt-oss-120b", "in": 2750, "out": 2445, "version": "openai/gpt-oss-120b-maas", "seconds": 10.1}
+{"t": "2026-12-08T11:40:52", "model": "gpt-oss-120b", "in": 2431, "out": 4467, "version": "openai/gpt-oss-120b-maas", "seconds": 17.7}
+{"t": "2026-12-08T11:41:15", "model": "gpt-oss-120b", "in": 3295, "out": 5726, "version": "openai/gpt-oss-120b-maas", "seconds": 22.8}
+{"t": "2026-12-08T11:41:31", "model": "gpt-oss-120b", "in": 4362, "out": 4220, "version": "openai/gpt-oss-120b-maas", "seconds": 16.4}
+{"t": "2026-12-08T11:47:36", "model": "gemini-3.8-flash", "in": 2627, "out": 1498, "thoughts": 62912, "version": "gemini-3.8-flash", "seconds": 359.0}
+{"t": "2026-12-08T11:54:46", "model": "gemini-3.8-flash", "in": 4103, "out": 1511, "thoughts": 62911, "version": "gemini-3.8-flash", "seconds": 429.7}
+{"t": "2026-12-08T12:01:12", "model": "gemini-3.8-flash", "in": 5658, "out": 1672, "thoughts": 62912, "version": "gemini-3.8-flash", "seconds": 385.8}
+{"t": "2026-12-08T12:08:04", "model": "gemini-3.8-flash", "in": 2605, "out": 710, "thoughts": 62915, "version": "gemini-3.8-flash", "seconds": 406.6}
+{"t": "2026-12-08T12:14:55", "model": "gemini-3.8-flash", "in": 3359, "out": 773, "thoughts": 62912, "version": "gemini-3.8-flash", "seconds": 411.0}
+{"t": "2026-12-08T12:21:20", "model": "gemini-3.8-flash", "in": 4176, "out": 942, "thoughts": 62911, "version": "gemini-3.8-flash", "seconds": 385.0}
+{"t": "2026-12-08T12:27:42", "model": "gemini-3.8-flash", "in": 2596, "out": 786, "thoughts": 62911, "version": "gemini-3.8-flash", "seconds": 376.1}
+{"t": "2026-12-08T12:33:45", "model": "gemini-3.8-flash", "in": 3426, "out": 728, "thoughts": 62915, "version": "gemini-3.8-flash", "seconds": 362.3}
+{"t": "2026-12-08T12:39:55", "model": "gemini-3.8-flash", "in": 4198, "out": 876, "thoughts": 62911, "version": "gemini-3.8-flash", "seconds": 369.8}
+{"t": "2026-12-08T12:45:55", "model": "gemini-3.8-flash", "in": 2574, "out": 687, "thoughts": 62913, "version": "gemini-3.8-flash", "seconds": 355.6}
+{"t": "2026-12-08T12:51:32", "model": "gemini-3.8-flash", "in": 3305, "out": 725, "thoughts": 62915, "version": "gemini-3.8-flash", "seconds": 337.0}
+{"t": "2026-12-08T12:57:01", "model": "gemini-3.8-flash", "in": 4074, "out": 814, "thoughts": 62912, "version": "gemini-3.8-flash", "seconds": 328.9}
+{"t": "2026-12-08T12:57:41", "model": "gpt-oss-120b", "in": 2334, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 33.7}
+{"t": "2026-12-08T12:58:03", "model": "gpt-oss-120b", "in": 2377, "out": 5958, "version": "openai/gpt-oss-120b-maas", "seconds": 21.7}
+{"t": "2026-12-08T12:58:32", "model": "gpt-oss-120b", "in": 2608, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 29.6}
+{"t": "2026-12-08T12:58:47", "model": "gpt-oss-120b", "in": 2313, "out": 2393, "version": "openai/gpt-oss-120b-maas", "seconds": 9.3}
+{"t": "2026-12-08T12:59:17", "model": "gpt-oss-120b", "in": 2712, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 29.8}
+{"t": "2026-12-08T12:59:28", "model": "gpt-oss-120b", "in": 2755, "out": 2773, "version": "openai/gpt-oss-120b-maas", "seconds": 10.7}
+{"t": "2026-12-08T12:59:58", "model": "gpt-oss-120b", "in": 2268, "out": 6889, "version": "openai/gpt-oss-120b-maas", "seconds": 25.7}
+{"t": "2026-12-08T13:00:25", "model": "gpt-oss-120b", "in": 2405, "out": 7067, "version": "openai/gpt-oss-120b-maas", "seconds": 26.0}
+{"t": "2026-12-08T13:00:38", "model": "gpt-oss-120b", "in": 2777, "out": 3582, "version": "openai/gpt-oss-120b-maas", "seconds": 13.4}
+{"t": "2026-12-08T13:00:52", "model": "gpt-oss-120b", "in": 2247, "out": 2093, "version": "openai/gpt-oss-120b-maas", "seconds": 8.6}
+{"t": "2026-12-08T13:01:20", "model": "gpt-oss-120b", "in": 2660, "out": 7775, "version": "openai/gpt-oss-120b-maas", "seconds": 27.6}
+{"t": "2026-12-08T13:01:48", "model": "gpt-oss-120b", "in": 3081, "out": 7919, "version": "openai/gpt-oss-120b-maas", "seconds": 28.9}
+{"t": "2026-12-08T13:02:06", "model": "gpt-oss-120b", "in": 2234, "out": 2002, "version": "openai/gpt-oss-120b-maas", "seconds": 8.1}
+{"t": "2026-12-08T13:02:23", "model": "gpt-oss-120b", "in": 2670, "out": 4450, "version": "openai/gpt-oss-120b-maas", "seconds": 16.8}
+{"t": "2026-12-08T13:02:32", "model": "gpt-oss-120b", "in": 3568, "out": 2138, "version": "openai/gpt-oss-120b-maas", "seconds": 8.5}
+{"t": "2026-12-08T13:02:46", "model": "gpt-oss-120b", "in": 2213, "out": 2251, "version": "openai/gpt-oss-120b-maas", "seconds": 8.8}
+{"t": "2026-12-08T13:03:10", "model": "gpt-oss-120b", "in": 2633, "out": 6471, "version": "openai/gpt-oss-120b-maas", "seconds": 24.0}
+{"t": "2026-12-08T13:03:16", "model": "gpt-oss-120b", "in": 3297, "out": 1558, "version": "openai/gpt-oss-120b-maas", "seconds": 6.2}
+{"t": "2026-12-08T13:03:40", "model": "gemini-3.8-flash", "in": 2348, "out": 659, "thoughts": 1265, "version": "gemini-3.8-flash", "seconds": 18.3}
+{"t": "2026-12-08T13:04:30", "model": "gpt-oss-120b", "in": 2670, "out": 5834, "version": "openai/gpt-oss-120b-maas", "seconds": 21.6}
+{"t": "2026-12-08T13:05:04", "model": "gpt-oss-120b", "in": 3658, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 33.7}
+{"t": "2026-12-08T13:05:19", "model": "gpt-oss-120b", "in": 4480, "out": 3633, "version": "openai/gpt-oss-120b-maas", "seconds": 14.8}
+{"t": "2026-12-08T13:05:50", "model": "gpt-oss-120b", "in": 2656, "out": 4533, "version": "openai/gpt-oss-120b-maas", "seconds": 17.8}
+{"t": "2026-12-08T13:06:19", "model": "gpt-oss-120b", "in": 2792, "out": 7464, "version": "openai/gpt-oss-120b-maas", "seconds": 27.7}
+{"t": "2026-12-08T13:06:48", "model": "gpt-oss-120b", "in": 2645, "out": 5502, "version": "openai/gpt-oss-120b-maas", "seconds": 20.3}
+{"t": "2026-12-08T13:07:14", "model": "gpt-oss-120b", "in": 3917, "out": 6859, "version": "openai/gpt-oss-120b-maas", "seconds": 26.0}
+{"t": "2026-12-08T13:07:34", "model": "gpt-oss-120b", "in": 5032, "out": 5197, "version": "openai/gpt-oss-120b-maas", "seconds": 19.5}
+{"t": "2026-12-08T13:08:02", "model": "gpt-oss-120b", "in": 2624, "out": 5526, "version": "openai/gpt-oss-120b-maas", "seconds": 20.9}
+{"t": "2026-12-08T13:08:20", "model": "gpt-oss-120b", "in": 3558, "out": 4853, "version": "openai/gpt-oss-120b-maas", "seconds": 17.8}
+{"t": "2026-12-08T13:08:38", "model": "gpt-oss-120b", "in": 4411, "out": 4730, "version": "openai/gpt-oss-120b-maas", "seconds": 18.1}
+{"t": "2026-12-08T13:09:11", "model": "gpt-oss-120b", "in": 2665, "out": 6837, "version": "openai/gpt-oss-120b-maas", "seconds": 24.8}
+{"t": "2026-12-08T13:09:31", "model": "gpt-oss-120b", "in": 3445, "out": 5530, "version": "openai/gpt-oss-120b-maas", "seconds": 20.1}
+{"t": "2026-12-08T13:09:44", "model": "gpt-oss-120b", "in": 4158, "out": 3452, "version": "openai/gpt-oss-120b-maas", "seconds": 12.9}
+{"t": "2026-12-08T13:10:18", "model": "gpt-oss-120b", "in": 2684, "out": 7326, "version": "openai/gpt-oss-120b-maas", "seconds": 26.6}
+{"t": "2026-12-08T13:10:48", "model": "gpt-oss-120b", "in": 4004, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.0}
+{"t": "2026-12-08T13:11:10", "model": "gpt-oss-120b", "in": 4782, "out": 5768, "version": "openai/gpt-oss-120b-maas", "seconds": 22.0}
+{"t": "2026-12-08T13:25:57", "model": "gemini-3.8-flash", "in": 2905, "out": 679, "thoughts": 23531, "version": "gemini-3.8-flash", "seconds": 154.8}
+{"t": "2026-12-08T13:28:12", "model": "gemini-3.8-flash", "in": 2844, "out": 692, "thoughts": 18970, "version": "gemini-3.8-flash", "seconds": 126.6}
+{"t": "2026-12-08T13:30:00", "model": "gemini-3.8-flash", "in": 2900, "out": 548, "thoughts": 16760, "version": "gemini-3.8-flash", "seconds": 99.9}
+{"t": "2026-12-08T13:33:49", "model": "gemini-3.8-flash", "in": 2896, "out": 466, "thoughts": 32243, "version": "gemini-3.8-flash", "seconds": 221.2}
+{"t": "2026-12-08T13:36:42", "model": "gemini-3.8-flash", "in": 2826, "out": 1237, "thoughts": 22489, "version": "gemini-3.8-flash", "seconds": 165.4}
+{"t": "2026-12-08T13:38:16", "model": "gemini-3.8-flash", "in": 4118, "out": 708, "thoughts": 10510, "version": "gemini-3.8-flash", "seconds": 93.0}
+{"t": "2026-12-08T13:38:54", "model": "gpt-oss-120b", "in": 2296, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.4}
+{"t": "2026-12-08T13:39:21", "model": "gpt-oss-120b", "in": 2339, "out": 7728, "version": "openai/gpt-oss-120b-maas", "seconds": 27.7}
+{"t": "2026-12-08T13:39:44", "model": "gpt-oss-120b", "in": 2432, "out": 5948, "version": "openai/gpt-oss-120b-maas", "seconds": 22.7}
+{"t": "2026-12-08T13:40:18", "model": "gpt-oss-120b", "in": 2275, "out": 7445, "version": "openai/gpt-oss-120b-maas", "seconds": 27.7}
+{"t": "2026-12-08T13:40:29", "model": "gpt-oss-120b", "in": 3174, "out": 2885, "version": "openai/gpt-oss-120b-maas", "seconds": 11.1}
+{"t": "2026-12-08T13:40:43", "model": "gpt-oss-120b", "in": 3292, "out": 3464, "version": "openai/gpt-oss-120b-maas", "seconds": 13.9}
+{"t": "2026-12-08T13:41:15", "model": "gpt-oss-120b", "in": 2285, "out": 6887, "version": "openai/gpt-oss-120b-maas", "seconds": 25.8}
+{"t": "2026-12-08T13:41:30", "model": "gpt-oss-120b", "in": 3503, "out": 3819, "version": "openai/gpt-oss-120b-maas", "seconds": 14.3}
+{"t": "2026-12-08T13:42:00", "model": "gpt-oss-120b", "in": 4467, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.1}
+{"t": "2026-12-08T13:42:37", "model": "gpt-oss-120b", "in": 2264, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.7}
+{"t": "2026-12-08T13:43:00", "model": "gpt-oss-120b", "in": 2362, "out": 6247, "version": "openai/gpt-oss-120b-maas", "seconds": 23.4}
+{"t": "2026-12-08T13:43:31", "model": "gpt-oss-120b", "in": 3111, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.4}
+{"t": "2026-12-08T13:44:04", "model": "gpt-oss-120b", "in": 2277, "out": 6946, "version": "openai/gpt-oss-120b-maas", "seconds": 26.6}
+{"t": "2026-12-08T13:44:20", "model": "gpt-oss-120b", "in": 2384, "out": 4299, "version": "openai/gpt-oss-120b-maas", "seconds": 16.4}
+{"t": "2026-12-08T13:44:33", "model": "gpt-oss-120b", "in": 2498, "out": 3351, "version": "openai/gpt-oss-120b-maas", "seconds": 12.7}
+{"t": "2026-12-08T13:45:09", "model": "gpt-oss-120b", "in": 2256, "out": 7966, "version": "openai/gpt-oss-120b-maas", "seconds": 29.6}
+{"t": "2026-12-08T13:45:41", "model": "gpt-oss-120b", "in": 3551, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 31.8}
+{"t": "2026-12-08T13:46:12", "model": "gpt-oss-120b", "in": 3880, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.7}
+{"t": "2026-12-08T13:46:37", "model": "gpt-oss-120b", "in": 2298, "out": 4614, "version": "openai/gpt-oss-120b-maas", "seconds": 17.7}
+{"t": "2026-12-08T13:47:00", "model": "gpt-oss-120b", "in": 3167, "out": 6028, "version": "openai/gpt-oss-120b-maas", "seconds": 22.5}
+{"t": "2026-12-08T13:47:12", "model": "gpt-oss-120b", "in": 4057, "out": 3114, "version": "openai/gpt-oss-120b-maas", "seconds": 12.1}
+{"t": "2026-12-08T13:47:35", "model": "gpt-oss-120b", "in": 2277, "out": 4457, "version": "openai/gpt-oss-120b-maas", "seconds": 16.3}
+{"t": "2026-12-08T13:47:52", "model": "gpt-oss-120b", "in": 3478, "out": 4670, "version": "openai/gpt-oss-120b-maas", "seconds": 17.4}
+{"t": "2026-12-08T13:48:11", "model": "gpt-oss-120b", "in": 4698, "out": 5072, "version": "openai/gpt-oss-120b-maas", "seconds": 19.1}
+{"t": "2026-12-08T13:48:36", "model": "gpt-oss-120b", "in": 2294, "out": 4866, "version": "openai/gpt-oss-120b-maas", "seconds": 17.9}
+{"t": "2026-12-08T13:49:04", "model": "gpt-oss-120b", "in": 3174, "out": 6115, "version": "openai/gpt-oss-120b-maas", "seconds": 27.4}
+{"t": "2026-12-08T13:49:09", "model": "gpt-oss-120b", "in": 3286, "out": 1208, "version": "openai/gpt-oss-120b-maas", "seconds": 5.3}
+{"t": "2026-12-08T13:49:46", "model": "gpt-oss-120b", "in": 2273, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 31.1}
+{"t": "2026-12-08T13:50:04", "model": "gpt-oss-120b", "in": 3932, "out": 4273, "version": "openai/gpt-oss-120b-maas", "seconds": 17.4}
+{"t": "2026-12-08T13:50:34", "model": "gpt-oss-120b", "in": 5782, "out": 8176, "version": "openai/gpt-oss-120b-maas", "seconds": 30.2}
+{"t": "2026-12-08T13:50:53", "model": "gpt-oss-120b", "in": 2537, "out": 3177, "version": "openai/gpt-oss-120b-maas", "seconds": 12.0}
+{"t": "2026-12-08T13:51:13", "model": "gpt-oss-120b", "in": 3232, "out": 5224, "version": "openai/gpt-oss-120b-maas", "seconds": 19.8}
+{"t": "2026-12-08T13:51:37", "model": "gpt-oss-120b", "in": 4190, "out": 6291, "version": "openai/gpt-oss-120b-maas", "seconds": 23.7}
+{"t": "2026-12-08T13:51:58", "model": "gpt-oss-120b", "in": 2516, "out": 3503, "version": "openai/gpt-oss-120b-maas", "seconds": 14.9}
+{"t": "2026-12-08T13:52:25", "model": "gpt-oss-120b", "in": 3201, "out": 6839, "version": "openai/gpt-oss-120b-maas", "seconds": 26.8}
+{"t": "2026-12-08T13:52:32", "model": "gpt-oss-120b", "in": 3320, "out": 1744, "version": "openai/gpt-oss-120b-maas", "seconds": 7.1}
+{"t": "2026-12-08T13:53:09", "model": "gpt-oss-120b", "in": 2499, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.9}
+{"t": "2026-12-08T13:53:30", "model": "gpt-oss-120b", "in": 2542, "out": 5488, "version": "openai/gpt-oss-120b-maas", "seconds": 20.7}
+{"t": "2026-12-08T13:53:46", "model": "gpt-oss-120b", "in": 2889, "out": 4049, "version": "openai/gpt-oss-120b-maas", "seconds": 15.9}
+{"t": "2026-12-08T13:54:18", "model": "gpt-oss-120b", "in": 2478, "out": 6356, "version": "openai/gpt-oss-120b-maas", "seconds": 26.3}
+{"t": "2026-12-08T13:54:40", "model": "gpt-oss-120b", "in": 3121, "out": 5865, "version": "openai/gpt-oss-120b-maas", "seconds": 21.7}
+{"t": "2026-12-08T13:55:04", "model": "gpt-oss-120b", "in": 3941, "out": 6257, "version": "openai/gpt-oss-120b-maas", "seconds": 23.5}
+{"t": "2026-12-08T13:55:21", "model": "gpt-oss-120b", "in": 2488, "out": 2978, "version": "openai/gpt-oss-120b-maas", "seconds": 11.3}
+{"t": "2026-12-08T13:55:51", "model": "gpt-oss-120b", "in": 3186, "out": 8074, "version": "openai/gpt-oss-120b-maas", "seconds": 30.4}
+{"t": "2026-12-08T13:56:22", "model": "gpt-oss-120b", "in": 3914, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.2}
+{"t": "2026-12-08T13:56:54", "model": "gpt-oss-120b", "in": 2467, "out": 6985, "version": "openai/gpt-oss-120b-maas", "seconds": 25.9}
+{"t": "2026-12-08T13:57:24", "model": "gpt-oss-120b", "in": 3389, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 29.9}
+{"t": "2026-12-08T13:57:52", "model": "gpt-oss-120b", "in": 3432, "out": 7280, "version": "openai/gpt-oss-120b-maas", "seconds": 27.6}
+{"t": "2026-12-08T13:58:26", "model": "gpt-oss-120b", "in": 2497, "out": 7375, "version": "openai/gpt-oss-120b-maas", "seconds": 26.9}
+{"t": "2026-12-08T13:58:43", "model": "gpt-oss-120b", "in": 3161, "out": 4374, "version": "openai/gpt-oss-120b-maas", "seconds": 17.0}
+{"t": "2026-12-08T13:59:14", "model": "gpt-oss-120b", "in": 3799, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 31.2}
+{"t": "2026-12-08T13:59:52", "model": "gpt-oss-120b", "in": 2476, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 31.5}
+{"t": "2026-12-08T13:59:57", "model": "gpt-oss-120b", "in": 3306, "out": 960, "version": "openai/gpt-oss-120b-maas", "seconds": 4.4}
+{"t": "2026-12-08T14:00:12", "model": "gpt-oss-120b", "in": 4253, "out": 3650, "version": "openai/gpt-oss-120b-maas", "seconds": 15.0}
+{"t": "2026-12-08T14:00:30", "model": "gpt-oss-120b", "in": 2533, "out": 3161, "version": "openai/gpt-oss-120b-maas", "seconds": 12.4}
+{"t": "2026-12-08T14:01:01", "model": "gpt-oss-120b", "in": 3251, "out": 8192, "version": "openai/gpt-oss-120b-maas", "seconds": 30.7}
+{"t": "2026-12-08T14:01:22", "model": "gpt-oss-120b", "in": 3776, "out": 5829, "version": "openai/gpt-oss-120b-maas", "seconds": 21.4}
+{"t": "2026-12-08T14:01:50", "model": "gpt-oss-120b", "in": 2512, "out": 5566, "version": "openai/gpt-oss-120b-maas", "seconds": 21.8}
+{"t": "2026-12-08T14:02:20", "model": "gpt-oss-120b", "in": 3367, "out": 7968, "version": "openai/gpt-oss-120b-maas", "seconds": 30.0}
+{"t": "2026-12-08T14:02:48", "model": "gpt-oss-120b", "in": 3893, "out": 6605, "version": "openai/gpt-oss-120b-maas", "seconds": 27.6}
+{"t": "2026-12-08T14:03:08", "model": "gpt-oss-120b", "in": 2280, "out": 3888, "version": "openai/gpt-oss-120b-maas", "seconds": 14.8}
+{"t": "2026-12-08T14:03:16", "model": "gpt-oss-120b", "in": 2415, "out": 1706, "version": "openai/gpt-oss-120b-maas", "seconds": 7.6}
+{"t": "2026-12-08T14:03:23", "model": "gpt-oss-120b", "in": 2549, "out": 1706, "version": "openai/gpt-oss-120b-maas", "seconds": 7.2}
+{"t": "2026-12-08T14:03:50", "model": "gpt-oss-120b", "in": 2259, "out": 3766, "version": "openai/gpt-oss-120b-maas", "seconds": 21.7}
+{"t": "2026-12-08T14:04:01", "model": "gpt-oss-120b", "in": 2401, "out": 2679, "version": "openai/gpt-oss-120b-maas", "seconds": 10.7}
+{"t": "2026-12-08T14:04:08", "model": "gpt-oss-120b", "in": 2549, "out": 1758, "version": "openai/gpt-oss-120b-maas", "seconds": 7.5}
+{"t": "2026-12-08T14:04:41", "model": "gpt-oss-120b", "in": 2297, "out": 6524, "version": "openai/gpt-oss-120b-maas", "seconds": 27.7}
+{"t": "2026-12-08T14:05:00", "model": "gpt-oss-120b", "in": 3005, "out": 5073, "version": "openai/gpt-oss-120b-maas", "seconds": 18.6}
+{"t": "2026-12-08T14:05:21", "model": "gpt-oss-120b", "in": 3720, "out": 5628, "version": "openai/gpt-oss-120b-maas", "seconds": 21.4}
+{"t": "2026-12-08T14:05:50", "model": "gpt-oss-120b", "in": 2276, "out": 6243, "version": "openai/gpt-oss-120b-maas", "seconds": 23.2}
+{"t": "2026-12-08T14:06:00", "model": "gpt-oss-120b", "in": 2777, "out": 2607, "version": "openai/gpt-oss-120b-maas", "seconds": 9.9}
+{"t": "2026-12-08T14:06:08", "model": "gpt-oss-120b", "in": 2915, "out": 1948, "version": "openai/gpt-oss-120b-maas", "seconds": 7.8}
+{"t": "2026-12-08T14:06:27", "model": "gpt-oss-120b", "in": 2277, "out": 2786, "version": "openai/gpt-oss-120b-maas", "seconds": 11.1}
+{"t": "2026-12-08T14:06:37", "model": "gpt-oss-120b", "in": 2640, "out": 2433, "version": "openai/gpt-oss-120b-maas", "seconds": 10.1}
+{"t": "2026-12-08T14:06:42", "model": "gpt-oss-120b", "in": 2772, "out": 1330, "version": "openai/gpt-oss-120b-maas", "seconds": 5.5}
+{"t": "2026-12-08T14:07:03", "model": "gpt-oss-120b", "in": 2256, "out": 3926, "version": "openai/gpt-oss-120b-maas", "seconds": 15.0}
+{"t": "2026-12-08T14:07:10", "model": "gpt-oss-120b", "in": 2600, "out": 1719, "version": "openai/gpt-oss-120b-maas", "seconds": 7.0}
+{"t": "2026-12-08T14:07:16", "model": "gpt-oss-120b", "in": 2959, "out": 1437, "version": "openai/gpt-oss-120b-maas", "seconds": 6.0}
+{"t": "2026-12-08T14:07:45", "model": "gpt-oss-120b", "in": 2303, "out": 6484, "version": "openai/gpt-oss-120b-maas", "seconds": 23.7}
+{"t": "2026-12-08T14:08:11", "model": "gpt-oss-120b", "in": 2458, "out": 3058, "version": "openai/gpt-oss-120b-maas", "seconds": 26.1}
+{"t": "2026-12-08T14:08:19", "model": "gpt-oss-120b", "in": 2607, "out": 1863, "version": "openai/gpt-oss-120b-maas", "seconds": 7.5}
+{"t": "2026-12-08T14:08:44", "model": "gpt-oss-120b", "in": 2282, "out": 5422, "version": "openai/gpt-oss-120b-maas", "seconds": 20.0}
+{"t": "2026-12-08T14:08:54", "model": "gpt-oss-120b", "in": 2622, "out": 2585, "version": "openai/gpt-oss-120b-maas", "seconds": 10.4}
+{"t": "2026-12-08T14:09:02", "model": "gpt-oss-120b", "in": 2771, "out": 1885, "version": "openai/gpt-oss-120b-maas", "seconds": 7.6}
+{"t": "2026-12-08T14:09:20", "model": "gpt-oss-120b", "in": 2294, "out": 3283, "version": "openai/gpt-oss-120b-maas", "seconds": 12.4}
+{"t": "2026-12-08T14:09:30", "model": "gpt-oss-120b", "in": 2437, "out": 2744, "version": "openai/gpt-oss-120b-maas", "seconds": 10.5}
+{"t": "2026-12-08T14:09:39", "model": "gpt-oss-120b", "in": 2592, "out": 2386, "version": "openai/gpt-oss-120b-maas", "seconds": 9.1}
+{"t": "2026-12-08T14:10:00", "model": "gpt-oss-120b", "in": 2273, "out": 3946, "version": "openai/gpt-oss-120b-maas", "seconds": 14.7}
+{"t": "2026-12-08T14:10:09", "model": "gpt-oss-120b", "in": 2410, "out": 2386, "version": "openai/gpt-oss-120b-maas", "seconds": 9.1}
+{"t": "2026-12-08T14:10:36", "model": "gpt-oss-120b", "in": 2558, "out": 1822, "version": "openai/gpt-oss-120b-maas", "seconds": 27.1}
+{"t": "2026-12-08T14:17:44", "model": "gemini-3.8-flash", "in": 2415, "out": 378, "thoughts": 62914, "version": "gemini-3.8-flash", "seconds": 417.4}
+{"t": "2026-12-08T14:22:57", "model": "gemini-3.8-flash", "in": 2836, "out": 709, "thoughts": 46587, "version": "gemini-3.8-flash", "seconds": 312.5}
+{"t": "2026-12-08T14:29:05", "model": "gemini-3.8-flash", "in": 3601, "out": 794, "thoughts": 51923, "version": "gemini-3.8-flash", "seconds": 368.4}
+{"t": "2026-12-08T14:36:49", "model": "gemini-3.8-flash", "in": 2393, "out": 767, "thoughts": 62912, "version": "gemini-3.8-flash", "seconds": 457.6}
+{"t": "2026-12-08T14:44:20", "model": "gemini-3.8-flash", "in": 3216, "out": 459, "thoughts": 62913, "version": "gemini-3.8-flash", "seconds": 451.6}
+{"t": "2026-12-08T14:49:43", "model": "gemini-3.8-flash", "in": 3731, "out": 899, "thoughts": 43599, "version": "gemini-3.8-flash", "seconds": 322.8}
+{"t": "2026-12-08T14:57:32", "model": "gemini-3.8-flash", "in": 2464, "out": 161, "thoughts": 62910, "version": "gemini-3.8-flash", "seconds": 463.3}
+{"t": "2026-12-08T15:05:19", "model": "gemini-3.8-flash", "in": 2668, "out": 2618, "thoughts": 62914, "version": "gemini-3.8-flash", "seconds": 466.8}
+{"t": "2026-12-08T15:13:52", "model": "gemini-3.8-flash", "in": 4011, "out": 975, "thoughts": 62910, "version": "gemini-3.8-flash", "seconds": 513.9}
+{"t": "2026-12-08T15:21:27", "model": "gemini-3.8-flash", "in": 2442, "out": 392, "thoughts": 62914, "version": "gemini-3.8-flash", "seconds": 449.6}
+{"t": "2026-12-08T15:28:18", "model": "gemini-3.8-flash", "in": 2890, "out": 716, "thoughts": 62911, "version": "gemini-3.8-flash", "seconds": 410.1}
+{"t": "2026-12-08T15:34:33", "model": "gemini-3.8-flash", "in": 3662, "out": 670, "thoughts": 62915, "version": "gemini-3.8-flash", "seconds": 375.3}
+{"t": "2026-12-08T21:28:25", "model": "gpt-oss-120b", "in": 79, "out": 142, "version": "openai/gpt-oss-120b-maas", "seconds": 6.4}
+{"t": "2026-12-08T21:28:28", "model": "gemini-3.8-flash", "in": 12, "out": 6, "thoughts": 152, "version": "gemini-3.8-flash", "seconds": 2.5}
+{"t": "2026-12-08T21:36:32", "model": "gemini-3.8-flash", "in": 3289, "out": 2620, "thoughts": 62912, "version": "gemini-3.8-flash", "seconds": 405.9}
+{"t": "2026-12-08T21:43:06", "model": "gemini-3.8-flash", "in": 4820, "out": 2617, "thoughts": 62915, "version": "gemini-3.8-flash", "seconds": 394.0}
+{"t": "2026-12-08T21:52:42", "model": "gemini-3.8-flash", "in": 3289, "out": 65529, "thoughts": null, "version": "gemini-3.8-flash", "seconds": 486.6}

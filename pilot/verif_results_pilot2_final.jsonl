@@ -1,0 +1,637 @@
+{"stage": "witness", "id": "N01", "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.058, "rw_s": 0.049, "verdict": "differ", "differ": true}
+{"stage": "witness", "id": "N02", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.031, "rw_s": 0.034, "verdict": "differ", "differ": true}
+{"stage": "witness", "id": "N03", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.058, "rw_s": 0.054, "verdict": "differ", "differ": true}
+{"stage": "witness", "id": "N04", "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.033, "rw_s": 0.053, "verdict": "differ", "differ": true}
+{"stage": "witness", "id": "N05", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.033, "rw_s": 0.03, "verdict": "differ", "differ": true}
+{"stage": "witness", "id": "N06", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.025, "rw_s": 0.021, "verdict": "differ", "differ": true}
+{"stage": "witness", "id": "N07", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.002, "rw_s": 0.029, "verdict": "differ", "differ": true}
+{"stage": "witness", "id": "N08", "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.003, "rw_s": 0.043, "verdict": "differ", "differ": true}
+{"stage": "witness", "id": "N09", "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.003, "rw_s": 0.039, "verdict": "differ", "differ": true}
+{"stage": "witness", "id": "N10", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.003, "rw_s": 0.029, "verdict": "differ", "differ": true}
+{"stage": "witness", "id": "N11", "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.043, "rw_s": 0.046, "verdict": "differ", "differ": true}
+{"stage": "witness", "id": "N12", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.115, "rw_s": 0.044, "verdict": "differ", "differ": true}
+{"stage": "witness", "id": "N13", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.08, "rw_s": 0.055, "verdict": "differ", "differ": true}
+{"stage": "witness", "id": "N14", "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.002, "rw_s": 0.037, "verdict": "differ", "differ": true}
+{"stage": "witness", "id": "N22", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.002, "rw_s": 0.032, "verdict": "differ", "differ": true}
+{"stage": "witness", "id": "N15", "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.014, "rw_s": 0.054, "verdict": "equal", "differ": false}
+{"stage": "witness", "id": "N16", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.002, "rw_s": 0.058, "verdict": "differ", "differ": true}
+{"stage": "witness", "id": "N17", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.027, "rw_s": 0.025, "verdict": "differ", "differ": true}
+{"stage": "witness", "id": "N18", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.002, "rw_s": 0.024, "verdict": "differ", "differ": true}
+{"stage": "witness", "id": "N19", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.002, "rw_s": 0.023, "verdict": "differ", "differ": true}
+{"stage": "witness", "id": "N20", "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.002, "rw_s": 0.03, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N01", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.463, "rw_s": 0.522, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N01", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.328, "rw_s": 0.375, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N01", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.36, "rw_s": 0.353, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N01", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.139, "rw_s": 0.198, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N01", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.302, "rw_s": 0.495, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N02", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.038, "rw_s": 0.025, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N02", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.035, "rw_s": 0.027, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N02", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.039, "rw_s": 0.032, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N02", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.032, "rw_s": 0.026, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N02", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.035, "rw_s": 0.03, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N03", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 91, "base_s": 0.017, "rw_s": 0.015, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N03", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.034, "rw_s": 0.03, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N03", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 22, "base_s": 0.012, "rw_s": 0.009, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N03", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.049, "rw_s": 0.059, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N03", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.039, "rw_s": 0.037, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N04", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 49, "base_s": 0.042, "rw_s": 0.026, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N04", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.358, "rw_s": 0.313, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N04", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 40, "base_s": 0.051, "rw_s": 0.047, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N04", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.062, "rw_s": 0.067, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N04", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.547, "rw_s": 0.554, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N05", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.582, "rw_s": 0.436, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N05", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.466, "rw_s": 0.42, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N05", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.645, "rw_s": 0.664, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N05", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.455, "rw_s": 0.473, "verdict": "differ", "differ": true}
+{"stage": "d3", "id": "N01", "budget": 60, "found": 34, "first": {"iter": 0, "mutations": [], "graph": "39 nodes, 105 relationships"}, "nonempty": 15, "errors": 0, "seconds": 23.0}
+{"stage": "d1", "id": "N05", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.721, "rw_s": 0.712, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N06", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.03, "rw_s": 0.04, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N06", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.007, "rw_s": 0.007, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N06", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.041, "rw_s": 0.049, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N06", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.032, "rw_s": 0.041, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N06", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.03, "rw_s": 0.035, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N07", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.371, "rw_s": 0.374, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N07", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.482, "rw_s": 0.477, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N07", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.707, "rw_s": 0.806, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N07", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.46, "rw_s": 0.479, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N07", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 1.0, "rw_s": 0.988, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N08", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 91, "base_s": 0.015, "rw_s": 0.012, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N08", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.031, "rw_s": 0.024, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N08", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 22, "base_s": 0.009, "rw_s": 0.008, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N08", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.045, "rw_s": 0.04, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N08", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.049, "rw_s": 0.033, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N09", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 91, "base_s": 0.015, "rw_s": 0.015, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N09", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.031, "rw_s": 0.03, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N09", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 22, "base_s": 0.009, "rw_s": 0.008, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N09", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.047, "rw_s": 0.056, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N09", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.05, "rw_s": 0.05, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N10", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 49, "base_s": 0.032, "rw_s": 0.031, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N10", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.281, "rw_s": 0.202, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N10", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 40, "base_s": 0.04, "rw_s": 0.037, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N10", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.05, "rw_s": 0.056, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N10", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.296, "rw_s": 0.281, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N11", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 88, "base_s": 0.286, "rw_s": 0.256, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N11", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 88, "base_s": 0.247, "rw_s": 0.25, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N11", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.241, "rw_s": 0.264, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N11", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 86, "base_s": 0.274, "rw_s": 0.266, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N11", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.235, "rw_s": 0.238, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N12", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 6.896, "rw_s": 0.196, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N12", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 5.686, "rw_s": 0.14, "verdict": "equal", "differ": false}
+{"stage": "d4", "id": "N01", "budget": 60, "found": 36, "first": {"iter": 0, "mutations": ["parallel"], "graph": "39 nodes, 128 relationships"}, "nonempty": 11, "errors": 0, "seconds": 24.8}
+{"stage": "d1", "id": "N12", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 5.548, "rw_s": 0.11, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N12", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 6.186, "rw_s": 0.1, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N12", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 5.181, "rw_s": 0.084, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N13", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.881, "rw_s": 0.938, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N13", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 1.084, "rw_s": 1.052, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N13", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 1.074, "rw_s": 0.833, "verdict": "equal", "differ": false}
+{"stage": "d3", "id": "N02", "budget": 60, "found": 10, "first": {"iter": 3, "mutations": [], "graph": "39 nodes, 122 relationships"}, "nonempty": 27, "errors": 0, "seconds": 23.8}
+{"stage": "d1", "id": "N13", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.758, "rw_s": 0.76, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N13", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.931, "rw_s": 1.051, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N14", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.243, "rw_s": 0.245, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N14", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.314, "rw_s": 0.278, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N14", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.308, "rw_s": 0.225, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N14", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.139, "rw_s": 0.134, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N14", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.175, "rw_s": 0.165, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N22", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.334, "rw_s": 0.333, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N22", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.416, "rw_s": 0.435, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N22", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.607, "rw_s": 0.64, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N22", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.382, "rw_s": 0.517, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N22", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.782, "rw_s": 0.806, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N15", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.013, "rw_s": 0.013, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N15", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.014, "rw_s": 0.015, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N15", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.014, "rw_s": 0.014, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N15", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.013, "rw_s": 0.015, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N15", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.015, "rw_s": 0.014, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N16", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.874, "rw_s": 0.687, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N16", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.928, "rw_s": 0.666, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N16", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.868, "rw_s": 0.692, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N16", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 1.026, "rw_s": 0.808, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N16", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.858, "rw_s": 0.645, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N17", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 1.031, "rw_s": 0.789, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N17", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.809, "rw_s": 0.784, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N17", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.82, "rw_s": 0.875, "verdict": "equal", "differ": false}
+{"stage": "d4", "id": "N02", "budget": 60, "found": 11, "first": {"iter": 5, "mutations": ["cycle", "second_target", "tie"], "graph": "39 nodes, 125 relationships"}, "nonempty": 23, "errors": 0, "seconds": 23.6}
+{"stage": "d1", "id": "N17", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.759, "rw_s": 0.76, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N17", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.997, "rw_s": 0.685, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N18", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.95, "rw_s": 7.337, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N18", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.808, "rw_s": 7.948, "verdict": "differ", "differ": true}
+{"stage": "d3", "id": "N03", "budget": 60, "found": 11, "first": {"iter": 12, "mutations": [], "graph": "39 nodes, 124 relationships"}, "nonempty": 42, "errors": 0, "seconds": 22.5}
+{"stage": "d1", "id": "N18", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.712, "rw_s": 7.105, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N18", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.795, "rw_s": 7.561, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N18", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.726, "rw_s": 6.631, "verdict": "differ", "differ": true}
+{"stage": "d1", "id": "N19", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.018, "rw_s": 0.018, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N19", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.018, "rw_s": 0.017, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N19", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.019, "rw_s": 0.018, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N19", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.017, "rw_s": 0.017, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N19", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.019, "rw_s": 0.017, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N20", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 49, "base_s": 0.021, "rw_s": 0.021, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N20", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.261, "rw_s": 0.271, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N20", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 40, "base_s": 0.054, "rw_s": 0.052, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N20", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.064, "rw_s": 0.067, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "N20", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.369, "rw_s": 0.294, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P01", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.021, "rw_s": 0.021, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P01", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P01", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.024, "rw_s": 0.025, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P01", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.023, "rw_s": 0.024, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P01", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.019, "rw_s": 0.021, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P02", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.013, "rw_s": 0.012, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P02", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.014, "rw_s": 0.012, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P02", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.013, "rw_s": 0.013, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P02", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.012, "rw_s": 0.012, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P02", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.012, "rw_s": 0.013, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P03", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.006, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P03", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 90, "base_s": 0.004, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P03", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.006, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P03", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.009, "rw_s": 0.008, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P03", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 98, "base_s": 0.005, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P04", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 49, "base_s": 0.019, "rw_s": 0.016, "verdict": "equal", "differ": false}
+{"stage": "d4", "id": "N03", "budget": 60, "found": 4, "first": {"iter": 13, "mutations": ["parallel", "null"], "graph": "39 nodes, 122 relationships"}, "nonempty": 38, "errors": 0, "seconds": 23.1}
+{"stage": "d1", "id": "P04", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.202, "rw_s": 0.187, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P04", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 40, "base_s": 0.036, "rw_s": 0.035, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P04", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.046, "rw_s": 0.045, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P04", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.285, "rw_s": 0.282, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P05", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.013, "rw_s": 0.012, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P05", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.013, "rw_s": 0.013, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P05", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.013, "rw_s": 0.013, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P05", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.012, "rw_s": 0.012, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P05", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.013, "rw_s": 0.012, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P06", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.179, "rw_s": 0.184, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P06", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.203, "rw_s": 0.197, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P06", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.222, "rw_s": 0.22, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P06", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.144, "rw_s": 0.148, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P06", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.173, "rw_s": 0.184, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P07", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.872, "rw_s": 0.89, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P07", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.748, "rw_s": 0.781, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P07", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.884, "rw_s": 1.145, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P07", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.773, "rw_s": 0.77, "verdict": "equal", "differ": false}
+{"stage": "d1", "id": "P07", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.768, "rw_s": 0.78, "verdict": "equal", "differ": false}
+{"stage": "d3", "id": "N04", "budget": 60, "found": 17, "first": {"iter": 4, "mutations": [], "graph": "39 nodes, 118 relationships"}, "nonempty": 32, "errors": 0, "seconds": 21.6}
+{"stage": "d4", "id": "N04", "budget": 60, "found": 12, "first": {"iter": 0, "mutations": ["parallel"], "graph": "39 nodes, 104 relationships"}, "nonempty": 27, "errors": 0, "seconds": 21.8}
+{"stage": "d3", "id": "N05", "budget": 60, "found": 38, "first": {"iter": 0, "mutations": [], "graph": "39 nodes, 113 relationships"}, "nonempty": 42, "errors": 0, "seconds": 21.7}
+{"stage": "d4", "id": "N05", "budget": 60, "found": 30, "first": {"iter": 2, "mutations": ["drop_rel", "drop_rel", "parallel"], "graph": "39 nodes, 110 relationships"}, "nonempty": 36, "errors": 0, "seconds": 21.9}
+{"stage": "d3", "id": "N06", "budget": 60, "found": 53, "first": {"iter": 0, "mutations": [], "graph": "39 nodes, 111 relationships"}, "nonempty": 60, "errors": 0, "seconds": 21.8}
+{"stage": "d4", "id": "N06", "budget": 60, "found": 51, "first": {"iter": 0, "mutations": ["tie", "tie", "null"], "graph": "39 nodes, 125 relationships"}, "nonempty": 59, "errors": 0, "seconds": 21.6}
+{"stage": "d3", "id": "N07", "budget": 60, "found": 41, "first": {"iter": 1, "mutations": [], "graph": "39 nodes, 104 relationships"}, "nonempty": 42, "errors": 0, "seconds": 21.3}
+{"stage": "d4", "id": "N07", "budget": 60, "found": 39, "first": {"iter": 0, "mutations": ["chain", "chain"], "graph": "89 nodes, 275 relationships"}, "nonempty": 41, "errors": 0, "seconds": 24.4}
+{"stage": "d3", "id": "N08", "budget": 60, "found": 16, "first": {"iter": 1, "mutations": [], "graph": "39 nodes, 118 relationships"}, "nonempty": 40, "errors": 0, "seconds": 22.9}
+{"stage": "d4", "id": "N08", "budget": 60, "found": 23, "first": {"iter": 2, "mutations": ["cycle", "tie"], "graph": "39 nodes, 116 relationships"}, "nonempty": 35, "errors": 0, "seconds": 21.5}
+{"stage": "d3", "id": "N09", "budget": 60, "found": 5, "first": {"iter": 6, "mutations": [], "graph": "39 nodes, 114 relationships"}, "nonempty": 42, "errors": 0, "seconds": 21.4}
+{"stage": "d4", "id": "N09", "budget": 60, "found": 2, "first": {"iter": 12, "mutations": ["tie", "null", "null"], "graph": "39 nodes, 122 relationships"}, "nonempty": 29, "errors": 0, "seconds": 21.4}
+{"stage": "d3", "id": "N10", "budget": 60, "found": 0, "first": null, "nonempty": 24, "errors": 0, "seconds": 21.9}
+{"stage": "d4", "id": "N10", "budget": 60, "found": 2, "first": {"iter": 11, "mutations": ["parallel", "null", "null"], "graph": "39 nodes, 121 relationships"}, "nonempty": 22, "errors": 0, "seconds": 22.0}
+{"stage": "d3", "id": "N11", "budget": 60, "found": 2, "first": {"iter": 11, "mutations": [], "graph": "39 nodes, 125 relationships"}, "nonempty": 17, "errors": 0, "seconds": 21.2}
+{"stage": "d4", "id": "N11", "budget": 60, "found": 0, "first": null, "nonempty": 13, "errors": 0, "seconds": 22.9}
+{"stage": "d3", "id": "N12", "budget": 60, "found": 0, "first": null, "nonempty": 60, "errors": 0, "seconds": 22.9}
+{"stage": "d4", "id": "N12", "budget": 60, "found": 0, "first": null, "nonempty": 60, "errors": 0, "seconds": 22.6}
+{"stage": "d3", "id": "N13", "budget": 60, "found": 2, "first": {"iter": 4, "mutations": [], "graph": "39 nodes, 123 relationships"}, "nonempty": 3, "errors": 0, "seconds": 20.9}
+{"stage": "d4", "id": "N13", "budget": 60, "found": 5, "first": {"iter": 10, "mutations": ["null"], "graph": "39 nodes, 109 relationships"}, "nonempty": 7, "errors": 0, "seconds": 22.9}
+{"stage": "d3", "id": "N14", "budget": 60, "found": 2, "first": {"iter": 33, "mutations": [], "graph": "39 nodes, 117 relationships"}, "nonempty": 10, "errors": 0, "seconds": 21.1}
+{"stage": "d4", "id": "N14", "budget": 60, "found": 8, "first": {"iter": 8, "mutations": ["parallel", "cycle", "second_target"], "graph": "39 nodes, 133 relationships"}, "nonempty": 13, "errors": 0, "seconds": 22.7}
+{"stage": "d3", "id": "N22", "budget": 60, "found": 3, "first": {"iter": 14, "mutations": [], "graph": "39 nodes, 112 relationships"}, "nonempty": 39, "errors": 0, "seconds": 21.5}
+{"stage": "d4", "id": "N22", "budget": 60, "found": 3, "first": {"iter": 10, "mutations": ["second_target", "second_target", "parallel"], "graph": "39 nodes, 120 relationships"}, "nonempty": 37, "errors": 0, "seconds": 22.4}
+{"stage": "d3", "id": "N15", "budget": 60, "found": 9, "first": {"iter": 1, "mutations": [], "graph": "39 nodes, 121 relationships"}, "nonempty": 34, "errors": 0, "seconds": 21.7}
+{"stage": "d4", "id": "N15", "budget": 60, "found": 2, "first": {"iter": 52, "mutations": ["cycle"], "graph": "39 nodes, 120 relationships"}, "nonempty": 19, "errors": 0, "seconds": 21.5}
+{"stage": "d3", "id": "N16", "budget": 60, "found": 2, "first": {"iter": 9, "mutations": [], "graph": "39 nodes, 130 relationships"}, "nonempty": 4, "errors": 0, "seconds": 21.7}
+{"stage": "d4", "id": "N16", "budget": 60, "found": 9, "first": {"iter": 2, "mutations": ["cycle"], "graph": "39 nodes, 119 relationships"}, "nonempty": 9, "errors": 0, "seconds": 23.0}
+{"stage": "d3", "id": "N17", "budget": 60, "found": 0, "first": null, "nonempty": 38, "errors": 0, "seconds": 22.6}
+{"stage": "d4", "id": "N17", "budget": 60, "found": 0, "first": null, "nonempty": 44, "errors": 0, "seconds": 23.8}
+{"stage": "d3", "id": "N18", "budget": 60, "found": 46, "first": {"iter": 0, "mutations": [], "graph": "39 nodes, 112 relationships"}, "nonempty": 44, "errors": 0, "seconds": 22.6}
+{"stage": "d4", "id": "N18", "budget": 60, "found": 46, "first": {"iter": 0, "mutations": ["boundary"], "graph": "39 nodes, 106 relationships"}, "nonempty": 41, "errors": 0, "seconds": 24.3}
+{"stage": "d3", "id": "N19", "budget": 60, "found": 8, "first": {"iter": 14, "mutations": [], "graph": "39 nodes, 110 relationships"}, "nonempty": 26, "errors": 0, "seconds": 23.6}
+{"stage": "d4", "id": "N19", "budget": 60, "found": 6, "first": {"iter": 0, "mutations": ["null", "second_target", "second_target"], "graph": "39 nodes, 115 relationships"}, "nonempty": 29, "errors": 0, "seconds": 23.0}
+{"stage": "d3", "id": "N20", "budget": 60, "found": 11, "first": {"iter": 3, "mutations": [], "graph": "39 nodes, 112 relationships"}, "nonempty": 31, "errors": 0, "seconds": 23.7}
+{"stage": "d4", "id": "N20", "budget": 60, "found": 6, "first": {"iter": 22, "mutations": ["null"], "graph": "39 nodes, 123 relationships"}, "nonempty": 28, "errors": 0, "seconds": 23.5}
+{"stage": "d3", "id": "P01", "budget": 60, "found": 0, "first": null, "nonempty": 60, "errors": 0, "seconds": 22.1}
+{"stage": "d4", "id": "P01", "budget": 60, "found": 0, "first": null, "nonempty": 59, "errors": 0, "seconds": 21.2}
+{"stage": "d3", "id": "P02", "budget": 60, "found": 0, "first": null, "nonempty": 26, "errors": 0, "seconds": 22.2}
+{"stage": "d4", "id": "P02", "budget": 60, "found": 0, "first": null, "nonempty": 26, "errors": 0, "seconds": 21.5}
+{"stage": "d3", "id": "P03", "budget": 60, "found": 0, "first": null, "nonempty": 38, "errors": 0, "seconds": 30.2}
+{"stage": "d4", "id": "P03", "budget": 60, "found": 0, "first": null, "nonempty": 48, "errors": 0, "seconds": 34.6}
+{"stage": "d3", "id": "P04", "budget": 60, "found": 0, "first": null, "nonempty": 25, "errors": 0, "seconds": 30.5}
+{"stage": "d4", "id": "P04", "budget": 60, "found": 0, "first": null, "nonempty": 23, "errors": 0, "seconds": 34.6}
+{"stage": "d3", "id": "P05", "budget": 60, "found": 0, "first": null, "nonempty": 26, "errors": 0, "seconds": 32.6}
+{"stage": "d4", "id": "P05", "budget": 60, "found": 0, "first": null, "nonempty": 27, "errors": 0, "seconds": 34.2}
+{"stage": "d3", "id": "P06", "budget": 60, "found": 0, "first": null, "nonempty": 13, "errors": 0, "seconds": 36.9}
+{"stage": "d4", "id": "P06", "budget": 60, "found": 0, "first": null, "nonempty": 7, "errors": 0, "seconds": 35.0}
+{"stage": "d3", "id": "P07", "budget": 60, "found": 0, "first": null, "nonempty": 2, "errors": 0, "seconds": 31.3}
+{"stage": "d4", "id": "P07", "budget": 60, "found": 0, "first": null, "nonempty": 0, "errors": 0, "seconds": 36.5}
+{"stage": "d2", "id": "N01", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.843, "rw_s": 0.344, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N01", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.017, "rw_s": 0.018, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N01", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.012, "rw_s": 0.015, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N01", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.016, "rw_s": 0.016, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N01", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.013, "rw_s": 0.019, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N02", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.134, "rw_s": 0.115, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N02", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.006, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N02", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.095, "rw_s": 0.081, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N02", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.006, "rw_s": 0.009, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N02", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.007, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N03", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 13, "base_s": 0.311, "rw_s": 0.248, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N03", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 38, "base_s": 0.031, "rw_s": 0.027, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N03", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.129, "rw_s": 0.122, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N03", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 76, "base_s": 0.018, "rw_s": 0.02, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N03", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 67, "base_s": 0.015, "rw_s": 0.016, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N04", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.16, "rw_s": 0.145, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N04", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 45, "base_s": 0.027, "rw_s": 0.012, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N04", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.084, "rw_s": 0.055, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N04", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 52, "base_s": 0.013, "rw_s": 0.007, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N04", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.024, "rw_s": 0.012, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N05", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.089, "rw_s": 0.091, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N05", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.09, "rw_s": 0.061, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N05", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.004, "rw_s": 0.004, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N05", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.004, "rw_s": 0.004, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N05", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.004, "rw_s": 0.003, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N06", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.07, "rw_s": 0.065, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N06", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.007, "rw_s": 0.008, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N06", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.014, "rw_s": 0.014, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N06", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.011, "rw_s": 0.012, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N06", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.01, "rw_s": 0.014, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N07", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.006, "rw_s": 0.076, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N07", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.007, "rw_s": 0.082, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N07", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.005, "rw_s": 0.006, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N07", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.008, "rw_s": 0.005, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N07", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.005, "rw_s": 0.005, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N08", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 13, "base_s": 0.007, "rw_s": 0.092, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N08", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 38, "base_s": 0.007, "rw_s": 0.008, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N08", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.005, "rw_s": 0.084, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N08", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 76, "base_s": 0.014, "rw_s": 0.012, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N08", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 67, "base_s": 0.012, "rw_s": 0.013, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N09", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 13, "base_s": 0.006, "rw_s": 0.099, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N09", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 38, "base_s": 0.009, "rw_s": 0.012, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N09", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.005, "rw_s": 0.057, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N09", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 76, "base_s": 0.01, "rw_s": 0.01, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N09", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 67, "base_s": 0.008, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N10", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.004, "rw_s": 0.051, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N10", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 45, "base_s": 0.011, "rw_s": 0.012, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N10", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.006, "rw_s": 0.051, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N10", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 52, "base_s": 0.006, "rw_s": 0.011, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N10", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.013, "rw_s": 0.016, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N11", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 7, "base_s": 0.085, "rw_s": 0.081, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N11", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 7, "base_s": 0.005, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N11", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 10, "base_s": 0.008, "rw_s": 0.01, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N11", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 7, "base_s": 0.006, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N11", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 10, "base_s": 0.006, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N12", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.237, "rw_s": 0.104, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N12", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.01, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N12", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.006, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N12", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.006, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N12", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.007, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N13", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.151, "rw_s": 0.105, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N13", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N13", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.004, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N13", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.089, "rw_s": 0.114, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N13", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.006, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N14", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.009, "rw_s": 0.108, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N14", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.006, "rw_s": 0.008, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N14", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.005, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N14", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.007, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N14", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.008, "rw_s": 0.009, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N22", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.005, "rw_s": 0.065, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N22", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.007, "rw_s": 0.053, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N22", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.006, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N22", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.007, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N22", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.006, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N15", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.005, "rw_s": 0.043, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N15", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.005, "rw_s": 0.006, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N15", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.005, "rw_s": 0.038, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N15", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.004, "rw_s": 0.005, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N15", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.004, "rw_s": 0.003, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N16", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.004, "rw_s": 0.122, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N16", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.007, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N16", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N16", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.004, "rw_s": 0.086, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N16", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N17", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.074, "rw_s": 0.075, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N17", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.035, "rw_s": 0.031, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N17", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.029, "rw_s": 0.031, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N17", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.026, "rw_s": 0.033, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N17", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.027, "rw_s": 0.028, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N18", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.03, "rw_s": 0.122, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N18", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.02, "rw_s": 0.075, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N18", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.019, "rw_s": 0.097, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N18", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.03, "rw_s": 0.075, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N18", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.018, "rw_s": 0.073, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N19", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.008, "rw_s": 0.04, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N19", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N19", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.004, "rw_s": 0.034, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N19", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N19", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.004, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N20", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.004, "rw_s": 0.044, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N20", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 45, "base_s": 0.014, "rw_s": 0.014, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N20", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.004, "rw_s": 0.039, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N20", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 52, "base_s": 0.006, "rw_s": 0.033, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N20", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.012, "rw_s": 0.012, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P01", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.009, "rw_s": 0.038, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P01", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.006, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P01", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.007, "rw_s": 0.008, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P01", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.008, "rw_s": 0.008, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P01", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.011, "rw_s": 0.009, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P02", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.004, "rw_s": 0.035, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P02", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P02", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.004, "rw_s": 0.039, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P02", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P02", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.004, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P03", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.041, "rw_s": 0.043, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P03", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P03", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.039, "rw_s": 0.037, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P03", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P03", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P04", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.004, "rw_s": 0.042, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P04", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 45, "base_s": 0.01, "rw_s": 0.01, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P04", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.004, "rw_s": 0.051, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P04", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 52, "base_s": 0.006, "rw_s": 0.01, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P04", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.019, "rw_s": 0.019, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P05", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.006, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P05", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P05", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.004, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P05", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P05", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.003, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P06", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.007, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P06", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P06", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.005, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P06", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P06", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.006, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P07", "sample": 0, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.003, "rw_s": 0.06, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P07", "sample": 0, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.003, "rw_s": 0.002, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P07", "sample": 0, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.003, "rw_s": 0.002, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P07", "sample": 0, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.003, "rw_s": 0.079, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P07", "sample": 0, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N01", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.081, "rw_s": 0.061, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N01", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 16, "base_s": 0.022, "rw_s": 0.011, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N01", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.014, "rw_s": 0.022, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N01", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.012, "rw_s": 0.015, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N01", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 10, "base_s": 0.009, "rw_s": 0.012, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N02", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.009, "rw_s": 0.008, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N02", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 7, "base_s": 0.006, "rw_s": 0.008, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N02", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.007, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N02", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N02", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N03", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 10, "base_s": 0.038, "rw_s": 0.016, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N03", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 41, "base_s": 0.019, "rw_s": 0.02, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N03", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.009, "rw_s": 0.008, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N03", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 72, "base_s": 0.019, "rw_s": 0.031, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N03", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 72, "base_s": 0.014, "rw_s": 0.017, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N04", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.018, "rw_s": 0.009, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N04", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 47, "base_s": 0.024, "rw_s": 0.013, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N04", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.006, "rw_s": 0.007, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N04", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 46, "base_s": 0.015, "rw_s": 0.007, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N04", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.022, "rw_s": 0.012, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N05", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.005, "rw_s": 0.005, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N05", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.01, "rw_s": 0.008, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N05", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.005, "rw_s": 0.004, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N05", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.007, "rw_s": 0.012, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N05", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.006, "rw_s": 0.005, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N06", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.038, "rw_s": 0.02, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N06", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.012, "rw_s": 0.007, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N06", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.015, "rw_s": 0.016, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N06", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.014, "rw_s": 0.017, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N06", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.015, "rw_s": 0.016, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N07", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.006, "rw_s": 0.006, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N07", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.009, "rw_s": 0.018, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N07", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.009, "rw_s": 0.007, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N07", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.006, "rw_s": 0.007, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N07", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.005, "rw_s": 0.006, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N08", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 10, "base_s": 0.008, "rw_s": 0.008, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N08", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 41, "base_s": 0.012, "rw_s": 0.011, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N08", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.007, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N08", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 72, "base_s": 0.015, "rw_s": 0.016, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N08", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 72, "base_s": 0.013, "rw_s": 0.013, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N09", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 10, "base_s": 0.008, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N09", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 41, "base_s": 0.01, "rw_s": 0.009, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N09", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.005, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N09", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 72, "base_s": 0.009, "rw_s": 0.01, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N09", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 72, "base_s": 0.009, "rw_s": 0.008, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N10", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.006, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N10", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 47, "base_s": 0.011, "rw_s": 0.01, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N10", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.007, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N10", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 46, "base_s": 0.011, "rw_s": 0.011, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N10", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.019, "rw_s": 0.022, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N11", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 7, "base_s": 0.007, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N11", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 7, "base_s": 0.006, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N11", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.005, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N11", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 7, "base_s": 0.006, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N11", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.004, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N12", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.007, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N12", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.005, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N12", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N12", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.006, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N12", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.005, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N13", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.008, "rw_s": 0.009, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N13", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.004, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N13", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.003, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N13", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.004, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N13", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N14", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.006, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N14", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 16, "base_s": 0.006, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N14", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.006, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N14", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.008, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N14", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 10, "base_s": 0.004, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N22", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N22", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.005, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N22", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N22", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.006, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N22", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N15", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.004, "rw_s": 0.004, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N15", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 7, "base_s": 0.003, "rw_s": 0.003, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N15", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.004, "rw_s": 0.004, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N15", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N15", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.004, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N16", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N16", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.004, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N16", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.007, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N16", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.006, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N16", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N17", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.07, "rw_s": 0.044, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N17", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.043, "rw_s": 0.035, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N17", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.022, "rw_s": 0.023, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N17", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.02, "rw_s": 0.019, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N17", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.015, "rw_s": 0.021, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N18", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.02, "rw_s": 0.09, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N18", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.027, "rw_s": 0.067, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N18", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.019, "rw_s": 0.058, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N18", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.018, "rw_s": 0.063, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N18", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.016, "rw_s": 0.057, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N19", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.003, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N19", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 7, "base_s": 0.007, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N19", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N19", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.003, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N19", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.003, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N20", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N20", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 47, "base_s": 0.008, "rw_s": 0.008, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N20", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.004, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N20", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 46, "base_s": 0.006, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N20", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.009, "rw_s": 0.011, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P01", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.006, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P01", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P01", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.007, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P01", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.008, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P01", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.006, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P02", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.004, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P02", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 7, "base_s": 0.003, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P02", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.003, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P02", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.004, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P02", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.005, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P03", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P03", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.004, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P03", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P03", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.003, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P03", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.004, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P04", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.004, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P04", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 47, "base_s": 0.01, "rw_s": 0.011, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P04", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.004, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P04", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 46, "base_s": 0.006, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P04", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.014, "rw_s": 0.016, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P05", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.003, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P05", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 7, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P05", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.003, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P05", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P05", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.003, "rw_s": 0.002, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P06", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P06", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 16, "base_s": 0.003, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P06", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.004, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P06", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.004, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P06", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 10, "base_s": 0.004, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P07", "sample": 1, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.003, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P07", "sample": 1, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.005, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P07", "sample": 1, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.003, "rw_s": 0.002, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P07", "sample": 1, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.003, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P07", "sample": 1, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.003, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N01", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.093, "rw_s": 0.061, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N01", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.012, "rw_s": 0.014, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N01", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.017, "rw_s": 0.015, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N01", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.014, "rw_s": 0.013, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N01", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.01, "rw_s": 0.01, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N02", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.01, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N02", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.008, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N02", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.009, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N02", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.006, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N02", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 8, "base_s": 0.008, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N03", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 8, "base_s": 0.045, "rw_s": 0.015, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N03", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 36, "base_s": 0.014, "rw_s": 0.015, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N03", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.007, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N03", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 96, "base_s": 0.018, "rw_s": 0.022, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N03", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.017, "rw_s": 0.016, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N04", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.013, "rw_s": 0.008, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N04", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 52, "base_s": 0.018, "rw_s": 0.015, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N04", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.008, "rw_s": 0.007, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N04", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 49, "base_s": 0.014, "rw_s": 0.006, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N04", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.023, "rw_s": 0.011, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N05", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.006, "rw_s": 0.004, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N05", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.006, "rw_s": 0.004, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N05", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.005, "rw_s": 0.004, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N05", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.004, "rw_s": 0.003, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N05", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.004, "rw_s": 0.003, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N06", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.036, "rw_s": 0.015, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N06", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.006, "rw_s": 0.005, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N06", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.011, "rw_s": 0.011, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N06", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.009, "rw_s": 0.012, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N06", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.008, "rw_s": 0.008, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N07", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.005, "rw_s": 0.004, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N07", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.004, "rw_s": 0.005, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N07", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.006, "rw_s": 0.005, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N07", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.004, "rw_s": 0.005, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N07", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.005, "rw_s": 0.005, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N08", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 8, "base_s": 0.006, "rw_s": 0.007, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N08", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 36, "base_s": 0.007, "rw_s": 0.005, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N08", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.004, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N08", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 96, "base_s": 0.01, "rw_s": 0.009, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N08", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.01, "rw_s": 0.009, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N09", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 8, "base_s": 0.01, "rw_s": 0.01, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N09", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 36, "base_s": 0.008, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N09", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.004, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N09", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 96, "base_s": 0.009, "rw_s": 0.018, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N09", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.016, "rw_s": 0.016, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N10", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.007, "rw_s": 0.008, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N10", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 52, "base_s": 0.014, "rw_s": 0.013, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N10", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.005, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N10", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 49, "base_s": 0.008, "rw_s": 0.011, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N10", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.012, "rw_s": 0.015, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N11", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 7, "base_s": 0.007, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N11", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 7, "base_s": 0.006, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N11", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.006, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N11", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 7, "base_s": 0.007, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N11", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N12", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.008, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N12", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.007, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N12", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.005, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N12", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.006, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N12", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.007, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N13", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.006, "rw_s": 0.009, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N13", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.006, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N13", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.006, "rw_s": 0.009, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N13", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.009, "rw_s": 0.01, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N13", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.007, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N14", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.008, "rw_s": 0.008, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N14", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.007, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N14", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.007, "rw_s": 0.011, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N14", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.01, "rw_s": 0.008, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N14", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.006, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N22", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N22", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N22", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.005, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N22", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.006, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N22", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N15", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.003, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N15", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.004, "rw_s": 0.005, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N15", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N15", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N15", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 8, "base_s": 0.004, "rw_s": 0.003, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N16", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.003, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N16", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.002, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N16", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.003, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N16", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.003, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N16", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N17", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.05, "rw_s": 0.032, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N17", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.044, "rw_s": 0.037, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N17", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.034, "rw_s": 0.028, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N17", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.025, "rw_s": 0.023, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N17", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.025, "rw_s": 0.032, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N18", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.03, "rw_s": 0.136, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N18", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.03, "rw_s": 0.097, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N18", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.026, "rw_s": 0.071, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N18", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.029, "rw_s": 0.104, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N18", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.025, "rw_s": 0.086, "verdict": "differ", "differ": true}
+{"stage": "d2", "id": "N19", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N19", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N19", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.004, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N19", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N19", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 8, "base_s": 0.003, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N20", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.004, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N20", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 52, "base_s": 0.01, "rw_s": 0.012, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N20", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.007, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N20", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 49, "base_s": 0.008, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "N20", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.013, "rw_s": 0.014, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P01", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.009, "rw_s": 0.01, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P01", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.005, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P01", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.007, "rw_s": 0.008, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P01", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.009, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P01", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.008, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P02", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.003, "rw_s": 0.002, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P02", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.003, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P02", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P02", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.003, "rw_s": 0.002, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P02", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 8, "base_s": 0.003, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P03", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.003, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P03", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.002, "rw_s": 0.002, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P03", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.003, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P03", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.003, "rw_s": 0.002, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P03", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.003, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P04", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.004, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P04", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 52, "base_s": 0.024, "rw_s": 0.01, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P04", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.004, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P04", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 49, "base_s": 0.006, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P04", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.01, "rw_s": 0.015, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P05", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.005, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P05", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 4, "base_s": 0.004, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P05", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 3, "base_s": 0.004, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P05", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.003, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P05", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 8, "base_s": 0.004, "rw_s": 0.003, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P06", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.006, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P06", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.004, "rw_s": 0.004, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P06", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.006, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P06", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.007, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P06", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.007, "rw_s": 0.007, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P07", "sample": 2, "param": 0, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.005, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P07", "sample": 2, "param": 1, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.006, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P07", "sample": 2, "param": 2, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.006, "rw_s": 0.005, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P07", "sample": 2, "param": 3, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.006, "rw_s": 0.006, "verdict": "equal", "differ": false}
+{"stage": "d2", "id": "P07", "sample": 2, "param": 4, "frac": 0.1, "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.005, "rw_s": 0.005, "verdict": "equal", "differ": false}

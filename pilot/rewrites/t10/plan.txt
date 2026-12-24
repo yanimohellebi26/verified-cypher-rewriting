@@ -1,0 +1,20 @@
+﻿rows returned: 20; total db hits: 2362179
+ProduceResults  rows=20 dbHits=0 est=4.6  `person1.id`, `person2.id`, mutualFriendCount
+  Top  rows=20 dbHits=0 est=4.6  mutualFriendCount DESC, `person1.id` ASC, `person2.id` ASC LIMIT 20
+    Projection  rows=33986 dbHits=67972 est=4.6  person1.id AS `person1.id`, person2.id AS `person2.id`
+      EagerAggregation  rows=33986 dbHits=0 est=4.6  person1, person2, count(DISTINCT mutual) AS mutualFriendCount
+        AntiSemiApply  rows=55268 dbHits=0 est=21.4  
+          Filter  rows=57424 dbHits=0 est=21.4  NOT anon_4 = anon_3 AND NOT person1 = person2
+            NodeHashJoin  rows=69073 dbHits=0 est=24.0  tag, mutual
+              Filter  rows=11649 dbHits=11649 est=497.6  mutual:Person
+                Expand(All)  rows=11649 dbHits=14014 est=497.6  (person1)-[anon_3:KNOWS]-(mutual)
+                  Filter  rows=379 dbHits=379 est=14.8  person1:Person
+                    Expand(All)  rows=379 dbHits=382 est=14.8  (tag)<-[anon_0:HAS_INTEREST]-(person1)
+                      NodeIndexSeek  rows=1 dbHits=2 est=1.0  RANGE INDEX tag:Tag(name) WHERE name = $tag
+              Filter  rows=11649 dbHits=11649 est=497.6  mutual:Person
+                Expand(All)  rows=11649 dbHits=14014 est=497.6  (person2)-[anon_4:KNOWS]-(mutual)
+                  Filter  rows=379 dbHits=379 est=14.8  person2:Person
+                    Expand(All)  rows=379 dbHits=382 est=14.8  (tag)<-[anon_1:HAS_INTEREST]-(person2)
+                      NodeIndexSeek  rows=1 dbHits=2 est=1.0  RANGE INDEX tag:Tag(name) WHERE name = $tag
+          Expand(Into)  rows=0 dbHits=2241355 est=0.1  (person1)-[anon_2:KNOWS]-(person2)
+            Argument  rows=57424 dbHits=0 est=21.4  person2, person1

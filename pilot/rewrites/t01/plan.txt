@@ -1,0 +1,29 @@
+﻿rows returned: 1; total db hits: 24594298
+ProduceResults  rows=1 dbHits=0 est=1.0  count
+  EagerAggregation  rows=1 dbHits=0 est=1.0  count(*) AS count
+    Distinct  rows=718 dbHits=0 est=0.0  a, b, c
+      Filter  rows=718 dbHits=1212 est=0.0  (cache[k3.creationDate] >= $startDate AND cache[k3.creationDate] <= $endDate)
+        Expand(Into)  rows=1212 dbHits=618757 est=0.0  (a)-[k3:KNOWS]-(c)
+          Filter  rows=15901 dbHits=37651 est=0.0  (cache[k2.creationDate] >= $startDate AND cache[k2.creationDate] <= $endDate)
+            Expand(Into)  rows=37651 dbHits=18382216 est=0.0  (b)-[k2:KNOWS]-(c)
+              Filter  rows=1109045 dbHits=5397420 est=0.0  cache[b.id] < c.id
+                NodeHashJoin  rows=5397420 dbHits=0 est=1.2  country, a
+                  Filter  rows=7064 dbHits=72945 est=1.4  (cache[k1.creationDate] >= $startDate AND cache[k1.creationDate] <= $endDate AND a.id < cache[b.id]) AND a:Person
+                    Expand(All)  rows=52526 dbHits=62146 est=3117.4  (b)-[k1:KNOWS]-(a)
+                      CacheProperties  rows=1491 dbHits=1491 est=92.7  cache[b.id]
+                        Filter  rows=1491 dbHits=3006 est=92.7  b:Person
+                          Expand(All)  rows=3006 dbHits=3411 est=150.2  (anon_4)<-[anon_3:IS_LOCATED_IN]-(b)
+                            Filter  rows=199 dbHits=199 est=12.1  anon_4:City
+                              Expand(All)  rows=199 dbHits=202 est=12.1  (country)<-[anon_5:IS_PART_OF]-(anon_4)
+                                NodeIndexSeek  rows=1 dbHits=2 est=1.0  RANGE INDEX country:Country(name) WHERE name = $country
+                  NodeHashJoin  rows=2223081 dbHits=0 est=8602.1  country
+                    Filter  rows=1491 dbHits=3006 est=92.7  c:Person
+                      Expand(All)  rows=3006 dbHits=3411 est=150.2  (anon_7)<-[anon_6:IS_LOCATED_IN]-(c)
+                        Filter  rows=199 dbHits=199 est=12.1  anon_7:City
+                          Expand(All)  rows=199 dbHits=202 est=12.1  (country)<-[anon_8:IS_PART_OF]-(anon_7)
+                            NodeIndexSeek  rows=1 dbHits=2 est=1.0  RANGE INDEX country:Country(name) WHERE name = $country
+                    Filter  rows=1491 dbHits=3006 est=150.2  a:Person
+                      Expand(All)  rows=3006 dbHits=3411 est=150.2  (anon_1)<-[anon_0:IS_LOCATED_IN]-(a)
+                        Filter  rows=199 dbHits=199 est=12.1  anon_1:City
+                          Expand(All)  rows=199 dbHits=202 est=12.1  (country)<-[anon_2:IS_PART_OF]-(anon_1)
+                            NodeIndexSeek  rows=1 dbHits=2 est=1.0  RANGE INDEX country:Country(name) WHERE name = $country

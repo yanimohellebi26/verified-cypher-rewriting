@@ -1,0 +1,42 @@
+Graph schema (Neo4j 5; LDBC Social Network Benchmark data)
+
+Node labels and properties
+- Person: id (integer), firstName, lastName, gender, birthday (date), creationDate (datetime), locationIP, browserUsed,
+  speaks (list of strings), email (list of strings)
+- Message: every message node has the label Message and exactly one of the labels Post or Comment
+  - Post: id (integer), creationDate (datetime), imageFile, locationIP, browserUsed, language, content, length (integer)
+  - Comment: id (integer), creationDate (datetime), locationIP, browserUsed, content, length (integer)
+- Forum: id (integer), title, creationDate (datetime)
+- Tag: id (integer), name, url
+- TagClass: id (integer), name, url
+- Place: id (integer), name, url; every place node has the label Place and exactly one of City, Country, Continent
+- Organisation: id (integer), name, url; every organisation node has the label Organisation and exactly one of University, Company
+
+Relationship types, in their stored direction, with properties
+- (Person)-[:KNOWS {creationDate}]->(Person)        friendship is symmetric and stored once per pair: match it without direction
+- (Message)-[:HAS_CREATOR {creationDate}]->(Person)
+- (Comment)-[:REPLY_OF {creationDate}]->(Message)    the parent is a Post or a Comment
+- (Forum)-[:CONTAINER_OF {creationDate}]->(Post)
+- (Forum)-[:HAS_MEMBER {creationDate}]->(Person)
+- (Forum)-[:HAS_MODERATOR {creationDate}]->(Person)
+- (Forum)-[:HAS_TAG {creationDate}]->(Tag)
+- (Message)-[:HAS_TAG {creationDate}]->(Tag)
+- (Person)-[:HAS_INTEREST {creationDate}]->(Tag)
+- (Person)-[:LIKES {creationDate}]->(Message)
+- (Person)-[:IS_LOCATED_IN {creationDate}]->(City)
+- (Message)-[:IS_LOCATED_IN {creationDate}]->(Country)
+- (University)-[:IS_LOCATED_IN]->(City), (Company)-[:IS_LOCATED_IN]->(Country)
+- (City)-[:IS_PART_OF]->(Country), (Country)-[:IS_PART_OF]->(Continent)
+- (Tag)-[:HAS_TYPE]->(TagClass)
+- (TagClass)-[:IS_SUBCLASS_OF]->(TagClass)
+- (Person)-[:STUDY_AT {classYear, creationDate}]->(University)
+- (Person)-[:WORK_AT {workFrom, creationDate}]->(Company)
+
+Indexes
+- unique id: Person, Forum, Message, Post, Comment, Tag, City, Country, Organisation
+- name: Country, Tag, TagClass; firstName: Person
+- creationDate: Message, Post, Forum; relationship KNOWS.creationDate
+
+Parameters
+- DateTime parameters are passed as datetime values. Date parameters are passed as a datetime at midnight UTC.
+- String and integer parameters are passed as such.

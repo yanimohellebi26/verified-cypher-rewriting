@@ -1,0 +1,217 @@
+{"stage": "witness", "id": "N01", "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.607, "rw_s": 0.214, "differ": true}
+{"stage": "witness", "id": "N02", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.111, "rw_s": 0.101, "differ": true}
+{"stage": "witness", "id": "N03", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.22, "rw_s": 0.153, "differ": true}
+{"stage": "witness", "id": "N04", "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.192, "rw_s": 0.128, "differ": true}
+{"stage": "witness", "id": "N05", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.138, "rw_s": 0.114, "differ": true}
+{"stage": "witness", "id": "N06", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.109, "rw_s": 0.074, "differ": true}
+{"stage": "witness", "id": "N07", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.092, "rw_s": 0.132, "differ": true}
+{"stage": "witness", "id": "N08", "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.009, "rw_s": 0.131, "differ": true}
+{"stage": "witness", "id": "N09", "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.006, "rw_s": 0.137, "differ": true}
+{"stage": "witness", "id": "N10", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.006, "rw_s": 0.084, "differ": true}
+{"stage": "witness", "id": "N11", "base_ok": true, "rw_ok": true, "base_rows": 0, "base_s": 0.17, "rw_s": 0.12, "differ": true}
+{"stage": "witness", "id": "N12", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.307, "rw_s": 0.08, "differ": true}
+{"stage": "witness", "id": "N13", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.193, "rw_s": 0.111, "differ": true}
+{"stage": "witness", "id": "N14", "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.016, "rw_s": 0.091, "differ": true}
+{"stage": "witness", "id": "N22", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.004, "rw_s": 0.068, "differ": true}
+{"stage": "witness", "id": "N15", "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.005, "rw_s": 0.05, "differ": false}
+{"stage": "witness", "id": "N16", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.005, "rw_s": 0.095, "differ": true}
+{"stage": "witness", "id": "N17", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.065, "rw_s": 0.05, "differ": true}
+{"stage": "witness", "id": "N18", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.005, "rw_s": 0.054, "differ": true}
+{"stage": "witness", "id": "N19", "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 0.005, "rw_s": 0.054, "differ": true}
+{"stage": "witness", "id": "N20", "base_ok": true, "rw_ok": true, "base_rows": 2, "base_s": 0.005, "rw_s": 0.056, "differ": true}
+{"stage": "d1", "id": "N01", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 3.127, "rw_s": 0.874, "differ": true}
+{"stage": "d1", "id": "N01", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.428, "rw_s": 0.374, "differ": true}
+{"stage": "d1", "id": "N01", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.494, "rw_s": 0.486, "differ": true}
+{"stage": "d1", "id": "N01", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.293, "rw_s": 0.298, "differ": true}
+{"stage": "d1", "id": "N01", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.305, "rw_s": 0.217, "differ": true}
+{"stage": "d1", "id": "N02", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 1.593, "rw_s": 0.118, "differ": false}
+{"stage": "d1", "id": "N02", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 1.135, "rw_s": 0.015, "differ": false}
+{"stage": "d1", "id": "N02", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 1.131, "rw_s": 0.117, "differ": false}
+{"stage": "d1", "id": "N02", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.841, "rw_s": 0.019, "differ": false}
+{"stage": "d1", "id": "N02", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.456, "rw_s": 0.02, "differ": false}
+{"stage": "d1", "id": "N03", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 91, "base_s": 0.582, "rw_s": 0.3, "differ": true}
+{"stage": "d1", "id": "N03", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.797, "rw_s": 0.031, "differ": false}
+{"stage": "d1", "id": "N03", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 22, "base_s": 0.647, "rw_s": 0.099, "differ": false}
+{"stage": "d1", "id": "N03", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.671, "rw_s": 0.027, "differ": false}
+{"stage": "d1", "id": "N03", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.579, "rw_s": 0.024, "differ": false}
+{"stage": "d1", "id": "N04", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 49, "base_s": 2.27, "rw_s": 0.206, "differ": true}
+{"stage": "d3", "id": "N01", "budget": 60, "found": 34, "first": {"iter": 0, "mutations": [], "graph": "39 nodes, 105 relationships"}, "nonempty": 15, "errors": 0, "seconds": 10.2}
+{"stage": "d1", "id": "N04", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 4.357, "rw_s": 0.244, "differ": false}
+{"stage": "d1", "id": "N04", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 40, "base_s": 0.168, "rw_s": 0.097, "differ": true}
+{"stage": "d1", "id": "N04", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.124, "rw_s": 0.057, "differ": false}
+{"stage": "d1", "id": "N04", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.5, "rw_s": 0.406, "differ": false}
+{"stage": "d1", "id": "N05", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 3.497, "rw_s": 0.555, "differ": true}
+{"stage": "d1", "id": "N05", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 1.213, "rw_s": 0.721, "differ": true}
+{"stage": "d4", "id": "N01", "budget": 60, "found": 37, "first": {"iter": 0, "mutations": ["parallel"], "graph": "39 nodes, 128 relationships"}, "nonempty": 12, "errors": 0, "seconds": 8.0}
+{"stage": "d1", "id": "N05", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 1.495, "rw_s": 1.046, "differ": true}
+{"stage": "d1", "id": "N05", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.669, "rw_s": 0.518, "differ": true}
+{"stage": "d1", "id": "N05", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.939, "rw_s": 0.807, "differ": true}
+{"stage": "d1", "id": "N06", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.568, "rw_s": 0.12, "differ": true}
+{"stage": "d1", "id": "N06", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.009, "rw_s": 0.01, "differ": true}
+{"stage": "d1", "id": "N06", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.206, "rw_s": 0.062, "differ": true}
+{"stage": "d1", "id": "N06", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.041, "rw_s": 0.052, "differ": true}
+{"stage": "d1", "id": "N06", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.038, "rw_s": 0.047, "differ": true}
+{"stage": "d1", "id": "N07", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.441, "rw_s": 0.561, "differ": true}
+{"stage": "d3", "id": "N02", "budget": 60, "found": 10, "first": {"iter": 3, "mutations": [], "graph": "39 nodes, 122 relationships"}, "nonempty": 27, "errors": 0, "seconds": 8.2}
+{"stage": "d1", "id": "N07", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.7, "rw_s": 0.851, "differ": true}
+{"stage": "d1", "id": "N07", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 1.036, "rw_s": 0.918, "differ": true}
+{"stage": "d1", "id": "N07", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.52, "rw_s": 0.515, "differ": true}
+{"stage": "d1", "id": "N07", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.832, "rw_s": 0.826, "differ": true}
+{"stage": "d1", "id": "N08", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 91, "base_s": 0.015, "rw_s": 0.153, "differ": true}
+{"stage": "d1", "id": "N08", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.025, "rw_s": 0.019, "differ": true}
+{"stage": "d1", "id": "N08", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 22, "base_s": 0.009, "rw_s": 0.14, "differ": false}
+{"stage": "d1", "id": "N08", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.041, "rw_s": 0.03, "differ": true}
+{"stage": "d1", "id": "N08", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.042, "rw_s": 0.03, "differ": true}
+{"stage": "d1", "id": "N09", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 91, "base_s": 0.015, "rw_s": 0.158, "differ": false}
+{"stage": "d1", "id": "N09", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.026, "rw_s": 0.024, "differ": false}
+{"stage": "d1", "id": "N09", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 22, "base_s": 0.009, "rw_s": 0.137, "differ": false}
+{"stage": "d1", "id": "N09", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.06, "rw_s": 0.055, "differ": false}
+{"stage": "d1", "id": "N09", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.057, "rw_s": 0.057, "differ": false}
+{"stage": "d1", "id": "N10", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 49, "base_s": 0.035, "rw_s": 0.174, "differ": false}
+{"stage": "d1", "id": "N10", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.441, "rw_s": 0.438, "differ": false}
+{"stage": "d4", "id": "N02", "budget": 60, "found": 9, "first": {"iter": 5, "mutations": ["cycle", "second_target", "second_target"], "graph": "39 nodes, 126 relationships"}, "nonempty": 22, "errors": 0, "seconds": 7.7}
+{"stage": "d1", "id": "N10", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 40, "base_s": 0.085, "rw_s": 0.216, "differ": false}
+{"stage": "d1", "id": "N10", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.103, "rw_s": 0.09, "differ": false}
+{"stage": "d1", "id": "N10", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.411, "rw_s": 0.365, "differ": false}
+{"stage": "d1", "id": "N11", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 88, "base_s": 1.027, "rw_s": 0.356, "differ": false}
+{"stage": "d1", "id": "N11", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 88, "base_s": 0.264, "rw_s": 0.265, "differ": false}
+{"stage": "d1", "id": "N11", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.698, "rw_s": 0.234, "differ": false}
+{"stage": "d1", "id": "N11", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 86, "base_s": 0.258, "rw_s": 0.265, "differ": false}
+{"stage": "d1", "id": "N11", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.248, "rw_s": 0.237, "differ": false}
+{"stage": "d3", "id": "N03", "budget": 60, "found": 11, "first": {"iter": 12, "mutations": [], "graph": "39 nodes, 124 relationships"}, "nonempty": 42, "errors": 0, "seconds": 7.5}
+{"stage": "d1", "id": "N12", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 7.472, "rw_s": 0.219, "differ": false}
+{"stage": "d4", "id": "N03", "budget": 60, "found": 4, "first": {"iter": 13, "mutations": ["parallel", "null"], "graph": "39 nodes, 122 relationships"}, "nonempty": 39, "errors": 0, "seconds": 7.5}
+{"stage": "d1", "id": "N12", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 6.076, "rw_s": 0.11, "differ": false}
+{"stage": "d3", "id": "N04", "budget": 60, "found": 17, "first": {"iter": 4, "mutations": [], "graph": "39 nodes, 118 relationships"}, "nonempty": 32, "errors": 0, "seconds": 7.6}
+{"stage": "d1", "id": "N12", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 5.455, "rw_s": 0.103, "differ": false}
+{"stage": "d1", "id": "N12", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 5.733, "rw_s": 0.099, "differ": false}
+{"stage": "d4", "id": "N04", "budget": 60, "found": 11, "first": {"iter": 0, "mutations": ["parallel"], "graph": "39 nodes, 104 relationships"}, "nonempty": 27, "errors": 0, "seconds": 10.5}
+{"stage": "d1", "id": "N12", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 1, "base_s": 4.432, "rw_s": 0.089, "differ": false}
+{"stage": "d1", "id": "N13", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 2.041, "rw_s": 1.284, "differ": false}
+{"stage": "d1", "id": "N13", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 1.104, "rw_s": 0.751, "differ": false}
+{"stage": "d3", "id": "N05", "budget": 60, "found": 38, "first": {"iter": 0, "mutations": [], "graph": "39 nodes, 113 relationships"}, "nonempty": 42, "errors": 0, "seconds": 7.5}
+{"stage": "d1", "id": "N13", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.868, "rw_s": 0.881, "differ": false}
+{"stage": "d1", "id": "N13", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 1.113, "rw_s": 1.185, "differ": false}
+{"stage": "d1", "id": "N13", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 1.036, "rw_s": 0.772, "differ": false}
+{"stage": "d1", "id": "N14", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.188, "rw_s": 0.258, "differ": false}
+{"stage": "d1", "id": "N14", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.215, "rw_s": 0.203, "differ": false}
+{"stage": "d1", "id": "N14", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.236, "rw_s": 0.219, "differ": false}
+{"stage": "d1", "id": "N14", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.142, "rw_s": 0.14, "differ": false}
+{"stage": "d4", "id": "N05", "budget": 60, "found": 32, "first": {"iter": 2, "mutations": ["drop_rel", "drop_rel", "parallel"], "graph": "39 nodes, 110 relationships"}, "nonempty": 36, "errors": 0, "seconds": 7.2}
+{"stage": "d1", "id": "N14", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.19, "rw_s": 0.18, "differ": false}
+{"stage": "d1", "id": "N22", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.355, "rw_s": 0.535, "differ": false}
+{"stage": "d1", "id": "N22", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.529, "rw_s": 0.632, "differ": false}
+{"stage": "d1", "id": "N22", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.785, "rw_s": 0.728, "differ": false}
+{"stage": "d1", "id": "N22", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.388, "rw_s": 0.41, "differ": false}
+{"stage": "d1", "id": "N22", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.627, "rw_s": 0.645, "differ": false}
+{"stage": "d1", "id": "N15", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.014, "rw_s": 0.05, "differ": true}
+{"stage": "d1", "id": "N15", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.014, "rw_s": 0.014, "differ": true}
+{"stage": "d1", "id": "N15", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.016, "rw_s": 0.051, "differ": true}
+{"stage": "d1", "id": "N15", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.014, "rw_s": 0.014, "differ": true}
+{"stage": "d1", "id": "N15", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.014, "rw_s": 0.014, "differ": true}
+{"stage": "d3", "id": "N06", "budget": 60, "found": 53, "first": {"iter": 0, "mutations": [], "graph": "39 nodes, 111 relationships"}, "nonempty": 60, "errors": 0, "seconds": 7.3}
+{"stage": "d1", "id": "N16", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 1.06, "rw_s": 1.06, "differ": true}
+{"stage": "d1", "id": "N16", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 1.07, "rw_s": 0.647, "differ": true}
+{"stage": "d1", "id": "N16", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.895, "rw_s": 0.677, "differ": true}
+{"stage": "d1", "id": "N16", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.746, "rw_s": 0.843, "differ": true}
+{"stage": "d1", "id": "N16", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.748, "rw_s": 0.67, "differ": true}
+{"stage": "d4", "id": "N06", "budget": 60, "found": 51, "first": {"iter": 0, "mutations": ["tie", "tie", "null"], "graph": "39 nodes, 125 relationships"}, "nonempty": 59, "errors": 0, "seconds": 7.2}
+{"stage": "d1", "id": "N17", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 2.175, "rw_s": 1.078, "differ": false}
+{"stage": "d1", "id": "N17", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.793, "rw_s": 0.803, "differ": false}
+{"stage": "d1", "id": "N17", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.744, "rw_s": 0.802, "differ": false}
+{"stage": "d3", "id": "N07", "budget": 60, "found": 41, "first": {"iter": 1, "mutations": [], "graph": "39 nodes, 104 relationships"}, "nonempty": 42, "errors": 0, "seconds": 7.5}
+{"stage": "d1", "id": "N17", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 1.086, "rw_s": 1.063, "differ": false}
+{"stage": "d1", "id": "N17", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.889, "rw_s": 0.741, "differ": false}
+{"stage": "d4", "id": "N07", "budget": 60, "found": 39, "first": {"iter": 0, "mutations": ["chain", "chain"], "graph": "89 nodes, 275 relationships"}, "nonempty": 41, "errors": 0, "seconds": 7.9}
+{"stage": "d1", "id": "N18", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.803, "rw_s": 8.779, "differ": true}
+{"stage": "d3", "id": "N08", "budget": 60, "found": 16, "first": {"iter": 1, "mutations": [], "graph": "39 nodes, 118 relationships"}, "nonempty": 40, "errors": 0, "seconds": 7.4}
+{"stage": "d1", "id": "N18", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 1.077, "rw_s": 9.125, "differ": true}
+{"stage": "d4", "id": "N08", "budget": 60, "found": 24, "first": {"iter": 2, "mutations": ["cycle", "tie"], "graph": "39 nodes, 116 relationships"}, "nonempty": 37, "errors": 0, "seconds": 11.4}
+{"stage": "d1", "id": "N18", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.838, "rw_s": 7.373, "differ": true}
+{"stage": "d3", "id": "N09", "budget": 60, "found": 5, "first": {"iter": 6, "mutations": [], "graph": "39 nodes, 114 relationships"}, "nonempty": 42, "errors": 0, "seconds": 7.7}
+{"stage": "d1", "id": "N18", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 1.004, "rw_s": 8.139, "differ": true}
+{"stage": "d4", "id": "N09", "budget": 60, "found": 2, "first": {"iter": 12, "mutations": ["tie", "null", "null"], "graph": "39 nodes, 122 relationships"}, "nonempty": 29, "errors": 0, "seconds": 7.2}
+{"stage": "d1", "id": "N18", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.978, "rw_s": 7.215, "differ": true}
+{"stage": "d1", "id": "N19", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.017, "rw_s": 0.067, "differ": false}
+{"stage": "d1", "id": "N19", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.016, "rw_s": 0.015, "differ": false}
+{"stage": "d1", "id": "N19", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.015, "rw_s": 0.057, "differ": false}
+{"stage": "d1", "id": "N19", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.014, "rw_s": 0.013, "differ": false}
+{"stage": "d1", "id": "N19", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.014, "rw_s": 0.014, "differ": false}
+{"stage": "d1", "id": "N20", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 49, "base_s": 0.019, "rw_s": 0.071, "differ": false}
+{"stage": "d1", "id": "N20", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.203, "rw_s": 0.232, "differ": false}
+{"stage": "d3", "id": "N10", "budget": 60, "found": 0, "first": null, "nonempty": 24, "errors": 0, "seconds": 7.1}
+{"stage": "d1", "id": "N20", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 40, "base_s": 0.041, "rw_s": 0.087, "differ": false}
+{"stage": "d1", "id": "N20", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.052, "rw_s": 0.057, "differ": false}
+{"stage": "d1", "id": "N20", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.385, "rw_s": 0.398, "differ": false}
+{"stage": "d1", "id": "P01", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.026, "rw_s": 0.075, "differ": false}
+{"stage": "d1", "id": "P01", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 5, "base_s": 0.008, "rw_s": 0.009, "differ": false}
+{"stage": "d1", "id": "P01", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.037, "rw_s": 0.036, "differ": false}
+{"stage": "d1", "id": "P01", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.032, "rw_s": 0.035, "differ": false}
+{"stage": "d1", "id": "P01", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 6, "base_s": 0.029, "rw_s": 0.029, "differ": false}
+{"stage": "d1", "id": "P02", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.018, "rw_s": 0.072, "differ": false}
+{"stage": "d1", "id": "P02", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.02, "rw_s": 0.019, "differ": false}
+{"stage": "d1", "id": "P02", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.021, "rw_s": 0.073, "differ": false}
+{"stage": "d1", "id": "P02", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.022, "rw_s": 0.019, "differ": false}
+{"stage": "d1", "id": "P02", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.019, "rw_s": 0.019, "differ": false}
+{"stage": "d1", "id": "P03", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.065, "rw_s": 0.073, "differ": false}
+{"stage": "d1", "id": "P03", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 90, "base_s": 0.008, "rw_s": 0.007, "differ": false}
+{"stage": "d1", "id": "P03", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.058, "rw_s": 0.059, "differ": false}
+{"stage": "d1", "id": "P03", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.009, "rw_s": 0.009, "differ": false}
+{"stage": "d1", "id": "P03", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 98, "base_s": 0.008, "rw_s": 0.007, "differ": false}
+{"stage": "d1", "id": "P04", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 49, "base_s": 0.024, "rw_s": 0.09, "differ": false}
+{"stage": "d1", "id": "P04", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.248, "rw_s": 0.204, "differ": false}
+{"stage": "d1", "id": "P04", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 40, "base_s": 0.041, "rw_s": 0.078, "differ": false}
+{"stage": "d1", "id": "P04", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.055, "rw_s": 0.054, "differ": false}
+{"stage": "d1", "id": "P04", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.32, "rw_s": 0.321, "differ": false}
+{"stage": "d1", "id": "P05", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.018, "rw_s": 0.027, "differ": false}
+{"stage": "d1", "id": "P05", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.019, "rw_s": 0.019, "differ": false}
+{"stage": "d1", "id": "P05", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.02, "rw_s": 0.031, "differ": false}
+{"stage": "d1", "id": "P05", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.019, "rw_s": 0.018, "differ": false}
+{"stage": "d1", "id": "P05", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 100, "base_s": 0.019, "rw_s": 0.018, "differ": false}
+{"stage": "d1", "id": "P06", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.245, "rw_s": 0.261, "differ": false}
+{"stage": "d1", "id": "P06", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.257, "rw_s": 0.205, "differ": false}
+{"stage": "d1", "id": "P06", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.218, "rw_s": 0.22, "differ": false}
+{"stage": "d1", "id": "P06", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.137, "rw_s": 0.14, "differ": false}
+{"stage": "d1", "id": "P06", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.175, "rw_s": 0.178, "differ": false}
+{"stage": "d4", "id": "N10", "budget": 60, "found": 2, "first": {"iter": 11, "mutations": ["parallel", "null", "null"], "graph": "39 nodes, 121 relationships"}, "nonempty": 22, "errors": 0, "seconds": 7.3}
+{"stage": "d1", "id": "P07", "param": 0, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.958, "rw_s": 1.322, "differ": false}
+{"stage": "d1", "id": "P07", "param": 1, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.861, "rw_s": 0.862, "differ": false}
+{"stage": "d1", "id": "P07", "param": 2, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 1.095, "rw_s": 0.87, "differ": false}
+{"stage": "d1", "id": "P07", "param": 3, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.769, "rw_s": 0.838, "differ": false}
+{"stage": "d1", "id": "P07", "param": 4, "base_ok": true, "rw_ok": true, "base_rows": 20, "base_s": 0.768, "rw_s": 0.774, "differ": false}
+{"stage": "d3", "id": "N11", "budget": 60, "found": 2, "first": {"iter": 11, "mutations": [], "graph": "39 nodes, 125 relationships"}, "nonempty": 17, "errors": 0, "seconds": 10.2}
+{"stage": "d4", "id": "N11", "budget": 60, "found": 0, "first": null, "nonempty": 17, "errors": 0, "seconds": 6.8}
+{"stage": "d3", "id": "N12", "budget": 60, "found": 0, "first": null, "nonempty": 60, "errors": 0, "seconds": 7.1}
+{"stage": "d4", "id": "N12", "budget": 60, "found": 0, "first": null, "nonempty": 60, "errors": 0, "seconds": 7.1}
+{"stage": "d3", "id": "N13", "budget": 60, "found": 2, "first": {"iter": 4, "mutations": [], "graph": "39 nodes, 123 relationships"}, "nonempty": 3, "errors": 0, "seconds": 7.0}
+{"stage": "d4", "id": "N13", "budget": 60, "found": 5, "first": {"iter": 12, "mutations": ["drop_rel"], "graph": "39 nodes, 126 relationships"}, "nonempty": 6, "errors": 0, "seconds": 7.0}
+{"stage": "d3", "id": "N14", "budget": 60, "found": 2, "first": {"iter": 33, "mutations": [], "graph": "39 nodes, 117 relationships"}, "nonempty": 10, "errors": 0, "seconds": 6.8}
+{"stage": "d4", "id": "N14", "budget": 60, "found": 8, "first": {"iter": 8, "mutations": ["parallel", "cycle", "second_target"], "graph": "39 nodes, 133 relationships"}, "nonempty": 13, "errors": 0, "seconds": 7.1}
+{"stage": "d3", "id": "N22", "budget": 60, "found": 3, "first": {"iter": 14, "mutations": [], "graph": "39 nodes, 112 relationships"}, "nonempty": 39, "errors": 0, "seconds": 6.8}
+{"stage": "d4", "id": "N22", "budget": 60, "found": 3, "first": {"iter": 11, "mutations": ["parallel", "second_target", "drop_rel"], "graph": "39 nodes, 122 relationships"}, "nonempty": 39, "errors": 0, "seconds": 7.0}
+{"stage": "d3", "id": "N15", "budget": 60, "found": 8, "first": {"iter": 2, "mutations": [], "graph": "39 nodes, 100 relationships"}, "nonempty": 34, "errors": 0, "seconds": 6.8}
+{"stage": "d4", "id": "N15", "budget": 60, "found": 4, "first": {"iter": 26, "mutations": ["second_target", "tie", "tie"], "graph": "39 nodes, 120 relationships"}, "nonempty": 25, "errors": 0, "seconds": 9.1}
+{"stage": "d3", "id": "N16", "budget": 60, "found": 2, "first": {"iter": 9, "mutations": [], "graph": "39 nodes, 130 relationships"}, "nonempty": 4, "errors": 0, "seconds": 6.7}
+{"stage": "d4", "id": "N16", "budget": 60, "found": 8, "first": {"iter": 2, "mutations": ["cycle"], "graph": "39 nodes, 119 relationships"}, "nonempty": 8, "errors": 0, "seconds": 6.9}
+{"stage": "d3", "id": "N17", "budget": 60, "found": 0, "first": null, "nonempty": 38, "errors": 0, "seconds": 6.9}
+{"stage": "d4", "id": "N17", "budget": 60, "found": 0, "first": null, "nonempty": 45, "errors": 0, "seconds": 7.1}
+{"stage": "d3", "id": "N18", "budget": 60, "found": 46, "first": {"iter": 0, "mutations": [], "graph": "39 nodes, 112 relationships"}, "nonempty": 44, "errors": 0, "seconds": 6.6}
+{"stage": "d4", "id": "N18", "budget": 60, "found": 47, "first": {"iter": 0, "mutations": ["boundary"], "graph": "39 nodes, 106 relationships"}, "nonempty": 41, "errors": 0, "seconds": 6.9}
+{"stage": "d3", "id": "N19", "budget": 60, "found": 8, "first": {"iter": 14, "mutations": [], "graph": "39 nodes, 110 relationships"}, "nonempty": 26, "errors": 0, "seconds": 6.7}
+{"stage": "d4", "id": "N19", "budget": 60, "found": 6, "first": {"iter": 0, "mutations": ["null", "second_target", "second_target"], "graph": "39 nodes, 115 relationships"}, "nonempty": 29, "errors": 0, "seconds": 6.8}
+{"stage": "d3", "id": "N20", "budget": 60, "found": 11, "first": {"iter": 3, "mutations": [], "graph": "39 nodes, 112 relationships"}, "nonempty": 31, "errors": 0, "seconds": 6.9}
+{"stage": "d4", "id": "N20", "budget": 60, "found": 6, "first": {"iter": 22, "mutations": ["null"], "graph": "39 nodes, 123 relationships"}, "nonempty": 28, "errors": 0, "seconds": 6.8}
+{"stage": "d3", "id": "P01", "budget": 60, "found": 0, "first": null, "nonempty": 60, "errors": 0, "seconds": 6.8}
+{"stage": "d4", "id": "P01", "budget": 60, "found": 0, "first": null, "nonempty": 59, "errors": 0, "seconds": 6.9}
+{"stage": "d3", "id": "P02", "budget": 60, "found": 0, "first": null, "nonempty": 26, "errors": 0, "seconds": 6.9}
+{"stage": "d4", "id": "P02", "budget": 60, "found": 0, "first": null, "nonempty": 26, "errors": 0, "seconds": 6.6}
+{"stage": "d3", "id": "P03", "budget": 60, "found": 0, "first": null, "nonempty": 38, "errors": 0, "seconds": 7.5}
+{"stage": "d4", "id": "P03", "budget": 60, "found": 0, "first": null, "nonempty": 48, "errors": 0, "seconds": 7.0}
+{"stage": "d3", "id": "P04", "budget": 60, "found": 0, "first": null, "nonempty": 25, "errors": 0, "seconds": 6.8}
+{"stage": "d4", "id": "P04", "budget": 60, "found": 2, "first": {"iter": 24, "mutations": ["boundary", "parallel"], "graph": "39 nodes, 123 relationships"}, "nonempty": 34, "errors": 0, "seconds": 7.0}
+{"stage": "d3", "id": "P05", "budget": 60, "found": 0, "first": null, "nonempty": 26, "errors": 0, "seconds": 8.9}
+{"stage": "d4", "id": "P05", "budget": 60, "found": 0, "first": null, "nonempty": 27, "errors": 0, "seconds": 7.1}
+{"stage": "d3", "id": "P06", "budget": 60, "found": 0, "first": null, "nonempty": 13, "errors": 0, "seconds": 6.6}
+{"stage": "d4", "id": "P06", "budget": 60, "found": 0, "first": null, "nonempty": 8, "errors": 0, "seconds": 7.0}
+{"stage": "d3", "id": "P07", "budget": 60, "found": 0, "first": null, "nonempty": 2, "errors": 0, "seconds": 6.9}
+{"stage": "d4", "id": "P07", "budget": 60, "found": 0, "first": null, "nonempty": 0, "errors": 0, "seconds": 7.0}

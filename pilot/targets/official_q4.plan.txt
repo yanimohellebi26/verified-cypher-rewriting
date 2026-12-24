@@ -1,0 +1,40 @@
+﻿rows returned: 100; total db hits: 60612972
+ProduceResults  rows=100 dbHits=0 est=7.6  personId, personFirstName, personLastName, personCreationDate, messageCount
+  Top  rows=100 dbHits=0 est=7.6  messageCount DESC, personId ASC LIMIT 100
+    EagerAggregation  rows=5193 dbHits=0 est=7.6  cache[person.id] AS personId, cache[person.firstName] AS personFirstName, cache[person.lastName] AS personLastName, cache[person.creationDate] AS pers
+      CacheProperties  rows=61197 dbHits=244788 est=57.8  cache[person.id], cache[person.firstName], cache[person.lastName], cache[person.creationDate]
+        Apply  rows=61197 dbHits=0 est=57.8  
+          EagerAggregation  rows=1 dbHits=0 est=1.0  collect(topForum) AS topForums
+            Limit  rows=100 dbHits=0 est=100.0  100
+              Distinct  rows=100 dbHits=0 est=100.0  forum AS topForum
+                Sort  rows=102 dbHits=0 est=105.3  numberOfMembers DESC, `forum.id` ASC, `country.id` ASC
+                  Projection  rows=1066356 dbHits=2132712 est=295.5  forum.id AS `forum.id`, country.id AS `country.id`
+                    EagerAggregation  rows=1066356 dbHits=0 est=295.5  country, forum, count(person) AS numberOfMembers
+                      NodeHashJoin  rows=2887301 dbHits=0 est=87292.2  person
+                        Filter  rows=10295 dbHits=16675 est=10295.0  person:Person
+                          Expand(All)  rows=16675 dbHits=19379 est=16675.0  (anon_1)<-[anon_2:IS_LOCATED_IN]-(person)
+                            Filter  rows=1343 dbHits=1343 est=1343.0  anon_1:City
+                              Expand(All)  rows=1343 dbHits=1676 est=1343.0  (country)<-[anon_0:IS_PART_OF]-(anon_1)
+                                NodeByLabelScan  rows=111 dbHits=112 est=111.0  country:Country
+                        Expand(All)  rows=2887301 dbHits=3907478 est=87292.2  (forum)-[anon_3:HAS_MEMBER]->(person)
+                          NodeIndexSeekByRange  rows=100235 dbHits=100236 est=3024.8  RANGE INDEX forum:Forum(creationDate) WHERE creationDate > $date
+          Union  rows=61197 dbHits=0 est=57.8  
+            Projection  rows=4397 dbHits=0 est=48.1  person, messageCount
+              EagerAggregation  rows=4397 dbHits=0 est=48.1  person, count(DISTINCT message) AS messageCount
+                Filter  rows=681308 dbHits=681308 est=2310.1  topForum2 IN topForums AND topForum2:Forum
+                  Expand(All)  rows=52186390 dbHits=52593634 est=3080.2  (person)<-[anon_7:HAS_MEMBER]-(topForum2)
+                    Filter  rows=52009 dbHits=52009 est=10.9  person:Person
+                      Expand(All)  rows=52009 dbHits=341234 est=10.9  (message)-[anon_6:HAS_CREATOR]->(person)
+                        Filter  rows=52009 dbHits=52009 est=10.9  message:Message
+                          VarLengthExpand(Pruning,BFS,All)  rows=52009 dbHits=340763 est=11.1  (post)<-[:REPLY_OF*0..2147483647]-(message) 
+                            Filter  rows=6611 dbHits=6611 est=3.7  post:Post
+                              Expand(All)  rows=6611 dbHits=7005 est=3.7  (topForum1)-[anon_4:CONTAINER_OF]->(post)
+                                Unwind  rows=100 dbHits=0 est=10.0  topForums AS topForum1
+                                  Argument  rows=1 dbHits=0 est=1.0  topForums
+            Projection  rows=56800 dbHits=0 est=9.7  person, messageCount
+              Projection  rows=56800 dbHits=0 est=9.7  $autoint_0 AS messageCount
+                Filter  rows=56800 dbHits=56800 est=9.7  person:Person
+                  Expand(All)  rows=56800 dbHits=57100 est=9.7  (topForum1)-[anon_8:HAS_MEMBER]->(person)
+                    Filter  rows=100 dbHits=100 est=0.3  topForum1:Forum
+                      Unwind  rows=100 dbHits=0 est=10.0  topForums AS topForum1
+                        Argument  rows=1 dbHits=0 est=1.0  topForums

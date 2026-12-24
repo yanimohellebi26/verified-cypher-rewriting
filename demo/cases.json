@@ -1,0 +1,2064 @@
+{
+ "detectors": {
+  "d1": "Same result on the 3-million-node database",
+  "d3": "60 random small graphs",
+  "d5": "60 graphs built from the two queries",
+  "d6": "Graphs proposed by a language model"
+ },
+ "cases": [
+  {
+   "id": "M01",
+   "equivalent": false,
+   "note": "end of the one-day window: < day + 1 day -> <=",
+   "base": "UNWIND [\n  {letter: 'A', tag: $tagA, day: $dateA},\n  {letter: 'B', tag: $tagB, day: $dateB}\n] AS param\nMATCH (:Tag {name: param.tag})<-[:HAS_TAG]-(message:Message)-[:HAS_CREATOR]->(person:Person)\nWHERE message.creationDate >= param.day\n  AND message.creationDate < param.day + duration({days: 1})\nWITH param.letter AS letter, person, count(DISTINCT message) AS messageCount\nWITH letter, collect(person) AS persons, collect(messageCount) AS messageCounts\nUNWIND range(0, size(persons) - 1) AS i\nWITH letter, persons, persons[i] AS person, messageCounts[i] AS messageCount\nWHERE COUNT { (person)-[:KNOWS]-(friend:Person) WHERE friend IN persons } <= $maxKnowsLimit\nWITH person,\n     sum(CASE WHEN letter = 'A' THEN messageCount ELSE 0 END) AS messageCountA,\n     sum(CASE WHEN letter = 'B' THEN messageCount ELSE 0 END) AS messageCountB\nWHERE messageCountA > 0 AND messageCountB > 0\nRETURN person.id, messageCountA, messageCountB\nORDER BY messageCountA + messageCountB DESC, person.id ASC\nLIMIT 20",
+   "rewrite": "UNWIND [\n  {letter: 'A', tag: $tagA, day: $dateA},\n  {letter: 'B', tag: $tagB, day: $dateB}\n] AS param\nMATCH (:Tag {name: param.tag})<-[:HAS_TAG]-(message:Message)-[:HAS_CREATOR]->(person:Person)\nWHERE message.creationDate >= param.day\n  AND message.creationDate <= param.day + duration({days: 1})\nWITH param.letter AS letter, person, count(DISTINCT message) AS messageCount\nWITH letter, collect(person) AS persons, collect(messageCount) AS messageCounts\nUNWIND range(0, size(persons) - 1) AS i\nWITH letter, persons, persons[i] AS person, messageCounts[i] AS messageCount\nWHERE COUNT { (person)-[:KNOWS]-(friend:Person) WHERE friend IN persons } <= $maxKnowsLimit\nWITH person,\n     sum(CASE WHEN letter = 'A' THEN messageCount ELSE 0 END) AS messageCountA,\n     sum(CASE WHEN letter = 'B' THEN messageCount ELSE 0 END) AS messageCountB\nWHERE messageCountA > 0 AND messageCountB > 0\nRETURN person.id, messageCountA, messageCountB\nORDER BY messageCountA + messageCountB DESC, person.id ASC\nLIMIT 20",
+   "caught": {
+    "d3": false,
+    "d5": false,
+    "d6": true,
+    "d1": false
+   },
+   "params": {
+    "tagA": "TA",
+    "dateA": "2011-06-01T00:00:00Z",
+    "tagB": "TB",
+    "dateB": "2011-06-10T00:00:00Z",
+    "maxKnowsLimit": 5
+   },
+   "columns": [
+    "person.id",
+    "messageCountA",
+    "messageCountB"
+   ],
+   "base_rows": [],
+   "rewrite_rows": [
+    [
+     102,
+     1,
+     1
+    ]
+   ],
+   "nodes": [
+    [
+     "ta",
+     "Tag",
+     {
+      "name": "TA"
+     }
+    ],
+    [
+     "tb",
+     "Tag",
+     {
+      "name": "TB"
+     }
+    ],
+    [
+     "p",
+     "Person",
+     {}
+    ],
+    [
+     "m1",
+     "Post",
+     {
+      "creationDate": "2011-06-01T10:00:00Z"
+     }
+    ],
+    [
+     "m2",
+     "Post",
+     {
+      "creationDate": "2011-06-11T00:00:00Z"
+     }
+    ]
+   ],
+   "rels": [
+    [
+     "HAS_TAG",
+     "m1",
+     "ta",
+     {}
+    ],
+    [
+     "HAS_TAG",
+     "m2",
+     "tb",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "m1",
+     "p",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "m2",
+     "p",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "M09",
+   "equivalent": false,
+   "note": "liker.creationDate < $endDate -> <=",
+   "base": "MATCH (:Country {name: $country})<-[:IS_PART_OF]-(:City)<-[:IS_LOCATED_IN]-(zombie:Person)\nWHERE zombie.creationDate < $endDate\nWITH zombie,\n     12 * ($endDate.year - zombie.creationDate.year) + ($endDate.month - zombie.creationDate.month) + 1 AS months,\n     COUNT { (zombie)<-[:HAS_CREATOR]-(message:Message) WHERE message.creationDate < $endDate } AS messageCount\nWHERE messageCount < months\nWITH collect(zombie) AS zombies\nUNWIND zombies AS zombie\nOPTIONAL MATCH (zombie)<-[:HAS_CREATOR]-(:Message)<-[:LIKES]-(liker:Person)\nWHERE liker.creationDate < $endDate\nWITH zombie,\n     count(liker) AS totalLikeCount,\n     sum(CASE WHEN liker IN zombies THEN 1 ELSE 0 END) AS zombieLikeCount\nRETURN zombie.id,\n       zombieLikeCount,\n       totalLikeCount,\n       CASE WHEN totalLikeCount = 0 THEN 0.0 ELSE toFloat(zombieLikeCount) / totalLikeCount END AS zombieScore\nORDER BY zombieScore DESC, zombie.id ASC\nLIMIT 100",
+   "rewrite": "MATCH (:Country {name: $country})<-[:IS_PART_OF]-(:City)<-[:IS_LOCATED_IN]-(zombie:Person)\nWHERE zombie.creationDate < $endDate\nWITH zombie,\n     12 * ($endDate.year - zombie.creationDate.year) + ($endDate.month - zombie.creationDate.month) + 1 AS months,\n     COUNT { (zombie)<-[:HAS_CREATOR]-(message:Message) WHERE message.creationDate < $endDate } AS messageCount\nWHERE messageCount < months\nWITH collect(zombie) AS zombies\nUNWIND zombies AS zombie\nOPTIONAL MATCH (zombie)<-[:HAS_CREATOR]-(:Message)<-[:LIKES]-(liker:Person)\nWHERE liker.creationDate <= $endDate\nWITH zombie,\n     count(liker) AS totalLikeCount,\n     sum(CASE WHEN liker IN zombies THEN 1 ELSE 0 END) AS zombieLikeCount\nRETURN zombie.id,\n       zombieLikeCount,\n       totalLikeCount,\n       CASE WHEN totalLikeCount = 0 THEN 0.0 ELSE toFloat(zombieLikeCount) / totalLikeCount END AS zombieScore\nORDER BY zombieScore DESC, zombie.id ASC\nLIMIT 100",
+   "caught": {
+    "d3": false,
+    "d5": true,
+    "d6": true,
+    "d1": false
+   },
+   "params": {
+    "country": "X",
+    "endDate": "2012-01-01T00:00:00Z"
+   },
+   "columns": [
+    "zombie.id",
+    "zombieLikeCount",
+    "totalLikeCount",
+    "zombieScore"
+   ],
+   "base_rows": [
+    [
+     102,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "rewrite_rows": [
+    [
+     102,
+     0,
+     1,
+     0.0
+    ]
+   ],
+   "nodes": [
+    [
+     "x",
+     "Country",
+     {
+      "name": "X"
+     }
+    ],
+    [
+     "c",
+     "City",
+     {}
+    ],
+    [
+     "z",
+     "Person",
+     {
+      "creationDate": "2011-01-01T00:00:00Z"
+     }
+    ],
+    [
+     "l",
+     "Person",
+     {
+      "creationDate": "2012-01-01T00:00:00Z"
+     }
+    ],
+    [
+     "m",
+     "Post",
+     {
+      "creationDate": "2012-06-01T00:00:00Z"
+     }
+    ]
+   ],
+   "rels": [
+    [
+     "IS_PART_OF",
+     "c",
+     "x",
+     {}
+    ],
+    [
+     "IS_LOCATED_IN",
+     "z",
+     "c",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "m",
+     "z",
+     {}
+    ],
+    [
+     "LIKES",
+     "l",
+     "m",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "M10",
+   "equivalent": false,
+   "note": "message2.creationDate > firstDate + delta hours -> >=",
+   "base": "MATCH (tag:Tag {name: $tag})<-[:HAS_TAG]-(comment:Comment)-[:REPLY_OF]->(message2:Message)-[:HAS_TAG]->(tag)\nMATCH (message2)-[:HAS_CREATOR]->(person2:Person)\nMATCH (comment)-[:HAS_CREATOR]->(person3:Person)\nWHERE person2 <> person3\nMATCH (message2)-[:REPLY_OF*0..]->(:Post)<-[:CONTAINER_OF]-(forum2:Forum)\nMATCH (person2)<-[:HAS_MEMBER]-(forum1:Forum)-[:HAS_MEMBER]->(person3)\nWHERE forum1 <> forum2\nWITH tag, forum1, collect(DISTINCT [forum2, message2]) AS discussions\nCALL {\n  WITH tag, forum1\n  MATCH (forum1)-[:CONTAINER_OF]->(:Post)<-[:REPLY_OF*0..]-(message1:Message)-[:HAS_TAG]->(tag)\n  MATCH (message1)-[:HAS_CREATOR]->(person1:Person)\n  RETURN person1, min(message1.creationDate) AS firstDate\n}\nUNWIND discussions AS discussion\nWITH person1, firstDate, discussion[0] AS forum2, discussion[1] AS message2\nWHERE message2.creationDate > firstDate + duration({hours: $delta})\n  AND NOT EXISTS { (forum2)-[:HAS_MEMBER]->(person1) }\nWITH person1, count(DISTINCT message2) AS messageCount\nRETURN person1.id, messageCount\nORDER BY messageCount DESC, person1.id ASC\nLIMIT 10",
+   "rewrite": "MATCH (tag:Tag {name: $tag})<-[:HAS_TAG]-(comment:Comment)-[:REPLY_OF]->(message2:Message)-[:HAS_TAG]->(tag)\nMATCH (message2)-[:HAS_CREATOR]->(person2:Person)\nMATCH (comment)-[:HAS_CREATOR]->(person3:Person)\nWHERE person2 <> person3\nMATCH (message2)-[:REPLY_OF*0..]->(:Post)<-[:CONTAINER_OF]-(forum2:Forum)\nMATCH (person2)<-[:HAS_MEMBER]-(forum1:Forum)-[:HAS_MEMBER]->(person3)\nWHERE forum1 <> forum2\nWITH tag, forum1, collect(DISTINCT [forum2, message2]) AS discussions\nCALL {\n  WITH tag, forum1\n  MATCH (forum1)-[:CONTAINER_OF]->(:Post)<-[:REPLY_OF*0..]-(message1:Message)-[:HAS_TAG]->(tag)\n  MATCH (message1)-[:HAS_CREATOR]->(person1:Person)\n  RETURN person1, min(message1.creationDate) AS firstDate\n}\nUNWIND discussions AS discussion\nWITH person1, firstDate, discussion[0] AS forum2, discussion[1] AS message2\nWHERE message2.creationDate >= firstDate + duration({hours: $delta})\n  AND NOT EXISTS { (forum2)-[:HAS_MEMBER]->(person1) }\nWITH person1, count(DISTINCT message2) AS messageCount\nRETURN person1.id, messageCount\nORDER BY messageCount DESC, person1.id ASC\nLIMIT 10",
+   "caught": {
+    "d3": false,
+    "d5": false,
+    "d6": true,
+    "d1": false
+   },
+   "params": {
+    "tag": "T",
+    "delta": 4
+   },
+   "columns": [
+    "person1.id",
+    "messageCount"
+   ],
+   "base_rows": [],
+   "rewrite_rows": [
+    [
+     101,
+     1
+    ]
+   ],
+   "nodes": [
+    [
+     "t",
+     "Tag",
+     {
+      "name": "T"
+     }
+    ],
+    [
+     "p1",
+     "Person",
+     {}
+    ],
+    [
+     "p2",
+     "Person",
+     {}
+    ],
+    [
+     "p3",
+     "Person",
+     {}
+    ],
+    [
+     "f1",
+     "Forum",
+     {}
+    ],
+    [
+     "f2",
+     "Forum",
+     {}
+    ],
+    [
+     "pp1",
+     "Post",
+     {
+      "creationDate": "2011-06-01T00:00:00Z"
+     }
+    ],
+    [
+     "P2",
+     "Post",
+     {
+      "creationDate": "2011-06-01T04:00:00Z"
+     }
+    ],
+    [
+     "c",
+     "Comment",
+     {
+      "creationDate": "2011-06-01T05:00:00Z"
+     }
+    ]
+   ],
+   "rels": [
+    [
+     "HAS_MEMBER",
+     "f1",
+     "p2",
+     {}
+    ],
+    [
+     "HAS_MEMBER",
+     "f1",
+     "p3",
+     {}
+    ],
+    [
+     "CONTAINER_OF",
+     "f1",
+     "pp1",
+     {}
+    ],
+    [
+     "HAS_TAG",
+     "pp1",
+     "t",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "pp1",
+     "p1",
+     {}
+    ],
+    [
+     "CONTAINER_OF",
+     "f2",
+     "P2",
+     {}
+    ],
+    [
+     "HAS_TAG",
+     "P2",
+     "t",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "P2",
+     "p2",
+     {}
+    ],
+    [
+     "REPLY_OF",
+     "c",
+     "P2",
+     {}
+    ],
+    [
+     "HAS_TAG",
+     "c",
+     "t",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "c",
+     "p3",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "M02",
+   "equivalent": false,
+   "note": "reply depth bounded to 2",
+   "base": "MATCH (person:Person)<-[:HAS_CREATOR]-(post:Post)\nWHERE post.creationDate >= $startDate AND post.creationDate <= $endDate\nMATCH (post)<-[:REPLY_OF*0..]-(message:Message)\nWHERE message.creationDate >= $startDate AND message.creationDate <= $endDate\nWITH person, count(DISTINCT post) AS threadCount, count(DISTINCT message) AS messageCount\nRETURN person.id, person.firstName, person.lastName, threadCount, messageCount\nORDER BY messageCount DESC, person.id ASC\nLIMIT 100",
+   "rewrite": "MATCH (person:Person)<-[:HAS_CREATOR]-(post:Post)\nWHERE post.creationDate >= $startDate AND post.creationDate <= $endDate\nMATCH (post)<-[:REPLY_OF*0..2]-(message:Message)\nWHERE message.creationDate >= $startDate AND message.creationDate <= $endDate\nWITH person, count(DISTINCT post) AS threadCount, count(DISTINCT message) AS messageCount\nRETURN person.id, person.firstName, person.lastName, threadCount, messageCount\nORDER BY messageCount DESC, person.id ASC\nLIMIT 100",
+   "caught": {
+    "d3": true,
+    "d5": true,
+    "d6": true,
+    "d1": true
+   },
+   "params": {
+    "startDate": "2011-01-01T00:00:00Z",
+    "endDate": "2012-01-01T00:00:00Z"
+   },
+   "columns": [
+    "person.id",
+    "person.firstName",
+    "person.lastName",
+    "threadCount",
+    "messageCount"
+   ],
+   "base_rows": [
+    [
+     100,
+     null,
+     null,
+     1,
+     4
+    ]
+   ],
+   "rewrite_rows": [
+    [
+     100,
+     null,
+     null,
+     1,
+     3
+    ]
+   ],
+   "nodes": [
+    [
+     "u",
+     "Person",
+     {}
+    ],
+    [
+     "p",
+     "Post",
+     {
+      "creationDate": "2011-06-01T00:00:00Z"
+     }
+    ],
+    [
+     "r0",
+     "Comment",
+     {
+      "creationDate": "2011-06-02T00:00:00Z",
+      "content": "x",
+      "length": 5
+     }
+    ],
+    [
+     "r1",
+     "Comment",
+     {
+      "creationDate": "2011-06-02T00:00:00Z",
+      "content": "x",
+      "length": 5
+     }
+    ],
+    [
+     "r2",
+     "Comment",
+     {
+      "creationDate": "2011-06-02T00:00:00Z",
+      "content": "x",
+      "length": 5
+     }
+    ]
+   ],
+   "rels": [
+    [
+     "HAS_CREATOR",
+     "p",
+     "u",
+     {}
+    ],
+    [
+     "REPLY_OF",
+     "r0",
+     "p",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "r0",
+     "u",
+     {}
+    ],
+    [
+     "REPLY_OF",
+     "r1",
+     "r0",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "r1",
+     "u",
+     {}
+    ],
+    [
+     "REPLY_OF",
+     "r2",
+     "r1",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "r2",
+     "u",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "M11",
+   "equivalent": false,
+   "note": "*0.. -> *1..: messages that are posts themselves are no longer counted",
+   "base": "MATCH (person:Person)\nOPTIONAL MATCH (person)<-[:HAS_CREATOR]-(message:Message)-[:REPLY_OF*0..]->(post:Post)\nWHERE message.content IS NOT NULL\n  AND message.length < $lengthThreshold\n  AND message.creationDate > $startDate\n  AND post.language IN $languages\nWITH person, count(message) AS messageCount\nRETURN messageCount, count(person) AS personCount\nORDER BY personCount DESC, messageCount DESC",
+   "rewrite": "MATCH (person:Person)\nOPTIONAL MATCH (person)<-[:HAS_CREATOR]-(message:Message)-[:REPLY_OF*1..]->(post:Post)\nWHERE message.content IS NOT NULL\n  AND message.length < $lengthThreshold\n  AND message.creationDate > $startDate\n  AND post.language IN $languages\nWITH person, count(message) AS messageCount\nRETURN messageCount, count(person) AS personCount\nORDER BY personCount DESC, messageCount DESC",
+   "caught": {
+    "d3": true,
+    "d5": false,
+    "d6": true,
+    "d1": true
+   },
+   "params": {
+    "startDate": "2011-01-01T00:00:00Z",
+    "lengthThreshold": 100,
+    "languages": [
+     "en"
+    ]
+   },
+   "columns": [
+    "messageCount",
+    "personCount"
+   ],
+   "base_rows": [
+    [
+     1,
+     1
+    ]
+   ],
+   "rewrite_rows": [
+    [
+     0,
+     1
+    ]
+   ],
+   "nodes": [
+    [
+     "u",
+     "Person",
+     {}
+    ],
+    [
+     "p",
+     "Post",
+     {
+      "creationDate": "2011-06-01T00:00:00Z",
+      "content": "x",
+      "length": 5,
+      "language": "en"
+     }
+    ]
+   ],
+   "rels": [
+    [
+     "HAS_CREATOR",
+     "p",
+     "u",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "M16",
+   "equivalent": false,
+   "note": "reply depth bounded to 10 in the message branch",
+   "base": "MATCH (forum:Forum)-[:HAS_MEMBER]->(:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(country:Country)\nWHERE forum.creationDate > $date\nWITH forum, country, count(*) AS numberOfMembers\nWITH forum, max(numberOfMembers) AS maxNumberOfMembers\nORDER BY maxNumberOfMembers DESC, forum.id ASC\nLIMIT 100\nWITH collect(forum) AS topForums\nCALL {\n  WITH topForums\n  UNWIND topForums AS topForum\n  MATCH (topForum)-[:HAS_MEMBER]->(person:Person)\n  RETURN person, 1 AS memberships, 0 AS messages\n  UNION ALL\n  WITH topForums\n  UNWIND topForums AS topForum\n  MATCH (topForum)-[:CONTAINER_OF]->(:Post)<-[:REPLY_OF*0..]-(message:Message)-[:HAS_CREATOR]->(person:Person)\n  RETURN person, 0 AS memberships, count(message) AS messages\n}\nWITH person, sum(memberships) AS membershipCount, sum(messages) AS messageCount\nWHERE membershipCount > 0\nRETURN person.id, person.firstName, person.lastName, person.creationDate, messageCount\nORDER BY messageCount DESC, person.id ASC\nLIMIT 100",
+   "rewrite": "MATCH (forum:Forum)-[:HAS_MEMBER]->(:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(country:Country)\nWHERE forum.creationDate > $date\nWITH forum, country, count(*) AS numberOfMembers\nWITH forum, max(numberOfMembers) AS maxNumberOfMembers\nORDER BY maxNumberOfMembers DESC, forum.id ASC\nLIMIT 100\nWITH collect(forum) AS topForums\nCALL {\n  WITH topForums\n  UNWIND topForums AS topForum\n  MATCH (topForum)-[:HAS_MEMBER]->(person:Person)\n  RETURN person, 1 AS memberships, 0 AS messages\n  UNION ALL\n  WITH topForums\n  UNWIND topForums AS topForum\n  MATCH (topForum)-[:CONTAINER_OF]->(:Post)<-[:REPLY_OF*0..10]-(message:Message)-[:HAS_CREATOR]->(person:Person)\n  RETURN person, 0 AS memberships, count(message) AS messages\n}\nWITH person, sum(memberships) AS membershipCount, sum(messages) AS messageCount\nWHERE membershipCount > 0\nRETURN person.id, person.firstName, person.lastName, person.creationDate, messageCount\nORDER BY messageCount DESC, person.id ASC\nLIMIT 100",
+   "caught": {
+    "d3": false,
+    "d5": false,
+    "d6": true,
+    "d1": false
+   },
+   "params": {
+    "date": "2011-01-01T00:00:00Z"
+   },
+   "columns": [
+    "person.id",
+    "person.firstName",
+    "person.lastName",
+    "person.creationDate",
+    "messageCount"
+   ],
+   "base_rows": [
+    [
+     101,
+     null,
+     null,
+     null,
+     13
+    ]
+   ],
+   "rewrite_rows": [
+    [
+     101,
+     null,
+     null,
+     null,
+     11
+    ]
+   ],
+   "nodes": [
+    [
+     "f",
+     "Forum",
+     {
+      "creationDate": "2011-02-01T00:00:00Z"
+     }
+    ],
+    [
+     "u",
+     "Person",
+     {}
+    ],
+    [
+     "c",
+     "City",
+     {}
+    ],
+    [
+     "x",
+     "Country",
+     {}
+    ],
+    [
+     "p",
+     "Post",
+     {
+      "creationDate": "2011-06-01T00:00:00Z"
+     }
+    ],
+    [
+     "r0",
+     "Comment",
+     {
+      "creationDate": "2011-06-01T00:00:00Z",
+      "content": "x",
+      "length": 5
+     }
+    ],
+    [
+     "r1",
+     "Comment",
+     {
+      "creationDate": "2011-06-01T00:00:00Z",
+      "content": "x",
+      "length": 5
+     }
+    ],
+    [
+     "r2",
+     "Comment",
+     {
+      "creationDate": "2011-06-01T00:00:00Z",
+      "content": "x",
+      "length": 5
+     }
+    ],
+    [
+     "r3",
+     "Comment",
+     {
+      "creationDate": "2011-06-01T00:00:00Z",
+      "content": "x",
+      "length": 5
+     }
+    ],
+    [
+     "r4",
+     "Comment",
+     {
+      "creationDate": "2011-06-01T00:00:00Z",
+      "content": "x",
+      "length": 5
+     }
+    ],
+    [
+     "r5",
+     "Comment",
+     {
+      "creationDate": "2011-06-01T00:00:00Z",
+      "content": "x",
+      "length": 5
+     }
+    ],
+    [
+     "r6",
+     "Comment",
+     {
+      "creationDate": "2011-06-01T00:00:00Z",
+      "content": "x",
+      "length": 5
+     }
+    ],
+    [
+     "r7",
+     "Comment",
+     {
+      "creationDate": "2011-06-01T00:00:00Z",
+      "content": "x",
+      "length": 5
+     }
+    ],
+    [
+     "r8",
+     "Comment",
+     {
+      "creationDate": "2011-06-01T00:00:00Z",
+      "content": "x",
+      "length": 5
+     }
+    ],
+    [
+     "r9",
+     "Comment",
+     {
+      "creationDate": "2011-06-01T00:00:00Z",
+      "content": "x",
+      "length": 5
+     }
+    ],
+    [
+     "r10",
+     "Comment",
+     {
+      "creationDate": "2011-06-01T00:00:00Z",
+      "content": "x",
+      "length": 5
+     }
+    ],
+    [
+     "r11",
+     "Comment",
+     {
+      "creationDate": "2011-06-01T00:00:00Z",
+      "content": "x",
+      "length": 5
+     }
+    ]
+   ],
+   "rels": [
+    [
+     "HAS_MEMBER",
+     "f",
+     "u",
+     {}
+    ],
+    [
+     "IS_LOCATED_IN",
+     "u",
+     "c",
+     {}
+    ],
+    [
+     "IS_PART_OF",
+     "c",
+     "x",
+     {}
+    ],
+    [
+     "CONTAINER_OF",
+     "f",
+     "p",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "p",
+     "u",
+     {}
+    ],
+    [
+     "REPLY_OF",
+     "r0",
+     "p",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "r0",
+     "u",
+     {}
+    ],
+    [
+     "REPLY_OF",
+     "r1",
+     "r0",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "r1",
+     "u",
+     {}
+    ],
+    [
+     "REPLY_OF",
+     "r2",
+     "r1",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "r2",
+     "u",
+     {}
+    ],
+    [
+     "REPLY_OF",
+     "r3",
+     "r2",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "r3",
+     "u",
+     {}
+    ],
+    [
+     "REPLY_OF",
+     "r4",
+     "r3",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "r4",
+     "u",
+     {}
+    ],
+    [
+     "REPLY_OF",
+     "r5",
+     "r4",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "r5",
+     "u",
+     {}
+    ],
+    [
+     "REPLY_OF",
+     "r6",
+     "r5",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "r6",
+     "u",
+     {}
+    ],
+    [
+     "REPLY_OF",
+     "r7",
+     "r6",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "r7",
+     "u",
+     {}
+    ],
+    [
+     "REPLY_OF",
+     "r8",
+     "r7",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "r8",
+     "u",
+     {}
+    ],
+    [
+     "REPLY_OF",
+     "r9",
+     "r8",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "r9",
+     "u",
+     {}
+    ],
+    [
+     "REPLY_OF",
+     "r10",
+     "r9",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "r10",
+     "u",
+     {}
+    ],
+    [
+     "REPLY_OF",
+     "r11",
+     "r10",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "r11",
+     "u",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "M03",
+   "equivalent": false,
+   "note": "collect(zombie) -> collect(DISTINCT zombie): differs when a zombie has two cities in the country",
+   "base": "MATCH (:Country {name: $country})<-[:IS_PART_OF]-(:City)<-[:IS_LOCATED_IN]-(zombie:Person)\nWHERE zombie.creationDate < $endDate\nWITH zombie,\n     12 * ($endDate.year - zombie.creationDate.year) + ($endDate.month - zombie.creationDate.month) + 1 AS months,\n     COUNT { (zombie)<-[:HAS_CREATOR]-(message:Message) WHERE message.creationDate < $endDate } AS messageCount\nWHERE messageCount < months\nWITH collect(zombie) AS zombies\nUNWIND zombies AS zombie\nOPTIONAL MATCH (zombie)<-[:HAS_CREATOR]-(:Message)<-[:LIKES]-(liker:Person)\nWHERE liker.creationDate < $endDate\nWITH zombie,\n     count(liker) AS totalLikeCount,\n     sum(CASE WHEN liker IN zombies THEN 1 ELSE 0 END) AS zombieLikeCount\nRETURN zombie.id,\n       zombieLikeCount,\n       totalLikeCount,\n       CASE WHEN totalLikeCount = 0 THEN 0.0 ELSE toFloat(zombieLikeCount) / totalLikeCount END AS zombieScore\nORDER BY zombieScore DESC, zombie.id ASC\nLIMIT 100",
+   "rewrite": "MATCH (:Country {name: $country})<-[:IS_PART_OF]-(:City)<-[:IS_LOCATED_IN]-(zombie:Person)\nWHERE zombie.creationDate < $endDate\nWITH zombie,\n     12 * ($endDate.year - zombie.creationDate.year) + ($endDate.month - zombie.creationDate.month) + 1 AS months,\n     COUNT { (zombie)<-[:HAS_CREATOR]-(message:Message) WHERE message.creationDate < $endDate } AS messageCount\nWHERE messageCount < months\nWITH collect(DISTINCT zombie) AS zombies\nUNWIND zombies AS zombie\nOPTIONAL MATCH (zombie)<-[:HAS_CREATOR]-(:Message)<-[:LIKES]-(liker:Person)\nWHERE liker.creationDate < $endDate\nWITH zombie,\n     count(liker) AS totalLikeCount,\n     sum(CASE WHEN liker IN zombies THEN 1 ELSE 0 END) AS zombieLikeCount\nRETURN zombie.id,\n       zombieLikeCount,\n       totalLikeCount,\n       CASE WHEN totalLikeCount = 0 THEN 0.0 ELSE toFloat(zombieLikeCount) / totalLikeCount END AS zombieScore\nORDER BY zombieScore DESC, zombie.id ASC\nLIMIT 100",
+   "caught": {
+    "d5": true,
+    "d3": true,
+    "d6": true,
+    "d1": false
+   },
+   "params": {
+    "country": "X",
+    "endDate": "2012-01-01T00:00:00Z"
+   },
+   "columns": [
+    "zombie.id",
+    "zombieLikeCount",
+    "totalLikeCount",
+    "zombieScore"
+   ],
+   "base_rows": [
+    [
+     103,
+     0,
+     2,
+     0.0
+    ]
+   ],
+   "rewrite_rows": [
+    [
+     103,
+     0,
+     1,
+     0.0
+    ]
+   ],
+   "nodes": [
+    [
+     "x",
+     "Country",
+     {
+      "name": "X"
+     }
+    ],
+    [
+     "c1",
+     "City",
+     {}
+    ],
+    [
+     "c2",
+     "City",
+     {}
+    ],
+    [
+     "z",
+     "Person",
+     {
+      "creationDate": "2011-01-01T00:00:00Z"
+     }
+    ],
+    [
+     "l",
+     "Person",
+     {
+      "creationDate": "2010-01-01T00:00:00Z"
+     }
+    ],
+    [
+     "m",
+     "Post",
+     {
+      "creationDate": "2012-06-01T00:00:00Z"
+     }
+    ]
+   ],
+   "rels": [
+    [
+     "IS_PART_OF",
+     "c1",
+     "x",
+     {}
+    ],
+    [
+     "IS_PART_OF",
+     "c2",
+     "x",
+     {}
+    ],
+    [
+     "IS_LOCATED_IN",
+     "z",
+     "c1",
+     {}
+    ],
+    [
+     "IS_LOCATED_IN",
+     "z",
+     "c2",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "m",
+     "z",
+     {}
+    ],
+    [
+     "LIKES",
+     "l",
+     "m",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "M04",
+   "equivalent": false,
+   "note": "likes counted as distinct likers: differs when a person likes a message twice",
+   "base": "MATCH (:Tag {name: $tag})<-[:HAS_TAG]-(message:Message)-[:HAS_CREATOR]->(person:Person)\nWITH person, message,\n     COUNT { (message)<-[:LIKES]-(:Person) } AS likes,\n     COUNT { (message)<-[:REPLY_OF]-(:Comment) } AS replies\nWITH person,\n     count(message) AS messageCount,\n     sum(likes) AS likeCount,\n     sum(replies) AS replyCount\nRETURN person.id, replyCount, likeCount, messageCount,\n       messageCount + 2 * replyCount + 10 * likeCount AS score\nORDER BY score DESC, person.id ASC\nLIMIT 100",
+   "rewrite": "MATCH (:Tag {name: $tag})<-[:HAS_TAG]-(message:Message)-[:HAS_CREATOR]->(person:Person)\nWITH person, message,\n     COUNT { MATCH (message)<-[:LIKES]-(liker:Person) RETURN DISTINCT liker } AS likes,\n     COUNT { (message)<-[:REPLY_OF]-(:Comment) } AS replies\nWITH person,\n     count(message) AS messageCount,\n     sum(likes) AS likeCount,\n     sum(replies) AS replyCount\nRETURN person.id, replyCount, likeCount, messageCount,\n       messageCount + 2 * replyCount + 10 * likeCount AS score\nORDER BY score DESC, person.id ASC\nLIMIT 100",
+   "caught": {
+    "d5": true,
+    "d3": true,
+    "d6": true,
+    "d1": false
+   },
+   "params": {
+    "tag": "T"
+   },
+   "columns": [
+    "person.id",
+    "replyCount",
+    "likeCount",
+    "messageCount",
+    "score"
+   ],
+   "base_rows": [
+    [
+     101,
+     0,
+     2,
+     1,
+     21
+    ]
+   ],
+   "rewrite_rows": [
+    [
+     101,
+     0,
+     1,
+     1,
+     11
+    ]
+   ],
+   "nodes": [
+    [
+     "t",
+     "Tag",
+     {
+      "name": "T"
+     }
+    ],
+    [
+     "p",
+     "Person",
+     {}
+    ],
+    [
+     "l",
+     "Person",
+     {}
+    ],
+    [
+     "m",
+     "Post",
+     {}
+    ]
+   ],
+   "rels": [
+    [
+     "HAS_TAG",
+     "m",
+     "t",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "m",
+     "p",
+     {}
+    ],
+    [
+     "LIKES",
+     "l",
+     "m",
+     {}
+    ],
+    [
+     "LIKES",
+     "l",
+     "m",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "M15",
+   "equivalent": false,
+   "note": "WITH DISTINCT a, b, c dropped: parallel KNOWS relationships count a triangle twice",
+   "base": "MATCH (country:Country {name: $country})\nMATCH (a:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(country)\nMATCH (a)-[k1:KNOWS]-(b:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(country)\nWHERE a.id < b.id\n  AND k1.creationDate >= $startDate AND k1.creationDate <= $endDate\nMATCH (b)-[k2:KNOWS]-(c:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(country)\nWHERE b.id < c.id\n  AND k2.creationDate >= $startDate AND k2.creationDate <= $endDate\nMATCH (a)-[k3:KNOWS]-(c)\nWHERE k3.creationDate >= $startDate AND k3.creationDate <= $endDate\nWITH DISTINCT a, b, c\nRETURN count(*) AS count",
+   "rewrite": "MATCH (country:Country {name: $country})\nMATCH (a:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(country)\nMATCH (a)-[k1:KNOWS]-(b:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(country)\nWHERE a.id < b.id\n  AND k1.creationDate >= $startDate AND k1.creationDate <= $endDate\nMATCH (b)-[k2:KNOWS]-(c:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(country)\nWHERE b.id < c.id\n  AND k2.creationDate >= $startDate AND k2.creationDate <= $endDate\nMATCH (a)-[k3:KNOWS]-(c)\nWHERE k3.creationDate >= $startDate AND k3.creationDate <= $endDate\nRETURN count(*) AS count",
+   "caught": {
+    "d5": true,
+    "d3": false,
+    "d6": true,
+    "d1": false
+   },
+   "params": {
+    "country": "X",
+    "startDate": "2010-01-01T00:00:00Z",
+    "endDate": "2013-01-01T00:00:00Z"
+   },
+   "columns": [
+    "count"
+   ],
+   "base_rows": [
+    [
+     1
+    ]
+   ],
+   "rewrite_rows": [
+    [
+     2
+    ]
+   ],
+   "nodes": [
+    [
+     "x",
+     "Country",
+     {
+      "name": "X"
+     }
+    ],
+    [
+     "c",
+     "City",
+     {}
+    ],
+    [
+     "a",
+     "Person",
+     {
+      "id": 1
+     }
+    ],
+    [
+     "b",
+     "Person",
+     {
+      "id": 2
+     }
+    ],
+    [
+     "d",
+     "Person",
+     {
+      "id": 3
+     }
+    ]
+   ],
+   "rels": [
+    [
+     "IS_PART_OF",
+     "c",
+     "x",
+     {}
+    ],
+    [
+     "IS_LOCATED_IN",
+     "a",
+     "c",
+     {}
+    ],
+    [
+     "IS_LOCATED_IN",
+     "b",
+     "c",
+     {}
+    ],
+    [
+     "IS_LOCATED_IN",
+     "d",
+     "c",
+     {}
+    ],
+    [
+     "KNOWS",
+     "a",
+     "b",
+     {
+      "creationDate": "2011-06-01T00:00:00Z"
+     }
+    ],
+    [
+     "KNOWS",
+     "a",
+     "b",
+     {
+      "creationDate": "2011-06-01T00:00:00Z"
+     }
+    ],
+    [
+     "KNOWS",
+     "b",
+     "d",
+     {
+      "creationDate": "2011-06-01T00:00:00Z"
+     }
+    ],
+    [
+     "KNOWS",
+     "d",
+     "a",
+     {
+      "creationDate": "2011-06-01T00:00:00Z"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "M05",
+   "equivalent": false,
+   "note": "two MATCH clauses merged into one pattern: a and b can no longer share a city (IS_PART_OF used twice)",
+   "base": "MATCH (country:Country {name: $country})\nMATCH (a:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(country)\nMATCH (a)-[k1:KNOWS]-(b:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(country)\nWHERE a.id < b.id\n  AND k1.creationDate >= $startDate AND k1.creationDate <= $endDate\nMATCH (b)-[k2:KNOWS]-(c:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(country)\nWHERE b.id < c.id\n  AND k2.creationDate >= $startDate AND k2.creationDate <= $endDate\nMATCH (a)-[k3:KNOWS]-(c)\nWHERE k3.creationDate >= $startDate AND k3.creationDate <= $endDate\nWITH DISTINCT a, b, c\nRETURN count(*) AS count",
+   "rewrite": "MATCH (country:Country {name: $country})\nMATCH (a:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(country)<-[:IS_PART_OF]-(:City)<-[:IS_LOCATED_IN]-(b:Person), (a)-[k1:KNOWS]-(b)\nWHERE a.id < b.id\n  AND k1.creationDate >= $startDate AND k1.creationDate <= $endDate\nMATCH (b)-[k2:KNOWS]-(c:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(country)\nWHERE b.id < c.id\n  AND k2.creationDate >= $startDate AND k2.creationDate <= $endDate\nMATCH (a)-[k3:KNOWS]-(c)\nWHERE k3.creationDate >= $startDate AND k3.creationDate <= $endDate\nWITH DISTINCT a, b, c\nRETURN count(*) AS count",
+   "caught": {
+    "d5": false,
+    "d3": false,
+    "d6": true,
+    "d1": true
+   },
+   "params": {
+    "country": "X",
+    "startDate": "2010-01-01T00:00:00Z",
+    "endDate": "2013-01-01T00:00:00Z"
+   },
+   "columns": [
+    "count"
+   ],
+   "base_rows": [
+    [
+     1
+    ]
+   ],
+   "rewrite_rows": [
+    [
+     0
+    ]
+   ],
+   "nodes": [
+    [
+     "x",
+     "Country",
+     {
+      "name": "X"
+     }
+    ],
+    [
+     "c",
+     "City",
+     {}
+    ],
+    [
+     "a",
+     "Person",
+     {
+      "id": 1
+     }
+    ],
+    [
+     "b",
+     "Person",
+     {
+      "id": 2
+     }
+    ],
+    [
+     "d",
+     "Person",
+     {
+      "id": 3
+     }
+    ]
+   ],
+   "rels": [
+    [
+     "IS_PART_OF",
+     "c",
+     "x",
+     {}
+    ],
+    [
+     "IS_LOCATED_IN",
+     "a",
+     "c",
+     {}
+    ],
+    [
+     "IS_LOCATED_IN",
+     "b",
+     "c",
+     {}
+    ],
+    [
+     "IS_LOCATED_IN",
+     "d",
+     "c",
+     {}
+    ],
+    [
+     "KNOWS",
+     "a",
+     "b",
+     {
+      "creationDate": "2011-06-01T00:00:00Z"
+     }
+    ],
+    [
+     "KNOWS",
+     "b",
+     "d",
+     {
+      "creationDate": "2011-06-01T00:00:00Z"
+     }
+    ],
+    [
+     "KNOWS",
+     "d",
+     "a",
+     {
+      "creationDate": "2011-06-01T00:00:00Z"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "M06",
+   "equivalent": false,
+   "note": "OPTIONAL MATCH -> MATCH: persons without qualifying messages disappear from the 0 bucket",
+   "base": "MATCH (person:Person)\nOPTIONAL MATCH (person)<-[:HAS_CREATOR]-(message:Message)-[:REPLY_OF*0..]->(post:Post)\nWHERE message.content IS NOT NULL\n  AND message.length < $lengthThreshold\n  AND message.creationDate > $startDate\n  AND post.language IN $languages\nWITH person, count(message) AS messageCount\nRETURN messageCount, count(person) AS personCount\nORDER BY personCount DESC, messageCount DESC",
+   "rewrite": "MATCH (person:Person)\nMATCH (person)<-[:HAS_CREATOR]-(message:Message)-[:REPLY_OF*0..]->(post:Post)\nWHERE message.content IS NOT NULL\n  AND message.length < $lengthThreshold\n  AND message.creationDate > $startDate\n  AND post.language IN $languages\nWITH person, count(message) AS messageCount\nRETURN messageCount, count(person) AS personCount\nORDER BY personCount DESC, messageCount DESC",
+   "caught": {
+    "d5": true,
+    "d3": true,
+    "d6": true,
+    "d1": true
+   },
+   "params": {
+    "startDate": "2011-01-01T00:00:00Z",
+    "lengthThreshold": 100,
+    "languages": [
+     "en"
+    ]
+   },
+   "columns": [
+    "messageCount",
+    "personCount"
+   ],
+   "base_rows": [
+    [
+     0,
+     1
+    ]
+   ],
+   "rewrite_rows": [],
+   "nodes": [
+    [
+     "u",
+     "Person",
+     {}
+    ]
+   ],
+   "rels": []
+  },
+  {
+   "id": "M08",
+   "equivalent": false,
+   "note": "filter of the OPTIONAL MATCH moved to a following WITH ... WHERE: persons without messages are dropped",
+   "base": "MATCH (person:Person)\nOPTIONAL MATCH (person)<-[:HAS_CREATOR]-(message:Message)-[:REPLY_OF*0..]->(post:Post)\nWHERE message.content IS NOT NULL\n  AND message.length < $lengthThreshold\n  AND message.creationDate > $startDate\n  AND post.language IN $languages\nWITH person, count(message) AS messageCount\nRETURN messageCount, count(person) AS personCount\nORDER BY personCount DESC, messageCount DESC",
+   "rewrite": "MATCH (person:Person)\nOPTIONAL MATCH (person)<-[:HAS_CREATOR]-(message:Message)-[:REPLY_OF*0..]->(post:Post)\nWITH person, message, post\nWHERE message.content IS NOT NULL\n  AND message.length < $lengthThreshold\n  AND message.creationDate > $startDate\n  AND post.language IN $languages\nWITH person, count(message) AS messageCount\nRETURN messageCount, count(person) AS personCount\nORDER BY personCount DESC, messageCount DESC",
+   "caught": {
+    "d5": true,
+    "d3": true,
+    "d6": true,
+    "d1": true
+   },
+   "params": {
+    "startDate": "2011-01-01T00:00:00Z",
+    "lengthThreshold": 100,
+    "languages": [
+     "en"
+    ]
+   },
+   "columns": [
+    "messageCount",
+    "personCount"
+   ],
+   "base_rows": [
+    [
+     0,
+     1
+    ]
+   ],
+   "rewrite_rows": [],
+   "nodes": [
+    [
+     "u",
+     "Person",
+     {}
+    ]
+   ],
+   "rels": []
+  },
+  {
+   "id": "M07",
+   "equivalent": false,
+   "note": "count(message) -> count(*) after OPTIONAL MATCH",
+   "base": "MATCH (person:Person)\nOPTIONAL MATCH (person)<-[:HAS_CREATOR]-(message:Message)-[:REPLY_OF*0..]->(post:Post)\nWHERE message.content IS NOT NULL\n  AND message.length < $lengthThreshold\n  AND message.creationDate > $startDate\n  AND post.language IN $languages\nWITH person, count(message) AS messageCount\nRETURN messageCount, count(person) AS personCount\nORDER BY personCount DESC, messageCount DESC",
+   "rewrite": "MATCH (person:Person)\nOPTIONAL MATCH (person)<-[:HAS_CREATOR]-(message:Message)-[:REPLY_OF*0..]->(post:Post)\nWHERE message.content IS NOT NULL\n  AND message.length < $lengthThreshold\n  AND message.creationDate > $startDate\n  AND post.language IN $languages\nWITH person, count(*) AS messageCount\nRETURN messageCount, count(person) AS personCount\nORDER BY personCount DESC, messageCount DESC",
+   "caught": {
+    "d5": true,
+    "d3": true,
+    "d6": true,
+    "d1": true
+   },
+   "params": {
+    "startDate": "2011-01-01T00:00:00Z",
+    "lengthThreshold": 100,
+    "languages": [
+     "en"
+    ]
+   },
+   "columns": [
+    "messageCount",
+    "personCount"
+   ],
+   "base_rows": [
+    [
+     0,
+     1
+    ]
+   ],
+   "rewrite_rows": [
+    [
+     1,
+     1
+    ]
+   ],
+   "nodes": [
+    [
+     "u",
+     "Person",
+     {}
+    ]
+   ],
+   "rels": []
+  },
+  {
+   "id": "M17",
+   "equivalent": false,
+   "note": "count(liker) -> count(*) after OPTIONAL MATCH: a zombie without likes gets 1",
+   "base": "MATCH (:Country {name: $country})<-[:IS_PART_OF]-(:City)<-[:IS_LOCATED_IN]-(zombie:Person)\nWHERE zombie.creationDate < $endDate\nWITH zombie,\n     12 * ($endDate.year - zombie.creationDate.year) + ($endDate.month - zombie.creationDate.month) + 1 AS months,\n     COUNT { (zombie)<-[:HAS_CREATOR]-(message:Message) WHERE message.creationDate < $endDate } AS messageCount\nWHERE messageCount < months\nWITH collect(zombie) AS zombies\nUNWIND zombies AS zombie\nOPTIONAL MATCH (zombie)<-[:HAS_CREATOR]-(:Message)<-[:LIKES]-(liker:Person)\nWHERE liker.creationDate < $endDate\nWITH zombie,\n     count(liker) AS totalLikeCount,\n     sum(CASE WHEN liker IN zombies THEN 1 ELSE 0 END) AS zombieLikeCount\nRETURN zombie.id,\n       zombieLikeCount,\n       totalLikeCount,\n       CASE WHEN totalLikeCount = 0 THEN 0.0 ELSE toFloat(zombieLikeCount) / totalLikeCount END AS zombieScore\nORDER BY zombieScore DESC, zombie.id ASC\nLIMIT 100",
+   "rewrite": "MATCH (:Country {name: $country})<-[:IS_PART_OF]-(:City)<-[:IS_LOCATED_IN]-(zombie:Person)\nWHERE zombie.creationDate < $endDate\nWITH zombie,\n     12 * ($endDate.year - zombie.creationDate.year) + ($endDate.month - zombie.creationDate.month) + 1 AS months,\n     COUNT { (zombie)<-[:HAS_CREATOR]-(message:Message) WHERE message.creationDate < $endDate } AS messageCount\nWHERE messageCount < months\nWITH collect(zombie) AS zombies\nUNWIND zombies AS zombie\nOPTIONAL MATCH (zombie)<-[:HAS_CREATOR]-(:Message)<-[:LIKES]-(liker:Person)\nWHERE liker.creationDate < $endDate\nWITH zombie,\n     count(*) AS totalLikeCount,\n     sum(CASE WHEN liker IN zombies THEN 1 ELSE 0 END) AS zombieLikeCount\nRETURN zombie.id,\n       zombieLikeCount,\n       totalLikeCount,\n       CASE WHEN totalLikeCount = 0 THEN 0.0 ELSE toFloat(zombieLikeCount) / totalLikeCount END AS zombieScore\nORDER BY zombieScore DESC, zombie.id ASC\nLIMIT 100",
+   "caught": {
+    "d5": true,
+    "d3": true,
+    "d6": true,
+    "d1": true
+   },
+   "params": {
+    "country": "X",
+    "endDate": "2012-01-01T00:00:00Z"
+   },
+   "columns": [
+    "zombie.id",
+    "zombieLikeCount",
+    "totalLikeCount",
+    "zombieScore"
+   ],
+   "base_rows": [
+    [
+     102,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "rewrite_rows": [
+    [
+     102,
+     0,
+     1,
+     0.0
+    ]
+   ],
+   "nodes": [
+    [
+     "x",
+     "Country",
+     {
+      "name": "X"
+     }
+    ],
+    [
+     "c",
+     "City",
+     {}
+    ],
+    [
+     "z",
+     "Person",
+     {
+      "creationDate": "2011-01-01T00:00:00Z"
+     }
+    ]
+   ],
+   "rels": [
+    [
+     "IS_PART_OF",
+     "c",
+     "x",
+     {}
+    ],
+    [
+     "IS_LOCATED_IN",
+     "z",
+     "c",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "M14",
+   "equivalent": false,
+   "note": "undirected KNOWS between person1 and person2 -> outgoing only",
+   "base": "MATCH (:Country {name: $country1})<-[:IS_PART_OF]-(city1:City)\nCALL {\n  WITH city1\n  MATCH (city1)<-[:IS_LOCATED_IN]-(person1:Person)-[:KNOWS]-(person2:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(:Country {name: $country2})\n  WITH person1, person2,\n       CASE WHEN EXISTS { (person1)<-[:HAS_CREATOR]-(:Comment)-[:REPLY_OF]->(:Message)-[:HAS_CREATOR]->(person2) } THEN 4 ELSE 0 END +\n       CASE WHEN EXISTS { (person1)<-[:HAS_CREATOR]-(:Message)<-[:REPLY_OF]-(:Comment)-[:HAS_CREATOR]->(person2) } THEN 1 ELSE 0 END +\n       CASE WHEN EXISTS { (person1)-[:LIKES]->(:Message)-[:HAS_CREATOR]->(person2) } THEN 10 ELSE 0 END +\n       CASE WHEN EXISTS { (person1)<-[:HAS_CREATOR]-(:Message)<-[:LIKES]-(person2) } THEN 1 ELSE 0 END AS score\n  RETURN person1, person2, score\n  ORDER BY score DESC, person1.id ASC, person2.id ASC\n  LIMIT 1\n}\nRETURN person1.id, person2.id, city1.name, score\nORDER BY score DESC, person1.id ASC, person2.id ASC\nLIMIT 100",
+   "rewrite": "MATCH (:Country {name: $country1})<-[:IS_PART_OF]-(city1:City)\nCALL {\n  WITH city1\n  MATCH (city1)<-[:IS_LOCATED_IN]-(person1:Person)-[:KNOWS]->(person2:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(:Country {name: $country2})\n  WITH person1, person2,\n       CASE WHEN EXISTS { (person1)<-[:HAS_CREATOR]-(:Comment)-[:REPLY_OF]->(:Message)-[:HAS_CREATOR]->(person2) } THEN 4 ELSE 0 END +\n       CASE WHEN EXISTS { (person1)<-[:HAS_CREATOR]-(:Message)<-[:REPLY_OF]-(:Comment)-[:HAS_CREATOR]->(person2) } THEN 1 ELSE 0 END +\n       CASE WHEN EXISTS { (person1)-[:LIKES]->(:Message)-[:HAS_CREATOR]->(person2) } THEN 10 ELSE 0 END +\n       CASE WHEN EXISTS { (person1)<-[:HAS_CREATOR]-(:Message)<-[:LIKES]-(person2) } THEN 1 ELSE 0 END AS score\n  RETURN person1, person2, score\n  ORDER BY score DESC, person1.id ASC, person2.id ASC\n  LIMIT 1\n}\nRETURN person1.id, person2.id, city1.name, score\nORDER BY score DESC, person1.id ASC, person2.id ASC\nLIMIT 100",
+   "caught": {
+    "d5": true,
+    "d3": false,
+    "d6": true,
+    "d1": true
+   },
+   "params": {
+    "country1": "X",
+    "country2": "Y"
+   },
+   "columns": [
+    "person1.id",
+    "person2.id",
+    "city1.name",
+    "score"
+   ],
+   "base_rows": [
+    [
+     104,
+     105,
+     "CX",
+     0
+    ]
+   ],
+   "rewrite_rows": [],
+   "nodes": [
+    [
+     "x",
+     "Country",
+     {
+      "name": "X"
+     }
+    ],
+    [
+     "y",
+     "Country",
+     {
+      "name": "Y"
+     }
+    ],
+    [
+     "cx",
+     "City",
+     {
+      "name": "CX"
+     }
+    ],
+    [
+     "cy",
+     "City",
+     {}
+    ],
+    [
+     "p1",
+     "Person",
+     {}
+    ],
+    [
+     "p2",
+     "Person",
+     {}
+    ]
+   ],
+   "rels": [
+    [
+     "IS_PART_OF",
+     "cx",
+     "x",
+     {}
+    ],
+    [
+     "IS_PART_OF",
+     "cy",
+     "y",
+     {}
+    ],
+    [
+     "IS_LOCATED_IN",
+     "p1",
+     "cx",
+     {}
+    ],
+    [
+     "IS_LOCATED_IN",
+     "p2",
+     "cy",
+     {}
+    ],
+    [
+     "KNOWS",
+     "p2",
+     "p1",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "M13",
+   "equivalent": false,
+   "note": "count(DISTINCT post) -> count(post): one row per reply",
+   "base": "MATCH (person:Person)<-[:HAS_CREATOR]-(post:Post)\nWHERE post.creationDate >= $startDate AND post.creationDate <= $endDate\nMATCH (post)<-[:REPLY_OF*0..]-(message:Message)\nWHERE message.creationDate >= $startDate AND message.creationDate <= $endDate\nWITH person, count(DISTINCT post) AS threadCount, count(DISTINCT message) AS messageCount\nRETURN person.id, person.firstName, person.lastName, threadCount, messageCount\nORDER BY messageCount DESC, person.id ASC\nLIMIT 100",
+   "rewrite": "MATCH (person:Person)<-[:HAS_CREATOR]-(post:Post)\nWHERE post.creationDate >= $startDate AND post.creationDate <= $endDate\nMATCH (post)<-[:REPLY_OF*0..]-(message:Message)\nWHERE message.creationDate >= $startDate AND message.creationDate <= $endDate\nWITH person, count(post) AS threadCount, count(DISTINCT message) AS messageCount\nRETURN person.id, person.firstName, person.lastName, threadCount, messageCount\nORDER BY messageCount DESC, person.id ASC\nLIMIT 100",
+   "caught": {
+    "d5": true,
+    "d6": true,
+    "d3": true,
+    "d1": true
+   },
+   "params": {
+    "startDate": "2011-01-01T00:00:00Z",
+    "endDate": "2012-01-01T00:00:00Z"
+   },
+   "columns": [
+    "person.id",
+    "person.firstName",
+    "person.lastName",
+    "threadCount",
+    "messageCount"
+   ],
+   "base_rows": [
+    [
+     100,
+     null,
+     null,
+     1,
+     2
+    ]
+   ],
+   "rewrite_rows": [
+    [
+     100,
+     null,
+     null,
+     2,
+     2
+    ]
+   ],
+   "nodes": [
+    [
+     "u",
+     "Person",
+     {}
+    ],
+    [
+     "p",
+     "Post",
+     {
+      "creationDate": "2011-06-01T00:00:00Z"
+     }
+    ],
+    [
+     "c",
+     "Comment",
+     {
+      "creationDate": "2011-06-01T00:00:00Z"
+     }
+    ]
+   ],
+   "rels": [
+    [
+     "HAS_CREATOR",
+     "p",
+     "u",
+     {}
+    ],
+    [
+     "REPLY_OF",
+     "c",
+     "p",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "M18",
+   "equivalent": false,
+   "note": "count(DISTINCT message2) -> count(message2): the same discussion reached from two forums counts twice",
+   "base": "MATCH (tag:Tag {name: $tag})<-[:HAS_TAG]-(comment:Comment)-[:REPLY_OF]->(message2:Message)-[:HAS_TAG]->(tag)\nMATCH (message2)-[:HAS_CREATOR]->(person2:Person)\nMATCH (comment)-[:HAS_CREATOR]->(person3:Person)\nWHERE person2 <> person3\nMATCH (message2)-[:REPLY_OF*0..]->(:Post)<-[:CONTAINER_OF]-(forum2:Forum)\nMATCH (person2)<-[:HAS_MEMBER]-(forum1:Forum)-[:HAS_MEMBER]->(person3)\nWHERE forum1 <> forum2\nWITH tag, forum1, collect(DISTINCT [forum2, message2]) AS discussions\nCALL {\n  WITH tag, forum1\n  MATCH (forum1)-[:CONTAINER_OF]->(:Post)<-[:REPLY_OF*0..]-(message1:Message)-[:HAS_TAG]->(tag)\n  MATCH (message1)-[:HAS_CREATOR]->(person1:Person)\n  RETURN person1, min(message1.creationDate) AS firstDate\n}\nUNWIND discussions AS discussion\nWITH person1, firstDate, discussion[0] AS forum2, discussion[1] AS message2\nWHERE message2.creationDate > firstDate + duration({hours: $delta})\n  AND NOT EXISTS { (forum2)-[:HAS_MEMBER]->(person1) }\nWITH person1, count(DISTINCT message2) AS messageCount\nRETURN person1.id, messageCount\nORDER BY messageCount DESC, person1.id ASC\nLIMIT 10",
+   "rewrite": "MATCH (tag:Tag {name: $tag})<-[:HAS_TAG]-(comment:Comment)-[:REPLY_OF]->(message2:Message)-[:HAS_TAG]->(tag)\nMATCH (message2)-[:HAS_CREATOR]->(person2:Person)\nMATCH (comment)-[:HAS_CREATOR]->(person3:Person)\nWHERE person2 <> person3\nMATCH (message2)-[:REPLY_OF*0..]->(:Post)<-[:CONTAINER_OF]-(forum2:Forum)\nMATCH (person2)<-[:HAS_MEMBER]-(forum1:Forum)-[:HAS_MEMBER]->(person3)\nWHERE forum1 <> forum2\nWITH tag, forum1, collect(DISTINCT [forum2, message2]) AS discussions\nCALL {\n  WITH tag, forum1\n  MATCH (forum1)-[:CONTAINER_OF]->(:Post)<-[:REPLY_OF*0..]-(message1:Message)-[:HAS_TAG]->(tag)\n  MATCH (message1)-[:HAS_CREATOR]->(person1:Person)\n  RETURN person1, min(message1.creationDate) AS firstDate\n}\nUNWIND discussions AS discussion\nWITH person1, firstDate, discussion[0] AS forum2, discussion[1] AS message2\nWHERE message2.creationDate > firstDate + duration({hours: $delta})\n  AND NOT EXISTS { (forum2)-[:HAS_MEMBER]->(person1) }\nWITH person1, count(message2) AS messageCount\nRETURN person1.id, messageCount\nORDER BY messageCount DESC, person1.id ASC\nLIMIT 10",
+   "caught": {
+    "d5": false,
+    "d6": true,
+    "d3": false,
+    "d1": false
+   },
+   "params": {
+    "tag": "T",
+    "delta": 4
+   },
+   "columns": [
+    "person1.id",
+    "messageCount"
+   ],
+   "base_rows": [
+    [
+     101,
+     1
+    ]
+   ],
+   "rewrite_rows": [
+    [
+     101,
+     2
+    ]
+   ],
+   "nodes": [
+    [
+     "t",
+     "Tag",
+     {
+      "name": "T"
+     }
+    ],
+    [
+     "p1",
+     "Person",
+     {}
+    ],
+    [
+     "p2",
+     "Person",
+     {}
+    ],
+    [
+     "p3",
+     "Person",
+     {}
+    ],
+    [
+     "fa",
+     "Forum",
+     {}
+    ],
+    [
+     "fb",
+     "Forum",
+     {}
+    ],
+    [
+     "f2",
+     "Forum",
+     {}
+    ],
+    [
+     "pa",
+     "Post",
+     {
+      "creationDate": "2011-06-01T00:00:00Z"
+     }
+    ],
+    [
+     "pb",
+     "Post",
+     {
+      "creationDate": "2011-06-01T00:00:00Z"
+     }
+    ],
+    [
+     "P2",
+     "Post",
+     {
+      "creationDate": "2011-06-01T10:00:00Z"
+     }
+    ],
+    [
+     "c",
+     "Comment",
+     {
+      "creationDate": "2011-06-01T11:00:00Z"
+     }
+    ]
+   ],
+   "rels": [
+    [
+     "HAS_MEMBER",
+     "fa",
+     "p2",
+     {}
+    ],
+    [
+     "HAS_MEMBER",
+     "fa",
+     "p3",
+     {}
+    ],
+    [
+     "HAS_MEMBER",
+     "fb",
+     "p2",
+     {}
+    ],
+    [
+     "HAS_MEMBER",
+     "fb",
+     "p3",
+     {}
+    ],
+    [
+     "CONTAINER_OF",
+     "fa",
+     "pa",
+     {}
+    ],
+    [
+     "CONTAINER_OF",
+     "fb",
+     "pb",
+     {}
+    ],
+    [
+     "HAS_TAG",
+     "pa",
+     "t",
+     {}
+    ],
+    [
+     "HAS_TAG",
+     "pb",
+     "t",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "pa",
+     "p1",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "pb",
+     "p1",
+     {}
+    ],
+    [
+     "CONTAINER_OF",
+     "f2",
+     "P2",
+     {}
+    ],
+    [
+     "HAS_TAG",
+     "P2",
+     "t",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "P2",
+     "p2",
+     {}
+    ],
+    [
+     "REPLY_OF",
+     "c",
+     "P2",
+     {}
+    ],
+    [
+     "HAS_TAG",
+     "c",
+     "t",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "c",
+     "p3",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "M19",
+   "equivalent": false,
+   "note": "Message -> Post: tagged comments are no longer counted",
+   "base": "MATCH (:Tag {name: $tag})<-[:HAS_TAG]-(message:Message)-[:HAS_CREATOR]->(person:Person)\nWITH person, message,\n     COUNT { (message)<-[:LIKES]-(:Person) } AS likes,\n     COUNT { (message)<-[:REPLY_OF]-(:Comment) } AS replies\nWITH person,\n     count(message) AS messageCount,\n     sum(likes) AS likeCount,\n     sum(replies) AS replyCount\nRETURN person.id, replyCount, likeCount, messageCount,\n       messageCount + 2 * replyCount + 10 * likeCount AS score\nORDER BY score DESC, person.id ASC\nLIMIT 100",
+   "rewrite": "MATCH (:Tag {name: $tag})<-[:HAS_TAG]-(message:Post)-[:HAS_CREATOR]->(person:Person)\nWITH person, message,\n     COUNT { (message)<-[:LIKES]-(:Person) } AS likes,\n     COUNT { (message)<-[:REPLY_OF]-(:Comment) } AS replies\nWITH person,\n     count(message) AS messageCount,\n     sum(likes) AS likeCount,\n     sum(replies) AS replyCount\nRETURN person.id, replyCount, likeCount, messageCount,\n       messageCount + 2 * replyCount + 10 * likeCount AS score\nORDER BY score DESC, person.id ASC\nLIMIT 100",
+   "caught": {
+    "d5": true,
+    "d6": true,
+    "d3": true,
+    "d1": true
+   },
+   "params": {
+    "tag": "T"
+   },
+   "columns": [
+    "person.id",
+    "replyCount",
+    "likeCount",
+    "messageCount",
+    "score"
+   ],
+   "base_rows": [
+    [
+     101,
+     0,
+     0,
+     1,
+     1
+    ]
+   ],
+   "rewrite_rows": [],
+   "nodes": [
+    [
+     "t",
+     "Tag",
+     {
+      "name": "T"
+     }
+    ],
+    [
+     "p",
+     "Person",
+     {}
+    ],
+    [
+     "c",
+     "Comment",
+     {}
+    ]
+   ],
+   "rels": [
+    [
+     "HAS_TAG",
+     "c",
+     "t",
+     {}
+    ],
+    [
+     "HAS_CREATOR",
+     "c",
+     "p",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "Q01",
+   "equivalent": true,
+   "note": "REPLY_OF always starts at a Comment (declared endpoints)",
+   "base": "MATCH (:Country {name: $country1})<-[:IS_PART_OF]-(city1:City)\nCALL {\n  WITH city1\n  MATCH (city1)<-[:IS_LOCATED_IN]-(person1:Person)-[:KNOWS]-(person2:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(:Country {name: $country2})\n  WITH person1, person2,\n       CASE WHEN EXISTS { (person1)<-[:HAS_CREATOR]-(:Comment)-[:REPLY_OF]->(:Message)-[:HAS_CREATOR]->(person2) } THEN 4 ELSE 0 END +\n       CASE WHEN EXISTS { (person1)<-[:HAS_CREATOR]-(:Message)<-[:REPLY_OF]-(:Comment)-[:HAS_CREATOR]->(person2) } THEN 1 ELSE 0 END +\n       CASE WHEN EXISTS { (person1)-[:LIKES]->(:Message)-[:HAS_CREATOR]->(person2) } THEN 10 ELSE 0 END +\n       CASE WHEN EXISTS { (person1)<-[:HAS_CREATOR]-(:Message)<-[:LIKES]-(person2) } THEN 1 ELSE 0 END AS score\n  RETURN person1, person2, score\n  ORDER BY score DESC, person1.id ASC, person2.id ASC\n  LIMIT 1\n}\nRETURN person1.id, person2.id, city1.name, score\nORDER BY score DESC, person1.id ASC, person2.id ASC\nLIMIT 100",
+   "rewrite": "MATCH (:Country {name: $country1})<-[:IS_PART_OF]-(city1:City)\nCALL {\n  WITH city1\n  MATCH (city1)<-[:IS_LOCATED_IN]-(person1:Person)-[:KNOWS]-(person2:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(:Country {name: $country2})\n  WITH person1, person2,\n       CASE WHEN EXISTS { (person1)<-[:HAS_CREATOR]-(:Message)-[:REPLY_OF]->(:Message)-[:HAS_CREATOR]->(person2) } THEN 4 ELSE 0 END +\n       CASE WHEN EXISTS { (person1)<-[:HAS_CREATOR]-(:Message)<-[:REPLY_OF]-(:Comment)-[:HAS_CREATOR]->(person2) } THEN 1 ELSE 0 END +\n       CASE WHEN EXISTS { (person1)-[:LIKES]->(:Message)-[:HAS_CREATOR]->(person2) } THEN 10 ELSE 0 END +\n       CASE WHEN EXISTS { (person1)<-[:HAS_CREATOR]-(:Message)<-[:LIKES]-(person2) } THEN 1 ELSE 0 END AS score\n  RETURN person1, person2, score\n  ORDER BY score DESC, person1.id ASC, person2.id ASC\n  LIMIT 1\n}\nRETURN person1.id, person2.id, city1.name, score\nORDER BY score DESC, person1.id ASC, person2.id ASC\nLIMIT 100",
+   "caught": {
+    "d5": false,
+    "d3": false,
+    "d6": false,
+    "d1": false
+   }
+  },
+  {
+   "id": "Q02",
+   "equivalent": true,
+   "note": "conjuncts reordered",
+   "base": "MATCH (person:Person)\nOPTIONAL MATCH (person)<-[:HAS_CREATOR]-(message:Message)-[:REPLY_OF*0..]->(post:Post)\nWHERE message.content IS NOT NULL\n  AND message.length < $lengthThreshold\n  AND message.creationDate > $startDate\n  AND post.language IN $languages\nWITH person, count(message) AS messageCount\nRETURN messageCount, count(person) AS personCount\nORDER BY personCount DESC, messageCount DESC",
+   "rewrite": "MATCH (person:Person)\nOPTIONAL MATCH (person)<-[:HAS_CREATOR]-(message:Message)-[:REPLY_OF*0..]->(post:Post)\nWHERE message.length < $lengthThreshold\n  AND message.content IS NOT NULL\n  AND message.creationDate > $startDate\n  AND post.language IN $languages\nWITH person, count(message) AS messageCount\nRETURN messageCount, count(person) AS personCount\nORDER BY personCount DESC, messageCount DESC",
+   "caught": {
+    "d5": false,
+    "d3": false,
+    "d6": false,
+    "d1": false
+   }
+  },
+  {
+   "id": "Q03",
+   "equivalent": true,
+   "note": "range written as a chained comparison",
+   "base": "MATCH (person:Person)<-[:HAS_CREATOR]-(post:Post)\nWHERE post.creationDate >= $startDate AND post.creationDate <= $endDate\nMATCH (post)<-[:REPLY_OF*0..]-(message:Message)\nWHERE message.creationDate >= $startDate AND message.creationDate <= $endDate\nWITH person, count(DISTINCT post) AS threadCount, count(DISTINCT message) AS messageCount\nRETURN person.id, person.firstName, person.lastName, threadCount, messageCount\nORDER BY messageCount DESC, person.id ASC\nLIMIT 100",
+   "rewrite": "MATCH (person:Person)<-[:HAS_CREATOR]-(post:Post)\nWHERE $startDate <= post.creationDate <= $endDate\nMATCH (post)<-[:REPLY_OF*0..]-(message:Message)\nWHERE message.creationDate >= $startDate AND message.creationDate <= $endDate\nWITH person, count(DISTINCT post) AS threadCount, count(DISTINCT message) AS messageCount\nRETURN person.id, person.firstName, person.lastName, threadCount, messageCount\nORDER BY messageCount DESC, person.id ASC\nLIMIT 100",
+   "caught": {
+    "d5": false,
+    "d3": false,
+    "d6": false,
+    "d1": false
+   }
+  },
+  {
+   "id": "Q04",
+   "equivalent": true,
+   "note": "count(liker) -> sum of non-null indicators",
+   "base": "MATCH (:Country {name: $country})<-[:IS_PART_OF]-(:City)<-[:IS_LOCATED_IN]-(zombie:Person)\nWHERE zombie.creationDate < $endDate\nWITH zombie,\n     12 * ($endDate.year - zombie.creationDate.year) + ($endDate.month - zombie.creationDate.month) + 1 AS months,\n     COUNT { (zombie)<-[:HAS_CREATOR]-(message:Message) WHERE message.creationDate < $endDate } AS messageCount\nWHERE messageCount < months\nWITH collect(zombie) AS zombies\nUNWIND zombies AS zombie\nOPTIONAL MATCH (zombie)<-[:HAS_CREATOR]-(:Message)<-[:LIKES]-(liker:Person)\nWHERE liker.creationDate < $endDate\nWITH zombie,\n     count(liker) AS totalLikeCount,\n     sum(CASE WHEN liker IN zombies THEN 1 ELSE 0 END) AS zombieLikeCount\nRETURN zombie.id,\n       zombieLikeCount,\n       totalLikeCount,\n       CASE WHEN totalLikeCount = 0 THEN 0.0 ELSE toFloat(zombieLikeCount) / totalLikeCount END AS zombieScore\nORDER BY zombieScore DESC, zombie.id ASC\nLIMIT 100",
+   "rewrite": "MATCH (:Country {name: $country})<-[:IS_PART_OF]-(:City)<-[:IS_LOCATED_IN]-(zombie:Person)\nWHERE zombie.creationDate < $endDate\nWITH zombie,\n     12 * ($endDate.year - zombie.creationDate.year) + ($endDate.month - zombie.creationDate.month) + 1 AS months,\n     COUNT { (zombie)<-[:HAS_CREATOR]-(message:Message) WHERE message.creationDate < $endDate } AS messageCount\nWHERE messageCount < months\nWITH collect(zombie) AS zombies\nUNWIND zombies AS zombie\nOPTIONAL MATCH (zombie)<-[:HAS_CREATOR]-(:Message)<-[:LIKES]-(liker:Person)\nWHERE liker.creationDate < $endDate\nWITH zombie,\n     sum(CASE WHEN liker IS NULL THEN 0 ELSE 1 END) AS totalLikeCount,\n     sum(CASE WHEN liker IN zombies THEN 1 ELSE 0 END) AS zombieLikeCount\nRETURN zombie.id,\n       zombieLikeCount,\n       totalLikeCount,\n       CASE WHEN totalLikeCount = 0 THEN 0.0 ELSE toFloat(zombieLikeCount) / totalLikeCount END AS zombieScore\nORDER BY zombieScore DESC, zombie.id ASC\nLIMIT 100",
+   "caught": {
+    "d5": false,
+    "d3": false,
+    "d6": false,
+    "d1": false
+   }
+  },
+  {
+   "id": "Q05",
+   "equivalent": true,
+   "note": "WITH DISTINCT + count(*) -> count(DISTINCT [a, b, c])",
+   "base": "MATCH (country:Country {name: $country})\nMATCH (a:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(country)\nMATCH (a)-[k1:KNOWS]-(b:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(country)\nWHERE a.id < b.id\n  AND k1.creationDate >= $startDate AND k1.creationDate <= $endDate\nMATCH (b)-[k2:KNOWS]-(c:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(country)\nWHERE b.id < c.id\n  AND k2.creationDate >= $startDate AND k2.creationDate <= $endDate\nMATCH (a)-[k3:KNOWS]-(c)\nWHERE k3.creationDate >= $startDate AND k3.creationDate <= $endDate\nWITH DISTINCT a, b, c\nRETURN count(*) AS count",
+   "rewrite": "MATCH (country:Country {name: $country})\nMATCH (a:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(country)\nMATCH (a)-[k1:KNOWS]-(b:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(country)\nWHERE a.id < b.id\n  AND k1.creationDate >= $startDate AND k1.creationDate <= $endDate\nMATCH (b)-[k2:KNOWS]-(c:Person)-[:IS_LOCATED_IN]->(:City)-[:IS_PART_OF]->(country)\nWHERE b.id < c.id\n  AND k2.creationDate >= $startDate AND k2.creationDate <= $endDate\nMATCH (a)-[k3:KNOWS]-(c)\nWHERE k3.creationDate >= $startDate AND k3.creationDate <= $endDate\nRETURN count(DISTINCT [a, b, c]) AS count",
+   "caught": {
+    "d5": false,
+    "d3": false,
+    "d6": false,
+    "d1": false
+   }
+  },
+  {
+   "id": "Q06",
+   "equivalent": true,
+   "note": "count(DISTINCT message) -> size(collect(DISTINCT message))",
+   "base": "UNWIND [\n  {letter: 'A', tag: $tagA, day: $dateA},\n  {letter: 'B', tag: $tagB, day: $dateB}\n] AS param\nMATCH (:Tag {name: param.tag})<-[:HAS_TAG]-(message:Message)-[:HAS_CREATOR]->(person:Person)\nWHERE message.creationDate >= param.day\n  AND message.creationDate < param.day + duration({days: 1})\nWITH param.letter AS letter, person, count(DISTINCT message) AS messageCount\nWITH letter, collect(person) AS persons, collect(messageCount) AS messageCounts\nUNWIND range(0, size(persons) - 1) AS i\nWITH letter, persons, persons[i] AS person, messageCounts[i] AS messageCount\nWHERE COUNT { (person)-[:KNOWS]-(friend:Person) WHERE friend IN persons } <= $maxKnowsLimit\nWITH person,\n     sum(CASE WHEN letter = 'A' THEN messageCount ELSE 0 END) AS messageCountA,\n     sum(CASE WHEN letter = 'B' THEN messageCount ELSE 0 END) AS messageCountB\nWHERE messageCountA > 0 AND messageCountB > 0\nRETURN person.id, messageCountA, messageCountB\nORDER BY messageCountA + messageCountB DESC, person.id ASC\nLIMIT 20",
+   "rewrite": "UNWIND [\n  {letter: 'A', tag: $tagA, day: $dateA},\n  {letter: 'B', tag: $tagB, day: $dateB}\n] AS param\nMATCH (:Tag {name: param.tag})<-[:HAS_TAG]-(message:Message)-[:HAS_CREATOR]->(person:Person)\nWHERE message.creationDate >= param.day\n  AND message.creationDate < param.day + duration({days: 1})\nWITH param.letter AS letter, person, size(collect(DISTINCT message)) AS messageCount\nWITH letter, collect(person) AS persons, collect(messageCount) AS messageCounts\nUNWIND range(0, size(persons) - 1) AS i\nWITH letter, persons, persons[i] AS person, messageCounts[i] AS messageCount\nWHERE COUNT { (person)-[:KNOWS]-(friend:Person) WHERE friend IN persons } <= $maxKnowsLimit\nWITH person,\n     sum(CASE WHEN letter = 'A' THEN messageCount ELSE 0 END) AS messageCountA,\n     sum(CASE WHEN letter = 'B' THEN messageCount ELSE 0 END) AS messageCountB\nWHERE messageCountA > 0 AND messageCountB > 0\nRETURN person.id, messageCountA, messageCountB\nORDER BY messageCountA + messageCountB DESC, person.id ASC\nLIMIT 20",
+   "caught": {
+    "d5": false,
+    "d3": false,
+    "d1": false,
+    "d6": false
+   }
+  }
+ ]
+}

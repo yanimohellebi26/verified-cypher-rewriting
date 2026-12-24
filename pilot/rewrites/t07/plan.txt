@@ -1,0 +1,16 @@
+﻿EXPLAIN only (the query was not executed): estimated rows per operator
+ProduceResults  rows=None dbHits=None est=100.0  `person.id`, `person.firstName`, `person.lastName`, threadCount, messageCount
+  Top  rows=None dbHits=None est=100.0  messageCount DESC, `person.id` ASC LIMIT 100
+    EagerAggregation  rows=None dbHits=None est=2043.0  cache[person.id] AS `person.id`, cache[person.firstName] AS `person.firstName`, cache[person.lastName] AS `person.lastName`, size(roots) AS threadCoun
+      Apply  rows=None dbHits=None est=4173828.4  
+        Unwind  rows=None dbHits=None est=1296.9  CASE   WHEN size(roots) = $autoint_0 THEN $autolist_1   ELSE roots END AS root
+          CacheProperties  rows=None dbHits=None est=129.7  cache[person.id], cache[person.firstName], cache[person.lastName]
+            OrderedAggregation  rows=None dbHits=None est=129.7  person, collect(DISTINCT root) AS roots
+              OptionalExpand(All)  rows=None dbHits=None est=16819.4  (person)<-[anon_0:HAS_CREATOR]-(root) WHERE root:Post AND cache[root.creationDate] >= RuntimeConstant(datetime($startDate)) AND cache[root.creationDat
+                NodeByLabelScan  rows=None dbHits=None est=10295.0  person:Person
+        Optional  rows=None dbHits=None est=4173828.4  person, roots, root
+          SelectOrSemiApply  rows=None dbHits=None est=41738284.4  descendant = root
+            Filter  rows=None dbHits=None est=41738284.4  root IS NOT NULL
+              NodeIndexSeekByRange  rows=None dbHits=None est=55651045.9  RANGE INDEX descendant:Message(creationDate) WHERE creationDate >= RuntimeConstant(datetime($startDate)) AND creationDate <= RuntimeConstant(datetime(
+            VarLengthExpand(Into)  rows=None dbHits=None est=19.6  (descendant)-[anon_1:REPLY_OF*]->(root)
+              Argument  rows=None dbHits=None est=41738284.4  root, descendant, person, roots

@@ -1,0 +1,10 @@
+CypherTune
+Copyright 2026 Yani Mohellebi
+
+This product includes queries and query descriptions from the LDBC Social Network Benchmark, Business Intelligence
+workload (https://github.com/ldbc/ldbc_snb_bi and https://github.com/ldbc/ldbc_snb_docs), by the Linked Data Benchmark
+Council and its contributors. The queries are under the Apache License 2.0, the descriptions under CC BY 4.0.
+Modified copies: examples/ldbc, pilot/queries_light.md, pilot/queries_strong.md, pilot/rewrites, demo/cases.json.
+
+The demo page includes the fonts Commissioner and IBM Plex Mono, under the SIL Open Font License 1.1
+(demo/fonts/OFL-Commissioner.txt and demo/fonts/OFL-IBMPlexMono.txt).

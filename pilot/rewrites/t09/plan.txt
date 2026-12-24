@@ -1,0 +1,14 @@
+﻿rows returned: 100; total db hits: 67101
+ProduceResults  rows=100 dbHits=0 est=11.8  `relatedTag.name`, count
+  Top  rows=100 dbHits=0 est=11.8  count DESC, `relatedTag.name` ASC LIMIT 100
+    EagerAggregation  rows=1774 dbHits=2726 est=11.8  relatedTag.name AS `relatedTag.name`, count(DISTINCT comment) AS count
+      Filter  rows=2726 dbHits=2726 est=138.5  relatedTag:Tag
+        Expand(All)  rows=2726 dbHits=14072 est=138.5  (comment)-[anon_4:HAS_TAG]->(relatedTag)
+          Filter  rows=2637 dbHits=2637 est=110.7  comment:Comment
+            AntiSemiApply  rows=2637 dbHits=0 est=110.7  
+              Expand(All)  rows=3117 dbHits=18919 est=110.7  (anon_1)<-[anon_2:REPLY_OF]-(comment)
+                Filter  rows=1632 dbHits=1637 est=182.1  anon_1:Message
+                  Expand(All)  rows=1637 dbHits=1641 est=202.5  (tag)<-[anon_0:HAS_TAG]-(anon_1)
+                    NodeIndexSeek  rows=1 dbHits=2 est=1.0  RANGE INDEX tag:Tag(name) WHERE name = $tag
+              Expand(Into)  rows=0 dbHits=22741 est=0.0  (comment)-[anon_3:HAS_TAG]->(tag)
+                Argument  rows=3117 dbHits=0 est=110.7  tag, comment
