@@ -41,8 +41,8 @@ h2{font-size:1.3rem;line-height:1.25;letter-spacing:-.01em;margin:0 0 .75rem;fon
 .btn.go:hover{background:#000}
 .btn:active{transform:translateY(1px)}
 .why{font-size:1.125rem;margin:0 0 1.25rem;max-width:58ch}
-.rows{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:0 0 1.5rem}
-.rows>div{border-top:4px solid;padding-top:.5rem;min-width:0;overflow-x:auto}
+.rows{display:flex;flex-wrap:wrap;gap:1rem;margin:0 0 1.5rem}
+.rows>div{border-top:4px solid;padding-top:.5rem;flex:1 1 auto;min-width:calc(50% - .5rem);max-width:100%;overflow-x:auto}
 .rows .ra{border-color:var(--a)}.rows .rb{border-color:var(--b)}
 table{border-collapse:collapse;font:400 .875rem/1.4 Plex,monospace;margin-top:.4rem}
 th,td{text-align:left;padding:.2rem .9rem .2rem 0;vertical-align:top}
