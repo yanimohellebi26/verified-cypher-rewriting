@@ -4,6 +4,8 @@
 
 Verified LLM rewriting of Cypher queries for speed (Neo4j 5).
 
+**Live demo: <https://verified-cypher-rewriting.vercel.app>** (no account, no key)
+
 CypherTune takes a read-only Cypher query, asks a language model for faster formulations, and keeps a rewrite only if:
 
 1. it returns the same result as the original on the target database, for every parameter binding given;
@@ -17,9 +19,9 @@ which the optimisation pays off. "Tested" means that no counterexample was found
 
 ## Try it on 24 pairs of queries
 
-`python -m http.server -d demo` opens a page with 24 pairs of Cypher queries, 18 of them wrong rewrites.
+The [demo](https://verified-cypher-rewriting.vercel.app) shows 24 pairs of Cypher queries, 18 of them wrong rewrites.
 You say whether they always return the same rows, then you see the small graph that separates them and which checks
-caught it. The page has no server: Neo4j produced its data (`pilot/export_demo.py`), and the CI replays all of it.
+caught it. The page has no server (`python -m http.server -d demo` runs it locally): Neo4j produced its data (`pilot/export_demo.py`), and the CI replays all of it.
 
 ![A wrong rewrite, the five-node graph that separates it from the original, and the two results](docs/demo.png)
 
