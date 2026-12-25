@@ -57,12 +57,19 @@ Language models are called through Vertex AI. You need the Google Cloud CLI sign
 your project, and `CYPHERTUNE_GCLOUD` set to the path of `gcloud` if it is not the default. Models: `gemini-3.8-flash`
 and `gpt-oss-120b` (see `verifier/llm_cex.py`).
 
-You also need an **empty scratch Neo4j database**. It is wiped before every test graph, and CypherTune refuses to use a
-database that holds more than 5,000 nodes.
+One answer may take up to 600 seconds, retries included; `CYPHERTUNE_LLM_TIMEOUT` changes this limit. No call is logged
+unless `CYPHERTUNE_LLM_LOG` names a file; it then receives one JSON line per call (model, tokens, duration).
+
+You also need an **empty scratch Neo4j database**, because it is wiped before every test graph:
 
 ```
 docker run -d -p 127.0.0.1:7688:7687 -e NEO4J_AUTH=none neo4j:5.26
 ```
+
+Before the first wipe, CypherTune reads the identifier of both databases (`CALL db.info()`) and stops if they are the same
+one, however the two addresses are written. It also refuses a scratch database that already holds data, unless it has used
+it before (it leaves an index named `cyphertune_scratch` there) or you pass `--wipe-scratch`. It never wipes a database of
+more than 5,000 nodes.
 
 ## Use
 
@@ -74,13 +81,31 @@ cyphertune verify   original.cypher rewrite.cypher --params params.json --uri ..
 
 - `--params` takes a JSON object or a list of objects. ISO datetime strings become datetimes; `{"$date": "2012-01-01"}`
   gives a date.
+- `--cex-attempts 0` skips the search by language model: `verify` then needs no Google Cloud project.
 - `--notes` takes a text file with facts about the data that the schema does not show.
 - Examples on LDBC SNB are in `examples/ldbc/`.
+
+### What the status means
+
+| Status | Exit code | Meaning |
+|---|---:|---|
+| `tested` | 0 | the queries were compared on graphs that contain their patterns, every search asked for ran, and no difference was found |
+| `counterexample` | 1 | a graph on which the two queries return different results; the report gives it |
+| `inconclusive` | 3 | the checks say nothing: a query fails, a `MATCH` clause found nothing on any test graph, or the model did not answer |
+| `llm unavailable` | 3 | `optimize` could not reach the language model |
+
+`optimize` returns 2 when it has no rewrite to propose, and both commands return 2 on an error. An `inconclusive` report
+lists its reasons, and `optimize` never proposes such a rewrite. The report of `verify` also counts, for each `MATCH`
+clause, the test graphs on which it found something (`coverage`). The test graphs take their values from the comparisons
+of the query with a parameter or a literal (`p.id = $x`, `p.uid IN [1, 2]`, `r.rate > 1000.5`). A condition on a computed
+value, such as `p.score * 2 = 4000`, or on the elements of an `UNWIND` may stay out of reach, and the status is then
+`inconclusive`.
 
 ### MCP server
 
 `cyphertune-mcp` (stdio) exposes `get_schema`, `optimize_cypher` and `verify_rewrite`. Configure it with
-`CYPHERTUNE_URI`, `CYPHERTUNE_SCRATCH_URI`, `CYPHERTUNE_USER`, `CYPHERTUNE_PASSWORD` and `CYPHERTUNE_NOTES`.
+`CYPHERTUNE_URI`, `CYPHERTUNE_SCRATCH_URI`, `CYPHERTUNE_USER`, `CYPHERTUNE_PASSWORD` and `CYPHERTUNE_NOTES`. A call stops
+starting new work after 900 seconds (`CYPHERTUNE_MCP_SECONDS`).
 
 ## Layout
 
@@ -90,7 +115,18 @@ cyphertune verify   original.cypher rewrite.cypher --params params.json --uri ..
 | `verifier/` | small-graph generators (random, query-directed), LLM counterexample search, result comparison |
 | `pilot/` | the first three pilots: pre-registrations, queries, raw results and findings |
 | `demo/` | the demo page |
-| `tests/` | unit tests (`pytest`) |
+| `tests/` | unit tests, and end-to-end tests on two Neo4j databases with a fake language model |
+
+### Tests
+
+`pytest` alone runs the unit tests. The end-to-end tests need two empty databases, which they wipe:
+
+```
+pip install -e .[dev,mcp]
+docker run -d --rm -p 127.0.0.1:27687:7687 -e NEO4J_AUTH=none neo4j:5.26
+docker run -d --rm -p 127.0.0.1:27688:7687 -e NEO4J_AUTH=none neo4j:5.26
+CYPHERTUNE_TEST_TARGET=bolt://127.0.0.1:27687 CYPHERTUNE_TEST_SCRATCH=bolt://127.0.0.1:27688 pytest
+```
 
 ## Pilots
 
