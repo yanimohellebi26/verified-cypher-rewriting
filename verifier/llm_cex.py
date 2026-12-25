@@ -8,12 +8,15 @@ execution outcome is fed back for the next attempt.
 from __future__ import annotations
 
 import datetime as dt
+import http.client
 import json
+import math
 import os
 import pathlib
 import re
 import subprocess
 import time
+import urllib.error
 import urllib.request
 
 from .schema import ACTIVE as S
@@ -27,55 +30,79 @@ MODELS = {
     "gpt-oss-120b": ("openai", "us-central1", "openai/gpt-oss-120b-maas"),
     "deepseek-v4.1-flash": ("openai", "global", "deepseek-ai/deepseek-v4.1-flash-maas"),
 }
-LOG = ROOT / "pilot" / "llm_calls.jsonl"
+# JSON Lines file that receives one line per call (model, tokens, seconds); no log by default
+LOG = os.environ.get("CYPHERTUNE_LLM_LOG", "")
+# longest wait for one answer. In the pilots 99 of the 172 Gemini calls took more than 120 s and the longest took 514 s
+# (pilot/llm_calls.jsonl)
+CALL_SECONDS = float(os.environ.get("CYPHERTUNE_LLM_TIMEOUT", "600"))
 # Gemini 3 models ignore a thinking token budget and count thinking against the output limit: set a thinking level and a
 # large output limit so that the answer is never cut
 THINKING_LEVEL = os.environ.get("CYPHERTUNE_THINKING_LEVEL", "medium")
 _token = {"value": None, "t": 0.0}
 
 
+class LLMUnavailable(RuntimeError):
+    """The language model cannot be reached, or gave no answer. The message is meant for the user."""
+
+
 def token(force: bool = False) -> str:
     if not PROJECT:
-        raise RuntimeError("set CYPHERTUNE_GCP_PROJECT to your Google Cloud project")
+        raise LLMUnavailable("set CYPHERTUNE_GCP_PROJECT to your Google Cloud project")
     if force or time.time() - _token["t"] > 1500 or not _token["value"]:
-        out = subprocess.run([GCLOUD, "auth", "print-access-token"], capture_output=True, text=True, shell=False)
+        try:
+            out = subprocess.run([GCLOUD, "auth", "print-access-token"], capture_output=True, text=True, shell=False, timeout=60)
+        except subprocess.TimeoutExpired:
+            raise LLMUnavailable("gcloud did not return an access token within 60 s") from None
+        except OSError as e:
+            raise LLMUnavailable(f"cannot run {GCLOUD} ({e.strerror}): set CYPHERTUNE_GCLOUD to the path of gcloud") from None
         tok = out.stdout.strip().splitlines()[-1] if out.stdout.strip() else ""
         if not tok.startswith("ya29."):
-            raise RuntimeError(f"gcloud did not return an access token: {(out.stderr or out.stdout)[:300]}")
+            raise LLMUnavailable("gcloud did not return an access token: "
+                                 f"{(out.stderr or 'run `gcloud auth login`').strip()[:300]}")
         _token["value"], _token["t"] = tok, time.time()
     return _token["value"]
 
 
-def _post(url: str, body: dict) -> dict:
+def ready(models) -> None:
+    """Raise LLMUnavailable now rather than after the first queries have run."""
+    for m in models:
+        if m not in MODELS:
+            raise LLMUnavailable(f"unknown model {m!r}; known models: {', '.join(MODELS)}")
+    token()
+
+
+def _post(url: str, body: dict, deadline: float | None = None) -> dict:
+    """One answer, retries included, within CALL_SECONDS and before `deadline` (time.monotonic)."""
     data = json.dumps(body).encode()
-    last = None
+    end = min(time.monotonic() + CALL_SECONDS, deadline or math.inf)
+    last, refresh = "no answer in time", False
     for attempt in range(5):
+        if time.monotonic() >= end:
+            break
         req = urllib.request.Request(url, data=data, method="POST", headers={
-            "Authorization": f"Bearer {token(force=attempt > 0 and isinstance(last, PermissionError))}",
+            "Authorization": f"Bearer {token(force=refresh)}",
             "x-goog-user-project": PROJECT, "Content-Type": "application/json", "User-Agent": "cyphertune-research/0.1"})
+        refresh = False
         try:
-            with urllib.request.urlopen(req, timeout=900) as r:
+            with urllib.request.urlopen(req, timeout=max(1.0, end - time.monotonic())) as r:
                 return json.loads(r.read())
         except urllib.error.HTTPError as e:
-            msg = e.read().decode(errors="replace")[:500]
-            if e.code == 401 and attempt < 4:
-                last = PermissionError(msg)
-                time.sleep(5)
-                continue
-            if e.code in (429, 500, 502, 503) and attempt < 4:
-                last = e
-                time.sleep(15 * (attempt + 1))
-                continue
-            raise RuntimeError(f"HTTP {e.code}: {msg}") from None
-        except (TimeoutError, urllib.error.URLError, ConnectionError) as e:
-            if attempt < 2:
-                last = e
-                time.sleep(10)
-                continue
-            raise
+            last = f"HTTP {e.code}: {e.read().decode(errors='replace')[:500]}"
+            if e.code not in (401, 429, 500, 502, 503):
+                break
+            refresh = e.code == 401
+            wait = 5 if refresh else 15 * (attempt + 1)
+        except (OSError, http.client.HTTPException, ValueError) as e:     # network, timeout, answer that is not JSON
+            last = f"{type(e).__name__}: {e}"
+            wait = 10
+        if time.monotonic() + wait >= end:
+            break
+        time.sleep(wait)
+    raise LLMUnavailable(last)
 
 
-def chat(model: str, messages: list[dict], max_tokens: int = 16384, json_mode: bool = False) -> tuple[str, dict]:
+def chat(model: str, messages: list[dict], max_tokens: int = 16384, json_mode: bool = False,
+         deadline: float | None = None) -> tuple[str, dict]:
     kind, loc, name = MODELS[model]
     host = "aiplatform.googleapis.com" if loc == "global" else f"{loc}-aiplatform.googleapis.com"
     t0 = time.time()
@@ -89,22 +116,30 @@ def chat(model: str, messages: list[dict], max_tokens: int = 16384, json_mode: b
         # output limit (65k tokens, 8 minutes) on counterexample prompts
         if system:
             body["systemInstruction"] = {"parts": [{"text": system}]}
-        r = _post(f"https://{host}/v1/projects/{PROJECT}/locations/{loc}/publishers/google/models/{name}:generateContent", body)
-        text = "".join(p.get("text", "") for p in r["candidates"][0]["content"].get("parts", []))
+        r = _post(f"https://{host}/v1/projects/{PROJECT}/locations/{loc}/publishers/google/models/{name}:generateContent", body, deadline)
+        answer = (r.get("candidates") or [{}])[0]
+        finish = answer.get("finishReason")
+        text = "".join(p.get("text", "") for p in (answer.get("content") or {}).get("parts") or [])
+        finish = finish or (r.get("promptFeedback") or {}).get("blockReason")
         u = r.get("usageMetadata", {})
         usage = {"in": u.get("promptTokenCount"), "out": u.get("candidatesTokenCount"), "thoughts": u.get("thoughtsTokenCount"),
-                 "version": r.get("modelVersion"), "truncated": r["candidates"][0].get("finishReason") == "MAX_TOKENS"}
+                 "version": r.get("modelVersion"), "truncated": finish == "MAX_TOKENS"}
     else:
         r = _post(f"https://{host}/v1/projects/{PROJECT}/locations/{loc}/endpoints/openapi/chat/completions",
-                  {"model": name, "messages": messages, "max_tokens": max_tokens, "temperature": 1.0})
+                  {"model": name, "messages": messages, "max_tokens": max_tokens, "temperature": 1.0}, deadline)
         # no response_format here: the JSON mode of gpt-oss on Vertex AI returns malformed text
-        text = r["choices"][0]["message"].get("content") or ""
+        answer = (r.get("choices") or [{}])[0]
+        finish = answer.get("finish_reason")
+        text = (answer.get("message") or {}).get("content") or ""
         u = r.get("usage", {})
         usage = {"in": u.get("prompt_tokens"), "out": u.get("completion_tokens"), "version": r.get("model"),
-                 "truncated": r["choices"][0].get("finish_reason") == "length"}
+                 "truncated": finish == "length"}
     usage["seconds"] = round(time.time() - t0, 1)
-    with open(LOG, "a", encoding="utf-8") as fh:
-        fh.write(json.dumps({"t": dt.datetime.now().isoformat(timespec="seconds"), "model": model, **usage}) + "\n")
+    if LOG:
+        with open(LOG, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"t": dt.datetime.now().isoformat(timespec="seconds"), "model": model, **usage}) + "\n")
+    if not text and finish not in ("STOP", "stop", "MAX_TOKENS", "length"):       # blocked, filtered, empty response
+        raise LLMUnavailable(f"{model} returned no text (finish reason: {finish or 'none given'})")
     return text, usage
 
 
@@ -222,42 +257,41 @@ def to_graph(obj: dict) -> tuple[Graph, list[str]]:
 
 
 def _cast_params(proposed: dict, binding: dict) -> dict:
-    out = dict(binding)
-    for k, v in (proposed or {}).items():
-        if k not in binding:
-            continue
-        ref = binding[k]
-        if isinstance(ref, dt.datetime):
-            d = _to_dt(v)
-            if d:
-                out[k] = d
-        elif isinstance(ref, bool):
-            pass
-        elif isinstance(ref, int) and isinstance(v, (int, float)):
-            out[k] = int(v)
-        elif isinstance(ref, list) and isinstance(v, list):
-            out[k] = [type(ref[0])(x) for x in v] if ref else v
-        elif isinstance(ref, str) and isinstance(v, str):
-            out[k] = v
-    return out
+    """`binding` with the values proposed by the model, converted to the types of `binding`."""
+    return {k: _cast(proposed[k], ref) if k in (proposed or {}) else ref for k, ref in binding.items()}
 
 
-def _jsonable(params: dict) -> str:
-    return json.dumps({k: (v.isoformat().replace("+00:00", "Z") if isinstance(v, dt.datetime) else v) for k, v in params.items()})
+def _cast(v, ref):
+    """`v` with the type of `ref`; `ref` itself when `v` cannot have it."""
+    if isinstance(ref, dt.date):                # a datetime is a date
+        d = _to_dt(v)
+        return ref if d is None else d if isinstance(ref, dt.datetime) else d.date()
+    if isinstance(ref, (int, float)) and not isinstance(ref, bool):
+        return type(ref)(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else ref
+    if isinstance(ref, list) and isinstance(v, list):
+        return [_cast(x, ref[0]) for x in v] if ref else v
+    return v if isinstance(ref, str) and isinstance(v, str) else ref
+
+
+def jsonable(params: dict) -> str:
+    """The binding as JSON, with datetimes and dates in ISO format."""
+    return json.dumps(params, default=lambda v: v.isoformat().replace("+00:00", "Z") if isinstance(v, dt.date) else str(v))
 
 
 def _rows_preview(rows, n=5) -> str:
     return json.dumps([list(r) for r in rows[:n]], default=str)[:600]
 
 
-def search(session, model: str, base: str, rw: str, binding: dict, run_pair, attempts: int = 5) -> dict:
+def search(session, model: str, base: str, rw: str, binding: dict, run_pair, attempts: int = 5,
+           deadline: float | None = None) -> dict:
+    """`attempts` in the result counts the answers received; `compared` those on which both queries ran."""
     messages = [{"role": "system", "content": system_prompt()},
-                {"role": "user", "content": USER.format(a=base, b=rw, params=_jsonable(binding))}]
+                {"role": "user", "content": USER.format(a=base, b=rw, params=jsonable(binding))}]
     log = []
     i, retries = 0, 0
     while i < attempts:
         try:
-            text, usage = chat(model, messages, json_mode=True)
+            text, usage = chat(model, messages, json_mode=True, deadline=deadline)
         except Exception as e:
             log.append({"attempt": i, "error": str(e)[:300]})
             break
@@ -289,10 +323,10 @@ def search(session, model: str, base: str, rw: str, binding: dict, run_pair, att
         entry.update({"differ": rec.get("differ"), "verdict": rec.get("verdict"), "error": rec.get("error")})
         log.append(entry)
         if rec.get("differ"):
-            return {"found": True, "attempts": i, "log": log,
+            return {"found": True, "attempts": i, "compared": _compared(log), "log": log,
                     "graph": {"nodes": [[n["kind"], {k: str(v) for k, v in n["props"].items()}] for n in g.nodes],
                               "rels": [[r["type"], r["src"], r["dst"]] for r in g.rels]},
-                    "params": _jsonable(params), "_graph": g, "_params": params}
+                    "params": jsonable(params), "_graph": g, "_params": params}
         if rec.get("error") or rec.get("differ") is None:
             fb = f"Executing the queries on your graph failed: {rec.get('error')}."
         else:
@@ -304,7 +338,11 @@ def search(session, model: str, base: str, rw: str, binding: dict, run_pair, att
         messages += [{"role": "assistant", "content": text[:4000]},
                      {"role": "user", "content": fb + " Construct a different graph (and parameters if useful) on which "
                                                       "the results differ. Answer with the JSON object only."}]
-    return {"found": False, "attempts": len(log), "log": log}
+    return {"found": False, "attempts": i, "compared": _compared(log), "log": log}
+
+
+def _compared(log: list[dict]) -> int:
+    return sum(e.get("differ") is not None for e in log)
 
 
 def run_cases(a, cases, scratch_uri, run_pair, write, witness_graph):

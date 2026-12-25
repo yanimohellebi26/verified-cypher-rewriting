@@ -58,14 +58,14 @@ def _extract(text: str) -> list[dict]:
 
 
 def propose(model: str, schema_text: str, query: str, params_json: str, timing: str, plan_kind: str, plan_text: str,
-            k: int = 4, feedback: str = "") -> tuple[list[dict], dict]:
+            k: int = 4, feedback: str = "", deadline: float | None = None) -> tuple[list[dict], dict]:
     messages = [{"role": "system", "content": SYSTEM},
                 {"role": "user", "content": USER.format(schema=schema_text, query=query, params=params_json,
                                                         timing=timing, plan_kind=plan_kind, plan=plan_text, k=k,
                                                         feedback=("\n" + feedback + "\n") if feedback else "")}]
     usage_all = {"calls": 0, "seconds": 0.0, "in": 0, "out": 0}
     for attempt in range(2):
-        text, usage = chat(model, messages, max_tokens=16384, json_mode=True)
+        text, usage = chat(model, messages, max_tokens=16384, json_mode=True, deadline=deadline)
         usage_all["calls"] += 1
         usage_all["seconds"] += usage.get("seconds") or 0
         usage_all["in"] += usage.get("in") or 0
