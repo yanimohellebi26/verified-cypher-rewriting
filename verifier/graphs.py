@@ -9,6 +9,7 @@ import random
 import re
 from dataclasses import dataclass, field
 
+from .predicates import fitting, wanted_values
 from .schema import ACTIVE as S
 
 UTC = dt.timezone.utc
@@ -46,6 +47,7 @@ class Pools:
     datetimes: list[dt.datetime]
     ints: list[int]
     lists: list[list[str]]
+    wanted: dict[str, list] = field(default_factory=dict)   # property -> values that the query compares it with
 
     @classmethod
     def from_query(cls, text: str, params: dict, rng: random.Random) -> "Pools":
@@ -55,6 +57,8 @@ class Pools:
                 strings.append(v)
             elif isinstance(v, dt.datetime):
                 dts.append(v)
+            elif isinstance(v, dt.date):
+                dts.append(dt.datetime(v.year, v.month, v.day, tzinfo=UTC))
             elif isinstance(v, bool):
                 pass
             elif isinstance(v, int):
@@ -74,10 +78,14 @@ class Pools:
                         boundary.append(d + sign * delta - eps)
         spread = [base[0] + dt.timedelta(days=rng.randint(-400, 400), seconds=rng.randint(0, 86399)) for _ in range(12)]
         return cls(strings or ["x"], sorted(set(boundary)) + spread, sorted(set(ints + [0, 1, 2, 10, 40, 80, 160])),
-                   lists or [["en"]])
+                   lists or [["en"]], wanted_values(text, params))
 
 
 def _value(ptype: str, name: str, pools: Pools, rng: random.Random, boundary_bias: float):
+    if name in pools.wanted and rng.random() < 0.5:
+        exact = fitting(pools.wanted[name], ptype)
+        if exact:
+            return rng.choice(exact)
     if ptype == S.DT:
         if rng.random() < boundary_bias:
             return rng.choice(pools.datetimes[: max(1, len(pools.datetimes) - 12)])
@@ -105,12 +113,16 @@ def random_graph(pools: Pools, rng: random.Random, scale: float = 1.0, boundary_
     g, k = Graph(), 0
     kinds = list(S.sizes)
     for kind, n in S.sizes.items():
+        ids = fitting(pools.wanted.get("id", []), S.NODE_KINDS[kind][1].get("id", ""))   # each used at most once per kind
+        rng.shuffle(ids)
         for i in range(max(1, round(n * scale))):
             props = {}
             for p, t in S.NODE_KINDS[kind][1].items():
                 if p == "id" and t in (S.INT, S.STR):
                     v = 1000 * (kinds.index(kind) + 1) + i
                     props[p] = v if t == S.INT else f"id{v}"
+                    if ids and rng.random() < 0.6:
+                        props[p] = ids.pop()
                 else:
                     v = _value(t, p, pools, rng, boundary_bias)
                     if v is not None:
@@ -331,14 +343,14 @@ def load(session, g: Graph) -> None:
     for n in g.nodes:
         groups.setdefault(tuple(S.labels_of(n["kind"])), []).append({"k": n["k"], "props": n["props"]})
     for labels, rows in groups.items():
-        session.run(f"UNWIND $rows AS row CREATE (n:{':'.join(labels)}) SET n = row.props, n._k = row.k",
+        session.run(f"UNWIND $rows AS row CREATE (n:{':'.join(f'`{l}`' for l in labels)}) SET n = row.props, n._k = row.k",
                     rows=rows).consume()
     by_type: dict[str, list] = {}
     for r in g.rels:
         by_type.setdefault(r["type"], []).append({"s": r["src"], "d": r["dst"],
                                                   "props": {k: v for k, v in r["props"].items() if v is not None}})
     for typ, rows in by_type.items():
-        session.run(f"UNWIND $rows AS row MATCH (a {{_k: row.s}}), (b {{_k: row.d}}) CREATE (a)-[r:{typ}]->(b) "
+        session.run(f"UNWIND $rows AS row MATCH (a {{_k: row.s}}), (b {{_k: row.d}}) CREATE (a)-[r:`{typ}`]->(b) "
                     f"SET r = row.props", rows=rows).consume()
     session.run("MATCH (n) REMOVE n._k").consume()
 

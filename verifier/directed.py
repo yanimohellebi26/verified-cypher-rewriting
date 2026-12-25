@@ -14,8 +14,9 @@ import random
 import re
 from dataclasses import dataclass, field
 
-from .schema import ACTIVE as S
 from .graphs import Graph, Pools
+from .predicates import UNITS, boundary_values, equalities, evaluate, fit, fitting, map_entries, strip_comments
+from .schema import ACTIVE as S
 
 NODE_RE = r"\(\s*([A-Za-z_][A-Za-z0-9_]*)?\s*((?::\s*[A-Za-z_][A-Za-z0-9_]*\s*)*)(\{[^{}]*\})?\s*\)"
 REL_RE = r"(<)?-\s*(?:\[\s*([A-Za-z_][A-Za-z0-9_]*)?\s*((?::\s*[A-Za-z_|:]+)?)\s*(\*\s*\d*\s*(?:\.\.\s*\d*)?)?\s*(\{[^{}]*\})?\s*\])?\s*-(>)?"
@@ -36,6 +37,8 @@ class PRel:
     direction: str       # "->", "<-" or "-"
     vmin: int = 1
     vmax: int | None = 1  # None = unbounded
+    var: str | None = None
+    props: dict = field(default_factory=dict)   # property -> raw expression text
 
 
 @dataclass
@@ -43,19 +46,11 @@ class Pattern:
     nodes: list[PNode] = field(default_factory=list)
     rels: list[PRel] = field(default_factory=list)
     context: str = "match"   # "match", "optional" (OPTIONAL MATCH) or "negated" (under NOT)
-
-
-def _props(text: str | None) -> dict:
-    if not text:
-        return {}
-    out = {}
-    for k, v in re.findall(r"([A-Za-z_][A-Za-z0-9_]*)\s*:\s*([^,}]+)", text[1:-1]):
-        out[k] = v.strip()
-    return out
+    query: int = 0           # 0 = original, 1 = rewrite
 
 
 def parse_patterns(text: str) -> list[Pattern]:
-    text = re.sub(r"//[^\n]*", "", text)
+    text = strip_comments(text)
     node_re, rel_re = re.compile(NODE_RE), re.compile(REL_RE)
     pats, pos = [], 0
     while True:
@@ -68,7 +63,7 @@ def parse_patterns(text: str) -> list[Pattern]:
             pat.context = "negated"
         elif re.search(r"\bOPTIONAL\s+MATCH\s+$", before, flags=re.I):
             pat.context = "optional"
-        pat.nodes.append(PNode(m.group(1), re.findall(r"[A-Za-z_][A-Za-z0-9_]*", m.group(2) or ""), _props(m.group(3))))
+        pat.nodes.append(PNode(m.group(1), re.findall(r"[A-Za-z_][A-Za-z0-9_]*", m.group(2) or ""), map_entries(m.group(3))))
         pos = m.end()
         while True:
             r = rel_re.match(text, pos)
@@ -89,8 +84,9 @@ def parse_patterns(text: str) -> list[Pattern]:
                 else:
                     vmin, vmax = 1, None
             direction = "<-" if r.group(1) else ("->" if r.group(6) else "-")
-            pat.nodes.append(PNode(n.group(1), re.findall(r"[A-Za-z_][A-Za-z0-9_]*", n.group(2) or ""), _props(n.group(3))))
-            pat.rels.append(PRel(types, len(pat.nodes) - 2, len(pat.nodes) - 1, direction, vmin, vmax))
+            pat.nodes.append(PNode(n.group(1), re.findall(r"[A-Za-z_][A-Za-z0-9_]*", n.group(2) or ""), map_entries(n.group(3))))
+            pat.rels.append(PRel(types, len(pat.nodes) - 2, len(pat.nodes) - 1, direction, vmin, vmax,
+                                 r.group(2), map_entries(r.group(5))))
             pos = n.end()
         if pat.rels or pat.nodes[0].labels:
             pats.append(pat)
@@ -99,13 +95,9 @@ def parse_patterns(text: str) -> list[Pattern]:
 
 def used_properties(text: str) -> dict[str, set[str]]:
     out: dict[str, set[str]] = {}
-    for var, prop in re.findall(r"\b([a-z][A-Za-z0-9_]*)\.([a-z][A-Za-z0-9_]*)\b", text):
+    for var, prop in re.findall(r"\b([A-Za-z_][A-Za-z0-9_]*)\.([A-Za-z_][A-Za-z0-9_]*)\b", text):
         out.setdefault(var, set()).add(prop)
     return out
-
-
-_UNITS = {"days": dt.timedelta(days=1), "hours": dt.timedelta(hours=1), "minutes": dt.timedelta(minutes=1),
-          "months": dt.timedelta(days=30), "years": dt.timedelta(days=365)}
 
 
 def durations(text: str, params: dict) -> list[dt.timedelta]:
@@ -114,38 +106,8 @@ def durations(text: str, params: dict) -> list[dt.timedelta]:
     for unit, amount in re.findall(r"\b(days|hours|minutes|months|years)\s*:\s*(\$?[A-Za-z0-9_]+)", text):
         n = params.get(amount[1:]) if amount.startswith("$") else (int(amount) if amount.isdigit() else None)
         if isinstance(n, int) and not isinstance(n, bool):
-            out.add(n * _UNITS[unit])
+            out.add(n * UNITS[unit])
     return sorted(out)
-
-
-def boundary_values(text: str, params: dict) -> dict[tuple[str, str], list]:
-    """(variable, property) -> values that sit exactly on a comparison with a parameter in the query text,
-    e.g. `m.creationDate < $date + duration({days: 1})` gives date + 1 day (and 1 ms either side)."""
-    out: dict[tuple[str, str], list] = {}
-    term = r"(\$[A-Za-z_][A-Za-z0-9_]*)\s*(?:([+-])\s*duration\(\{\s*(\w+)\s*:\s*(\$?\w+)\s*\}\))?"
-    pats = [(re.compile(r"\b([a-z]\w*)\.(\w+)\s*(?:<=|>=|<>|<|>|=)\s*" + term), False),
-            (re.compile(term + r"\s*(?:<=|>=|<>|<|>|=)\s*([a-z]\w*)\.(\w+)\b"), True)]
-    for rx, rev in pats:
-        for m in rx.finditer(text):
-            if rev:
-                p, sign, unit, amount, var, prop = m.groups()
-            else:
-                var, prop, p, sign, unit, amount = m.groups()
-            v = params.get(p[1:])
-            if v is None:
-                continue
-            if isinstance(v, dt.datetime):
-                if unit:
-                    n = params.get(amount[1:]) if amount.startswith("$") else (int(amount) if amount.isdigit() else None)
-                    if isinstance(n, int) and unit in _UNITS:
-                        v = v + (n * _UNITS[unit] if sign == "+" else -n * _UNITS[unit])
-                vals = [v, v + dt.timedelta(milliseconds=1), v - dt.timedelta(milliseconds=1)]
-            elif isinstance(v, int) and not isinstance(v, bool):
-                vals = [v, v - 1, v + 1]
-            else:
-                vals = [v]
-            out.setdefault((var, prop), []).extend(vals)
-    return out
 
 
 # ---------------------------------------------------------------------------
@@ -177,25 +139,30 @@ class Builder:
     def __init__(self, base: str, rewrite: str, params: dict, rng: random.Random, pools: Pools):
         self.text = base + "\n" + rewrite
         self.params, self.rng, self.pools = params, rng, pools
-        self.patterns = parse_patterns(base) + parse_patterns(rewrite)
+        self.patterns = parse_patterns(base)
+        for pat in parse_patterns(rewrite):
+            pat.query = 1
+            self.patterns.append(pat)
         self.used = used_properties(self.text)
         self.bounds = boundary_values(self.text, params)
+        self.equal = equalities(self.text, params)
+        self.anchor_ids: set[tuple] = set()      # (kind, id) taken from the queries, not generated
         self.durs = durations(self.text, params)
         self.ints = sorted({v + d for v in params.values() if isinstance(v, int) and not isinstance(v, bool)
                             for d in (-1, 0, 1)} | {0, 1, 5, 40, 80, 160})
 
     # -- values -------------------------------------------------------------------
     def value_of(self, expr: str, ptype: str, prop: str):
-        expr = expr.strip()
-        m = re.fullmatch(r"\$([A-Za-z_][A-Za-z0-9_]*)", expr)
-        if m and m.group(1) in self.params:
-            return self.params[m.group(1)]
-        m = re.fullmatch(r"'([^']*)'|\"([^\"]*)\"", expr)
-        if m:
-            return m.group(1) if m.group(1) is not None else m.group(2)
-        if re.fullmatch(r"-?\d+", expr):
-            return int(expr)
-        return self.random_value(ptype, prop)
+        v = evaluate(expr, self.params)
+        if v is None:
+            return self.random_value(ptype, prop)
+        exact = fit(v, ptype)
+        return v if exact is None else exact
+
+    def compared_value(self, var: str | None, prop: str, ptype: str):
+        """A value taken from the comparisons of `var.prop` in the queries, most of the time; else a random value."""
+        exact = fitting(self.bounds.get((var, prop), []), ptype)
+        return self.rng.choice(exact) if exact and self.rng.random() < 0.6 else self.random_value(ptype, prop)
 
     def random_value(self, ptype: str, prop: str):
         rng, pools = self.rng, self.pools
@@ -215,28 +182,32 @@ class Builder:
 
     # -- instantiation ----------------------------------------------------------------
     def instantiate(self, depth_choice: str) -> tuple[Graph, list[dict]]:
-        """One instance of every pattern; nodes with the same variable, or with the same anchor property map, are shared."""
+        """One instance of every pattern; nodes with the same variable, or with the same anchor property map, are shared.
+        An equality of the WHERE clause (`p.id = $x`) is, most of the time, treated as if it were written in the map."""
         g = Graph()
         by_var: dict[str, int] = {}
-        by_anchor: dict[tuple, int] = {}
+        by_anchor: dict[tuple, tuple[int, int]] = {}
+        kept = {(prop, term): self.rng.random() < 0.85 for (_, prop), term in sorted(self.equal.items())}
         pattern_rels: list[dict] = []
 
-        def new_node(kinds: list[str], pnode: PNode | None) -> int:
+        def new_node(kinds: list[str], var: str | None, wanted: dict) -> int:
             kind = self.rng.choice(kinds)
             k = len(g.nodes)
             types = S.NODE_KINDS[kind][1]
             props = with_id({}, kind, 10_000 + k)
-            if pnode is not None:
-                for p, expr in pnode.props.items():
-                    if p in types:
-                        props[p] = self.value_of(expr, types[p], p)
-                for p in self.used.get(pnode.var or "", ()):
-                    if p in types and p not in props and self.rng.random() > 0.08:
-                        exact = self.bounds.get((pnode.var, p))
-                        if exact and self.rng.random() < 0.6:
-                            props[p] = self.rng.choice(exact)
-                        else:
-                            props[p] = self.random_value(types[p], p)
+            for p, expr in wanted.items():
+                if p in types:
+                    props[p] = self.value_of(expr, types[p], p)
+            if "id" in types and "id" not in wanted:
+                ids = fitting(self.bounds.get((var, "id"), []), types["id"])
+                ids = [v for v in ids if all(n["kind"] != kind or n["props"].get("id") != v for n in g.nodes)]
+                if ids and self.rng.random() < 0.8:
+                    props["id"] = self.rng.choice(ids)
+            if props.get("id") not in (None, *with_id({}, kind, 10_000 + k).values()):
+                self.anchor_ids.add((kind, str(props["id"])))
+            for p in sorted(self.used.get(var or "", ())):
+                if p in types and p not in props and self.rng.random() > 0.08:
+                    props[p] = self.compared_value(var, p, types[p])
             g.nodes.append({"k": k, "kind": kind, "props": props})
             return k
 
@@ -261,20 +232,26 @@ class Builder:
                         left_ok |= set(cands[r.left]); right_ok |= set(cands[r.right])
                     cands[r.left] = [k for k in cands[r.left] if k in left_ok] or cands[r.left]
                     cands[r.right] = [k for k in cands[r.right] if k in right_ok] or cands[r.right]
+            if not all(cands):        # a label that the schema does not have: no conforming graph contains this pattern
+                continue
             ids = []
             for n, cand in zip(pat.nodes, cands):
-                anchor = tuple(sorted(n.props.items())) if n.props else None
+                equal = {p: term for (var, p), term in self.equal.items() if var == n.var and kept[(p, term)]}
+                wanted = {**equal, **n.props}
+                anchor = tuple(sorted(wanted.items())) if wanted else None
                 if n.var and n.var in by_var and g.nodes[by_var[n.var]]["kind"] in cand:
                     ids.append(by_var[n.var])
                     continue
-                if anchor and (tuple(n.labels), anchor) in by_anchor:
-                    ids.append(by_anchor[(tuple(n.labels), anchor)])
+                # two variables of the same query may be two nodes with equal values, unless the value is an id
+                shared, query = by_anchor.get((tuple(n.labels), anchor), (None, None))
+                if anchor and shared is not None and (n.props or "id" in wanted or query != pat.query):
+                    ids.append(shared)
                     continue
-                k = new_node(cand, n)
+                k = new_node(cand, n.var, wanted)
                 if n.var:
                     by_var[n.var] = k
                 if anchor:
-                    by_anchor[(tuple(n.labels), anchor)] = k
+                    by_anchor[(tuple(n.labels), anchor)] = (k, pat.query)
                 ids.append(k)
             if depth_choice == "zero":       # a zero-length segment makes both endpoints the same node
                 for r in pat.rels:
@@ -326,7 +303,8 @@ class Builder:
         if not options:
             return
         typ, s, d, rprops = self.rng.choice(options)
-        props = {p: self.random_value(t, p) for p, t in rprops.items()}
+        props = {p: self.value_of(r.props[p], t, p) if p in r.props else self.compared_value(r.var, p, t)
+                 for p, t in rprops.items()}
         rel = {"type": typ, "src": s, "dst": d, "props": props}
         g.rels.append(rel)
         out.append(rel)
@@ -334,7 +312,7 @@ class Builder:
     # -- background ---------------------------------------------------------------------
     def background(self, g: Graph, n_rels: int):
         """A few extra schema-conforming relationships between existing nodes (noise around the pattern)."""
-        for _ in range(n_rels):
+        for _ in range(n_rels if S.REL_KINDS else 0):
             typ, ss, ds, rprops = self.rng.choice(S.REL_KINDS)
             srcs = [n for n in g.nodes if n["kind"] in ss]
             dsts = [n for n in g.nodes if n["kind"] in ds]
@@ -475,7 +453,15 @@ def generate(base: str, rewrite: str, params: dict, rng: random.Random) -> tuple
             anchors[n["k"]] = same[0]["k"] if same and "name" in n["props"] and n["props"]["name"] in pools.strings else None
         remap = {}
         for n in g2.nodes:
-            if anchors[n["k"]] is not None:
+            anchored = (n["kind"], str(n["props"].get("id"))) in b.anchor_ids
+            twin = next((m["k"] for m in g.nodes if anchored and m["kind"] == n["kind"]
+                         and m["props"].get("id") == n["props"]["id"]), None)
+            if twin is not None:             # the same id: the same node
+                remap[n["k"]] = twin
+            elif anchored:
+                remap[n["k"]] = len(g.nodes)
+                g.nodes.append({**n, "k": len(g.nodes)})
+            elif anchors[n["k"]] is not None:
                 remap[n["k"]] = anchors[n["k"]]
             else:
                 remap[n["k"]] = len(g.nodes)
