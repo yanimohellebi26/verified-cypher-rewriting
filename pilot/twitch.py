@@ -6,6 +6,7 @@
 
 `run` sends the frozen rewrites of pilot/twitch/rewrites.json through the optimisation loop of CypherTune, in the place
 of the answers of a language model. .github/workflows/pilot-twitch.yml runs both steps on a fresh machine.
+Findings: FINDINGS_T.md.
 """
 from __future__ import annotations
 

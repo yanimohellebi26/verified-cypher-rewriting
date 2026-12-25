@@ -1,0 +1,897 @@
+[
+ {
+  "id": "T04",
+  "status": "no verified rewrite",
+  "reason": null,
+  "chosen": null,
+  "speedup": null,
+  "timing": null,
+  "original": {
+   "seconds": [
+    9.457853917999998
+   ],
+   "timeouts": [
+    false
+   ],
+   "rows": [
+    1
+   ],
+   "plan_kind": "PROFILE",
+   "db_hits": 20066932
+  },
+  "verification": null,
+  "candidates": [
+   {
+    "id": "C1",
+    "round": 1,
+    "idea": "Users with fewer than two CHATTER relationships cannot chat in two streams: the degree removes them before the exact count.",
+    "query": "MATCH (u:User) WHERE COUNT { (u)-[:CHATTER]->() } > 1 AND COUNT { MATCH (u)-[:CHATTER]->(s:Stream) RETURN DISTINCT s } > 1 RETURN count(u) AS users_with_multiple_streams",
+    "target_verdict": "equal",
+    "seconds": [
+     10.147056162999988
+    ],
+    "speedup_first_run": 0.9320786015245405,
+    "status": "not faster",
+    "check": {
+     "small_graphs": {
+      "found": false,
+      "tried": {
+       "random": 40,
+       "directed": 40,
+       "compared": 80,
+       "errors": 0
+      },
+      "seconds": 5.3
+     },
+     "found": false,
+     "log": [],
+     "status": "tested",
+     "reasons": [],
+     "coverage": {
+      "graphs": 80,
+      "nonempty": 55,
+      "clauses": [
+       {
+        "query": "rewrite",
+        "clause": "MATCH (u:User) WHERE COUNT { (u)-[:CHATTER]->() } > 1 AND COUNT { MATCH (u)-[:CHATTER]->(s:Stream) RETURN DISTINCT s } > 1",
+        "matched": 55
+       },
+       {
+        "query": "original",
+        "clause": "MATCH (u:User)-[:CHATTER]->(s:Stream)",
+        "matched": 80
+       }
+      ]
+     }
+    },
+    "verification": "tested"
+   },
+   {
+    "id": "C2",
+    "round": 1,
+    "idea": "Aggregate only the relationships of users with a degree of at least two.",
+    "query": "MATCH (u:User) WHERE COUNT { (u)-[:CHATTER]->() } > 1 MATCH (u)-[:CHATTER]->(s:Stream) WITH u, count(DISTINCT s) AS streams_count WHERE streams_count > 1 RETURN count(u) AS users_with_multiple_streams",
+    "target_verdict": "equal",
+    "seconds": [
+     15.118388052
+    ],
+    "speedup_first_run": 0.6255861329573972,
+    "status": "not faster",
+    "check": {
+     "small_graphs": {
+      "found": false,
+      "tried": {
+       "random": 40,
+       "directed": 40,
+       "compared": 80,
+       "errors": 0
+      },
+      "seconds": 2.6
+     },
+     "found": false,
+     "log": [],
+     "status": "tested",
+     "reasons": [],
+     "coverage": {
+      "graphs": 80,
+      "nonempty": 50,
+      "clauses": [
+       {
+        "query": "rewrite",
+        "clause": "MATCH (u:User) WHERE COUNT { (u)-[:CHATTER]->() } > 1",
+        "matched": 66
+       },
+       {
+        "query": "rewrite",
+        "clause": "MATCH (u)-[:CHATTER]->(s:Stream)",
+        "matched": 66
+       },
+       {
+        "query": "original",
+        "clause": "MATCH (u:User)-[:CHATTER]->(s:Stream)",
+        "matched": 80
+       }
+      ]
+     }
+    },
+    "verification": "tested"
+   }
+  ]
+ },
+ {
+  "id": "T09",
+  "status": "tested",
+  "reason": null,
+  "chosen": "C1",
+  "speedup": 409.1234409003566,
+  "timing": [
+   {
+    "original_s": 3.1787042120000137,
+    "rewrite_s": 0.007769547999998849,
+    "speedup": 409.1234409003567
+   }
+  ],
+  "original": {
+   "seconds": [
+    3.418505391999986
+   ],
+   "timeouts": [
+    false
+   ],
+   "rows": [
+    5
+   ],
+   "plan_kind": "PROFILE",
+   "db_hits": 20066937
+  },
+  "verification": {
+   "target_bindings": 1,
+   "target_verdict": "equal",
+   "small_graphs": {
+    "random": 40,
+    "directed": 40,
+    "compared": 80,
+    "errors": 0
+   },
+   "coverage": {
+    "graphs": 80,
+    "nonempty": 80,
+    "clauses": [
+     {
+      "query": "rewrite",
+      "clause": "MATCH (s:Stream)",
+      "matched": 80
+     },
+     {
+      "query": "original",
+      "clause": "MATCH (s:Stream)<-[:CHATTER]-(u:User)",
+      "matched": 80
+     }
+    ]
+   },
+   "llm_proposals": 0
+  },
+  "candidates": [
+   {
+    "id": "C1",
+    "round": 1,
+    "idea": "Every source of CHATTER is a User, so the count per stream is its degree.",
+    "query": "MATCH (s:Stream) WITH s, COUNT { (s)<-[:CHATTER]-() } AS chatterCount WHERE chatterCount > 0 WITH s, chatterCount ORDER BY chatterCount DESC LIMIT 5 RETURN s.name AS streamName, chatterCount",
+    "target_verdict": "equal",
+    "seconds": [
+     0.03045783600001073
+    ],
+    "speedup_first_run": 112.2373037926523,
+    "status": "tested",
+    "check": {
+     "small_graphs": {
+      "found": false,
+      "tried": {
+       "random": 40,
+       "directed": 40,
+       "compared": 80,
+       "errors": 0
+      },
+      "seconds": 2.2
+     },
+     "found": false,
+     "log": [],
+     "status": "tested",
+     "reasons": [],
+     "coverage": {
+      "graphs": 80,
+      "nonempty": 80,
+      "clauses": [
+       {
+        "query": "rewrite",
+        "clause": "MATCH (s:Stream)",
+        "matched": 80
+       },
+       {
+        "query": "original",
+        "clause": "MATCH (s:Stream)<-[:CHATTER]-(u:User)",
+        "matched": 80
+       }
+      ]
+     }
+    },
+    "verification": "tested"
+   }
+  ]
+ },
+ {
+  "id": "T14",
+  "status": "tested",
+  "reason": null,
+  "chosen": "C1",
+  "speedup": 99.52328406851609,
+  "timing": [
+   {
+    "original_s": 2.433929990000024,
+    "rewrite_s": 0.024455884999980526,
+    "speedup": 99.52328406851612
+   }
+  ],
+  "original": {
+   "seconds": [
+    2.553318684000004
+   ],
+   "timeouts": [
+    false
+   ],
+   "rows": [
+    3
+   ],
+   "plan_kind": "PROFILE",
+   "db_hits": 19305144
+  },
+  "verification": {
+   "target_bindings": 1,
+   "target_verdict": "equal",
+   "small_graphs": {
+    "random": 40,
+    "directed": 40,
+    "compared": 80,
+    "errors": 0
+   },
+   "coverage": {
+    "graphs": 80,
+    "nonempty": 79,
+    "clauses": [
+     {
+      "query": "rewrite",
+      "clause": "MATCH (u:User)-[:MODERATOR]->(:Stream)",
+      "matched": 79
+     },
+     {
+      "query": "original",
+      "clause": "MATCH (u:User)-[:MODERATOR]->()",
+      "matched": 79
+     }
+    ]
+   },
+   "llm_proposals": 0
+  },
+  "candidates": [
+   {
+    "id": "C1",
+    "round": 1,
+    "idea": "MODERATOR always ends at a Stream: start from the few streams instead of all nodes.",
+    "query": "MATCH (u:User)-[:MODERATOR]->(:Stream) WITH u, count(*) AS total_moderations ORDER BY total_moderations DESC LIMIT 3 RETURN u.name, total_moderations",
+    "target_verdict": "equal",
+    "seconds": [
+     0.03897602899999697
+    ],
+    "speedup_first_run": 65.50997496436088,
+    "status": "tested",
+    "check": {
+     "small_graphs": {
+      "found": false,
+      "tried": {
+       "random": 40,
+       "directed": 40,
+       "compared": 80,
+       "errors": 0
+      },
+      "seconds": 2.0
+     },
+     "found": false,
+     "log": [],
+     "status": "tested",
+     "reasons": [],
+     "coverage": {
+      "graphs": 80,
+      "nonempty": 79,
+      "clauses": [
+       {
+        "query": "rewrite",
+        "clause": "MATCH (u:User)-[:MODERATOR]->(:Stream)",
+        "matched": 79
+       },
+       {
+        "query": "original",
+        "clause": "MATCH (u:User)-[:MODERATOR]->()",
+        "matched": 79
+       }
+      ]
+     }
+    },
+    "verification": "tested"
+   }
+  ]
+ },
+ {
+  "id": "T19",
+  "status": "tested",
+  "reason": null,
+  "chosen": "C1",
+  "speedup": 97.06287642851137,
+  "timing": [
+   {
+    "original_s": 2.3896761759999947,
+    "rewrite_s": 0.024619878000009976,
+    "speedup": 97.0628764285114
+   }
+  ],
+  "original": {
+   "seconds": [
+    2.470244602000008
+   ],
+   "timeouts": [
+    false
+   ],
+   "rows": [
+    3
+   ],
+   "plan_kind": "PROFILE",
+   "db_hits": 19300511
+  },
+  "verification": {
+   "target_bindings": 1,
+   "target_verdict": "equal",
+   "small_graphs": {
+    "random": 40,
+    "directed": 40,
+    "compared": 80,
+    "errors": 0
+   },
+   "coverage": {
+    "graphs": 80,
+    "nonempty": 77,
+    "clauses": [
+     {
+      "query": "rewrite",
+      "clause": "MATCH (u:User)-[:MODERATOR]->(s:Stream)",
+      "matched": 77
+     },
+     {
+      "query": "original",
+      "clause": "MATCH (u:User)-[:MODERATOR]->(s) WHERE s:Stream OR s:User",
+      "matched": 77
+     }
+    ]
+   },
+   "llm_proposals": 0
+  },
+  "candidates": [
+   {
+    "id": "C1",
+    "round": 1,
+    "idea": "MODERATOR always ends at a Stream, so the OR is always true: start from the few streams.",
+    "query": "MATCH (u:User)-[:MODERATOR]->(s:Stream) WITH u, count(s) AS moderations RETURN u.name AS user, moderations ORDER BY moderations DESC LIMIT 3",
+    "target_verdict": "equal",
+    "seconds": [
+     0.03974861000000374
+    ],
+    "speedup_first_run": 62.146691469205464,
+    "status": "tested",
+    "check": {
+     "small_graphs": {
+      "found": false,
+      "tried": {
+       "random": 40,
+       "directed": 40,
+       "compared": 80,
+       "errors": 0
+      },
+      "seconds": 2.0
+     },
+     "found": false,
+     "log": [],
+     "status": "tested",
+     "reasons": [],
+     "coverage": {
+      "graphs": 80,
+      "nonempty": 77,
+      "clauses": [
+       {
+        "query": "rewrite",
+        "clause": "MATCH (u:User)-[:MODERATOR]->(s:Stream)",
+        "matched": 77
+       },
+       {
+        "query": "original",
+        "clause": "MATCH (u:User)-[:MODERATOR]->(s) WHERE s:Stream OR s:User",
+        "matched": 77
+       }
+      ]
+     }
+    },
+    "verification": "tested"
+   }
+  ]
+ },
+ {
+  "id": "T24",
+  "status": "no verified rewrite",
+  "reason": null,
+  "chosen": null,
+  "speedup": null,
+  "timing": null,
+  "original": {
+   "seconds": [
+    2.362963282999999
+   ],
+   "timeouts": [
+    false
+   ],
+   "rows": [
+    1
+   ],
+   "plan_kind": "PROFILE",
+   "db_hits": 10048652
+  },
+  "verification": null,
+  "candidates": [
+   {
+    "id": "C1",
+    "round": 1,
+    "idea": "The number of distinct chatters is at most the degree. The best count among the 10 streams with the highest degree is a lower bound; only streams whose degree reaches it are counted exactly.",
+    "query": "MATCH (s:Stream) WITH s, COUNT { (s)<-[:CHATTER]-() } AS d WHERE d > 0 WITH s, d ORDER BY d DESC LIMIT 10 WITH max(COUNT { MATCH (s)<-[:CHATTER]-(u) RETURN DISTINCT u }) AS t MATCH (s:Stream) WHERE COUNT { (s)<-[:CHATTER]-() } >= t WITH s, COUNT { MATCH (s)<-[:CHATTER]-(u) RETURN DISTINCT u } AS chatter_count RETURN s.id, chatter_count ORDER BY chatter_count DESC LIMIT 1",
+    "target_verdict": "equal",
+    "seconds": [
+     0.4074513309999759
+    ],
+    "speedup_first_run": 5.799375540633929,
+    "status": "counterexample",
+    "check": {
+     "found": true,
+     "method": "random",
+     "iteration": 11,
+     "mutations": [],
+     "tried": {
+      "random": 12,
+      "directed": 0,
+      "compared": 12,
+      "errors": 0
+     },
+     "seconds": 0.7,
+     "graph": {
+      "nodes": [
+       {
+        "k": 0,
+        "labels": [
+         "Game"
+        ],
+        "props": {
+         "name": "a"
+        }
+       },
+       {
+        "k": 1,
+        "labels": [
+         "Game"
+        ],
+        "props": {
+         "name": "x"
+        }
+       },
+       {
+        "k": 2,
+        "labels": [
+         "Game"
+        ],
+        "props": {
+         "name": "a"
+        }
+       },
+       {
+        "k": 3,
+        "labels": [
+         "Language"
+        ],
+        "props": {
+         "name": "zz"
+        }
+       },
+       {
+        "k": 4,
+        "labels": [
+         "Language"
+        ],
+        "props": {
+         "name": "x"
+        }
+       },
+       {
+        "k": 5,
+        "labels": [
+         "Language"
+        ],
+        "props": {
+         "name": "a"
+        }
+       },
+       {
+        "k": 6,
+        "labels": [
+         "User"
+        ],
+        "props": {
+         "name": "a"
+        }
+       },
+       {
+        "k": 7,
+        "labels": [
+         "User"
+        ],
+        "props": {
+         "name": "zz"
+        }
+       },
+       {
+        "k": 8,
+        "labels": [
+         "User"
+        ],
+        "props": {
+         "name": "x"
+        }
+       },
+       {
+        "k": 9,
+        "labels": [
+         "Team"
+        ],
+        "props": {
+         "name": "b",
+         "createdAt": "2012-05-13 11:12:21+00:00",
+         "id": "id4000"
+        }
+       },
+       {
+        "k": 10,
+        "labels": [
+         "Team"
+        ],
+        "props": {
+         "name": "a",
+         "createdAt": "2012-05-13 11:12:21+00:00",
+         "id": "id4001"
+        }
+       },
+       {
+        "k": 11,
+        "labels": [
+         "Team"
+        ],
+        "props": {
+         "name": "a",
+         "createdAt": "2011-05-31 23:59:59.999000+00:00",
+         "id": "id4002"
+        }
+       },
+       {
+        "k": 12,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "name": "zz",
+         "followers": "1",
+         "url": "x",
+         "createdAt": "2010-10-05 10:24:50+00:00",
+         "id": "id5000",
+         "total_view_count": "40",
+         "description": "a"
+        }
+       },
+       {
+        "k": 13,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "name": "x",
+         "followers": "160",
+         "url": "b",
+         "createdAt": "2010-12-04 12:01:25+00:00",
+         "id": "id5001",
+         "total_view_count": "40",
+         "description": "a"
+        }
+       },
+       {
+        "k": 14,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "name": "x",
+         "followers": "40",
+         "url": "x",
+         "createdAt": "2011-08-03 05:55:11+00:00",
+         "id": "id5002",
+         "total_view_count": "2",
+         "description": "zz"
+        }
+       }
+      ],
+      "rels": [
+       {
+        "type": "PLAYS",
+        "from": 12,
+        "to": 2,
+        "props": {}
+       },
+       {
+        "type": "PLAYS",
+        "from": 12,
+        "to": 1,
+        "props": {}
+       },
+       {
+        "type": "PLAYS",
+        "from": 14,
+        "to": 2,
+        "props": {}
+       },
+       {
+        "type": "HAS_LANGUAGE",
+        "from": 12,
+        "to": 3,
+        "props": {}
+       },
+       {
+        "type": "HAS_LANGUAGE",
+        "from": 13,
+        "to": 3,
+        "props": {}
+       },
+       {
+        "type": "HAS_LANGUAGE",
+        "from": 13,
+        "to": 5,
+        "props": {}
+       },
+       {
+        "type": "HAS_LANGUAGE",
+        "from": 14,
+        "to": 5,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 7,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 13,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 13,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 14,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 6,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 7,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 7,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 8,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 8,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 12,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 12,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 14,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 14,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "VIP",
+        "from": 7,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "VIP",
+        "from": 7,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "VIP",
+        "from": 12,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "HAS_TEAM",
+        "from": 12,
+        "to": 11,
+        "props": {}
+       },
+       {
+        "type": "HAS_TEAM",
+        "from": 13,
+        "to": 9,
+        "props": {}
+       },
+       {
+        "type": "HAS_TEAM",
+        "from": 13,
+        "to": 10,
+        "props": {}
+       },
+       {
+        "type": "HAS_TEAM",
+        "from": 14,
+        "to": 9,
+        "props": {}
+       },
+       {
+        "type": "HAS_TEAM",
+        "from": 14,
+        "to": 9,
+        "props": {}
+       }
+      ]
+     },
+     "minimal": {
+      "nodes": [
+       {
+        "k": 6,
+        "labels": [
+         "User"
+        ],
+        "props": {}
+       },
+       {
+        "k": 7,
+        "labels": [
+         "User"
+        ],
+        "props": {}
+       },
+       {
+        "k": 8,
+        "labels": [
+         "User"
+        ],
+        "props": {}
+       },
+       {
+        "k": 13,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "id": "id5001"
+        }
+       },
+       {
+        "k": 14,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "id": "id5002"
+        }
+       }
+      ],
+      "rels": [
+       {
+        "type": "CHATTER",
+        "from": 6,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 7,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 8,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 14,
+        "to": 13,
+        "props": {}
+       }
+      ]
+     },
+     "params": {},
+     "results_on_minimal": {
+      "original": [
+       [
+        "id5002",
+        2
+       ]
+      ],
+      "rewrite": [
+       [
+        "id5001",
+        2
+       ]
+      ]
+     },
+     "status": "counterexample"
+    },
+    "verification": "counterexample"
+   }
+  ]
+ }
+]

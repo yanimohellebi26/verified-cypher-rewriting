@@ -1,0 +1,2103 @@
+[
+ {
+  "id": "T01",
+  "status": "no verified rewrite",
+  "reason": null,
+  "chosen": null,
+  "speedup": null,
+  "timing": null,
+  "original": {
+   "seconds": [
+    13.398230205000004
+   ],
+   "timeouts": [
+    false
+   ],
+   "rows": [
+    3
+   ],
+   "plan_kind": "PROFILE",
+   "db_hits": 31537768
+  },
+  "verification": null,
+  "candidates": [
+   {
+    "id": "C1",
+    "round": 1,
+    "idea": "A user reaches at most (number of CHATTER) x (most games of one stream) games. The third best count among the 100 users with the most CHATTER gives a lower bound; users that cannot reach it are skipped.",
+    "query": "MATCH (s:Stream) WITH max(COUNT { (s)-[:PLAYS]->() }) AS m MATCH (u:User) WITH m, u, COUNT { (u)-[:CHATTER]->() } AS d WHERE d > 0 WITH m, u, d ORDER BY d DESC LIMIT 100 WITH m, COUNT { MATCH (u)-[:CHATTER]->(:Stream)-[:PLAYS]->(g:Game) RETURN DISTINCT g } AS c ORDER BY c DESC LIMIT 3 WITH m, min(c) AS t MATCH (u:User) WHERE COUNT { (u)-[:CHATTER]->() } * m >= t WITH u, COUNT { MATCH (u)-[:CHATTER]->(:Stream)-[:PLAYS]->(g:Game) RETURN DISTINCT g } AS gamesCount WHERE gamesCount > 0 WITH u, gamesCount ORDER BY gamesCount DESC LIMIT 3 RETURN u.name",
+    "target_verdict": "equal",
+    "seconds": [
+     5.247255150000001
+    ],
+    "speedup_first_run": 2.553378827976376,
+    "status": "counterexample",
+    "check": {
+     "found": true,
+     "method": "random",
+     "iteration": 8,
+     "mutations": [],
+     "tried": {
+      "random": 9,
+      "directed": 0,
+      "compared": 9,
+      "errors": 0
+     },
+     "seconds": 2.2,
+     "graph": {
+      "nodes": [
+       {
+        "k": 0,
+        "labels": [
+         "Game"
+        ],
+        "props": {
+         "name": "x"
+        }
+       },
+       {
+        "k": 1,
+        "labels": [
+         "Game"
+        ],
+        "props": {
+         "name": "b"
+        }
+       },
+       {
+        "k": 2,
+        "labels": [
+         "Game"
+        ],
+        "props": {
+         "name": "a"
+        }
+       },
+       {
+        "k": 3,
+        "labels": [
+         "Language"
+        ],
+        "props": {
+         "name": "a"
+        }
+       },
+       {
+        "k": 4,
+        "labels": [
+         "Language"
+        ],
+        "props": {
+         "name": "zz"
+        }
+       },
+       {
+        "k": 5,
+        "labels": [
+         "Language"
+        ],
+        "props": {
+         "name": "b"
+        }
+       },
+       {
+        "k": 6,
+        "labels": [
+         "User"
+        ],
+        "props": {
+         "name": "x"
+        }
+       },
+       {
+        "k": 7,
+        "labels": [
+         "User"
+        ],
+        "props": {
+         "name": "zz"
+        }
+       },
+       {
+        "k": 8,
+        "labels": [
+         "User"
+        ],
+        "props": {
+         "name": "a"
+        }
+       },
+       {
+        "k": 9,
+        "labels": [
+         "Team"
+        ],
+        "props": {
+         "name": "zz",
+         "createdAt": "2011-12-22 14:24:08+00:00",
+         "id": "id4000"
+        }
+       },
+       {
+        "k": 10,
+        "labels": [
+         "Team"
+        ],
+        "props": {
+         "name": "b",
+         "createdAt": "2010-10-04 16:56:21+00:00",
+         "id": "id4001"
+        }
+       },
+       {
+        "k": 11,
+        "labels": [
+         "Team"
+        ],
+        "props": {
+         "name": "zz",
+         "createdAt": "2012-06-10 06:16:15+00:00",
+         "id": "id4002"
+        }
+       },
+       {
+        "k": 12,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "name": "x",
+         "followers": "2",
+         "url": "zz",
+         "createdAt": "2011-10-13 03:20:10+00:00",
+         "id": "id5000",
+         "total_view_count": "1",
+         "description": "zz"
+        }
+       },
+       {
+        "k": 13,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "name": "zz",
+         "followers": "40",
+         "url": "a",
+         "createdAt": "2011-03-21 03:32:36+00:00",
+         "id": "id5001",
+         "total_view_count": "1",
+         "description": "a"
+        }
+       },
+       {
+        "k": 14,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "name": "x",
+         "followers": "160",
+         "url": "zz",
+         "createdAt": "2011-12-22 14:24:08+00:00",
+         "id": "id5002",
+         "total_view_count": "2",
+         "description": "b"
+        }
+       }
+      ],
+      "rels": [
+       {
+        "type": "PLAYS",
+        "from": 12,
+        "to": 2,
+        "props": {}
+       },
+       {
+        "type": "PLAYS",
+        "from": 12,
+        "to": 2,
+        "props": {}
+       },
+       {
+        "type": "PLAYS",
+        "from": 13,
+        "to": 0,
+        "props": {}
+       },
+       {
+        "type": "PLAYS",
+        "from": 14,
+        "to": 0,
+        "props": {}
+       },
+       {
+        "type": "PLAYS",
+        "from": 14,
+        "to": 1,
+        "props": {}
+       },
+       {
+        "type": "HAS_LANGUAGE",
+        "from": 14,
+        "to": 4,
+        "props": {}
+       },
+       {
+        "type": "HAS_LANGUAGE",
+        "from": 14,
+        "to": 5,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 6,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 7,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 12,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 12,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 13,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 14,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 6,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 6,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 7,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 8,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 12,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 13,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 14,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "VIP",
+        "from": 6,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "VIP",
+        "from": 7,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "VIP",
+        "from": 8,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "VIP",
+        "from": 8,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "VIP",
+        "from": 12,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "VIP",
+        "from": 14,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "HAS_TEAM",
+        "from": 12,
+        "to": 11,
+        "props": {}
+       },
+       {
+        "type": "HAS_TEAM",
+        "from": 13,
+        "to": 11,
+        "props": {}
+       },
+       {
+        "type": "HAS_TEAM",
+        "from": 14,
+        "to": 9,
+        "props": {}
+       }
+      ]
+     },
+     "minimal": {
+      "nodes": [
+       {
+        "k": 0,
+        "labels": [
+         "Game"
+        ],
+        "props": {
+         "name": "x"
+        }
+       },
+       {
+        "k": 2,
+        "labels": [
+         "Game"
+        ],
+        "props": {}
+       },
+       {
+        "k": 6,
+        "labels": [
+         "User"
+        ],
+        "props": {}
+       },
+       {
+        "k": 7,
+        "labels": [
+         "User"
+        ],
+        "props": {}
+       },
+       {
+        "k": 8,
+        "labels": [
+         "User"
+        ],
+        "props": {}
+       },
+       {
+        "k": 12,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "id": "id5000"
+        }
+       },
+       {
+        "k": 13,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "id": "id5001"
+        }
+       },
+       {
+        "k": 14,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "id": "id5002",
+         "name": "x"
+        }
+       }
+      ],
+      "rels": [
+       {
+        "type": "PLAYS",
+        "from": 12,
+        "to": 2,
+        "props": {}
+       },
+       {
+        "type": "PLAYS",
+        "from": 13,
+        "to": 0,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 6,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 7,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 8,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 14,
+        "to": 12,
+        "props": {}
+       }
+      ]
+     },
+     "params": {},
+     "results_on_minimal": {
+      "original": [
+       [
+        null
+       ],
+       [
+        null
+       ],
+       [
+        "x"
+       ]
+      ],
+      "rewrite": [
+       [
+        null
+       ],
+       [
+        null
+       ],
+       [
+        null
+       ]
+      ]
+     },
+     "status": "counterexample"
+    },
+    "verification": "counterexample"
+   },
+   {
+    "id": "C2",
+    "round": 1,
+    "idea": "Count the distinct games user by user instead of in one aggregation over all the paths.",
+    "query": "MATCH (u:User) WITH u, COUNT { MATCH (u)-[:CHATTER]->(:Stream)-[:PLAYS]->(g:Game) RETURN DISTINCT g } AS gamesCount WHERE gamesCount > 0 WITH u, gamesCount ORDER BY gamesCount DESC LIMIT 3 RETURN u.name",
+    "target_verdict": "equal",
+    "seconds": [
+     14.234018609000003
+    ],
+    "speedup_first_run": 0.9412823302428774,
+    "status": "not faster",
+    "check": {
+     "found": true,
+     "method": "random",
+     "iteration": 13,
+     "mutations": [],
+     "tried": {
+      "random": 14,
+      "directed": 0,
+      "compared": 14,
+      "errors": 0
+     },
+     "seconds": 0.5,
+     "graph": {
+      "nodes": [
+       {
+        "k": 0,
+        "labels": [
+         "Game"
+        ],
+        "props": {
+         "name": "b"
+        }
+       },
+       {
+        "k": 1,
+        "labels": [
+         "Game"
+        ],
+        "props": {
+         "name": "x"
+        }
+       },
+       {
+        "k": 2,
+        "labels": [
+         "Game"
+        ],
+        "props": {
+         "name": "a"
+        }
+       },
+       {
+        "k": 3,
+        "labels": [
+         "Language"
+        ],
+        "props": {
+         "name": "b"
+        }
+       },
+       {
+        "k": 4,
+        "labels": [
+         "Language"
+        ],
+        "props": {
+         "name": "a"
+        }
+       },
+       {
+        "k": 5,
+        "labels": [
+         "Language"
+        ],
+        "props": {
+         "name": "zz"
+        }
+       },
+       {
+        "k": 6,
+        "labels": [
+         "User"
+        ],
+        "props": {
+         "name": "b"
+        }
+       },
+       {
+        "k": 7,
+        "labels": [
+         "User"
+        ],
+        "props": {
+         "name": "a"
+        }
+       },
+       {
+        "k": 8,
+        "labels": [
+         "User"
+        ],
+        "props": {
+         "name": "a"
+        }
+       },
+       {
+        "k": 9,
+        "labels": [
+         "Team"
+        ],
+        "props": {
+         "name": "b",
+         "createdAt": "2011-06-02 00:00:00+00:00",
+         "id": "id4000"
+        }
+       },
+       {
+        "k": 10,
+        "labels": [
+         "Team"
+        ],
+        "props": {
+         "name": "zz",
+         "createdAt": "2011-06-01 00:00:00+00:00",
+         "id": "id4001"
+        }
+       },
+       {
+        "k": 11,
+        "labels": [
+         "Team"
+        ],
+        "props": {
+         "name": "b",
+         "createdAt": "2010-07-29 15:38:11+00:00",
+         "id": "id4002"
+        }
+       },
+       {
+        "k": 12,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "name": "b",
+         "followers": "40",
+         "url": "x",
+         "createdAt": "2010-11-30 06:50:12+00:00",
+         "id": "id5000",
+         "total_view_count": "160",
+         "description": "b"
+        }
+       },
+       {
+        "k": 13,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "name": "x",
+         "followers": "40",
+         "url": "a",
+         "createdAt": "2010-07-23 03:20:53+00:00",
+         "id": "id5001",
+         "total_view_count": "80",
+         "description": "x"
+        }
+       },
+       {
+        "k": 14,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "name": "zz",
+         "followers": "2",
+         "url": "b",
+         "createdAt": "2010-06-08 13:13:33+00:00",
+         "id": "id5002",
+         "total_view_count": "0",
+         "description": "zz"
+        }
+       }
+      ],
+      "rels": [
+       {
+        "type": "PLAYS",
+        "from": 12,
+        "to": 1,
+        "props": {}
+       },
+       {
+        "type": "PLAYS",
+        "from": 13,
+        "to": 0,
+        "props": {}
+       },
+       {
+        "type": "PLAYS",
+        "from": 14,
+        "to": 2,
+        "props": {}
+       },
+       {
+        "type": "PLAYS",
+        "from": 14,
+        "to": 2,
+        "props": {}
+       },
+       {
+        "type": "HAS_LANGUAGE",
+        "from": 12,
+        "to": 3,
+        "props": {}
+       },
+       {
+        "type": "HAS_LANGUAGE",
+        "from": 12,
+        "to": 5,
+        "props": {}
+       },
+       {
+        "type": "HAS_LANGUAGE",
+        "from": 13,
+        "to": 4,
+        "props": {}
+       },
+       {
+        "type": "HAS_LANGUAGE",
+        "from": 13,
+        "to": 5,
+        "props": {}
+       },
+       {
+        "type": "HAS_LANGUAGE",
+        "from": 14,
+        "to": 5,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 6,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 6,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 7,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 8,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 8,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 13,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 7,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 8,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 8,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 12,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 14,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "VIP",
+        "from": 7,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "VIP",
+        "from": 7,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "VIP",
+        "from": 8,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "VIP",
+        "from": 13,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "HAS_TEAM",
+        "from": 12,
+        "to": 11,
+        "props": {}
+       },
+       {
+        "type": "HAS_TEAM",
+        "from": 14,
+        "to": 11,
+        "props": {}
+       }
+      ]
+     },
+     "minimal": {
+      "nodes": [
+       {
+        "k": 0,
+        "labels": [
+         "Game"
+        ],
+        "props": {}
+       },
+       {
+        "k": 1,
+        "labels": [
+         "Game"
+        ],
+        "props": {}
+       },
+       {
+        "k": 2,
+        "labels": [
+         "Game"
+        ],
+        "props": {
+         "name": "a"
+        }
+       },
+       {
+        "k": 7,
+        "labels": [
+         "User"
+        ],
+        "props": {}
+       },
+       {
+        "k": 8,
+        "labels": [
+         "User"
+        ],
+        "props": {}
+       },
+       {
+        "k": 12,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "id": "id5000"
+        }
+       },
+       {
+        "k": 13,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "id": "id5001",
+         "url": "a",
+         "description": "x"
+        }
+       },
+       {
+        "k": 14,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "id": "id5002",
+         "name": "zz"
+        }
+       }
+      ],
+      "rels": [
+       {
+        "type": "PLAYS",
+        "from": 12,
+        "to": 1,
+        "props": {}
+       },
+       {
+        "type": "PLAYS",
+        "from": 13,
+        "to": 0,
+        "props": {}
+       },
+       {
+        "type": "PLAYS",
+        "from": 14,
+        "to": 2,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 7,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 8,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 12,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 14,
+        "to": 13,
+        "props": {}
+       }
+      ]
+     },
+     "params": {},
+     "results_on_minimal": {
+      "original": [
+       [
+        null
+       ],
+       [
+        "zz"
+       ],
+       [
+        null
+       ]
+      ],
+      "rewrite": [
+       [
+        null
+       ],
+       [
+        null
+       ],
+       [
+        null
+       ]
+      ]
+     },
+     "status": "counterexample"
+    },
+    "verification": "counterexample"
+   }
+  ]
+ },
+ {
+  "id": "T06",
+  "status": "no verified rewrite",
+  "reason": null,
+  "chosen": null,
+  "speedup": null,
+  "timing": null,
+  "original": {
+   "seconds": [
+    7.901811557000002
+   ],
+   "timeouts": [
+    false
+   ],
+   "rows": [
+    5
+   ],
+   "plan_kind": "PROFILE",
+   "db_hits": 20066937
+  },
+  "verification": null,
+  "candidates": [
+   {
+    "id": "C1",
+    "round": 1,
+    "idea": "CHATTER always ends at a Stream, so count(s) is the degree of the user, read without expanding.",
+    "query": "MATCH (u:User) WITH u, COUNT { (u)-[:CHATTER]->() } AS streams_count WHERE streams_count > 0 WITH u, streams_count ORDER BY streams_count DESC LIMIT 5 RETURN u.name, streams_count",
+    "target_verdict": "equal",
+    "seconds": [
+     2.1769633769999928
+    ],
+    "speedup_first_run": 3.629740233797248,
+    "status": "counterexample",
+    "check": {
+     "found": true,
+     "method": "random",
+     "iteration": 27,
+     "mutations": [],
+     "tried": {
+      "random": 28,
+      "directed": 0,
+      "compared": 28,
+      "errors": 0
+     },
+     "seconds": 0.9,
+     "graph": {
+      "nodes": [
+       {
+        "k": 0,
+        "labels": [
+         "Game"
+        ],
+        "props": {
+         "name": "a"
+        }
+       },
+       {
+        "k": 1,
+        "labels": [
+         "Game"
+        ],
+        "props": {
+         "name": "x"
+        }
+       },
+       {
+        "k": 2,
+        "labels": [
+         "Game"
+        ],
+        "props": {
+         "name": "zz"
+        }
+       },
+       {
+        "k": 3,
+        "labels": [
+         "Language"
+        ],
+        "props": {
+         "name": "x"
+        }
+       },
+       {
+        "k": 4,
+        "labels": [
+         "Language"
+        ],
+        "props": {
+         "name": "x"
+        }
+       },
+       {
+        "k": 5,
+        "labels": [
+         "Language"
+        ],
+        "props": {
+         "name": "x"
+        }
+       },
+       {
+        "k": 6,
+        "labels": [
+         "User"
+        ],
+        "props": {
+         "name": "zz"
+        }
+       },
+       {
+        "k": 7,
+        "labels": [
+         "User"
+        ],
+        "props": {
+         "name": "a"
+        }
+       },
+       {
+        "k": 8,
+        "labels": [
+         "User"
+        ],
+        "props": {
+         "name": "zz"
+        }
+       },
+       {
+        "k": 9,
+        "labels": [
+         "Team"
+        ],
+        "props": {
+         "name": "x",
+         "createdAt": "2011-02-01 14:17:06+00:00",
+         "id": "id4000"
+        }
+       },
+       {
+        "k": 10,
+        "labels": [
+         "Team"
+        ],
+        "props": {
+         "name": "b",
+         "createdAt": "2010-10-20 07:17:12+00:00",
+         "id": "id4001"
+        }
+       },
+       {
+        "k": 11,
+        "labels": [
+         "Team"
+        ],
+        "props": {
+         "name": "zz",
+         "createdAt": "2011-01-14 23:34:50+00:00",
+         "id": "id4002"
+        }
+       },
+       {
+        "k": 12,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "name": "b",
+         "followers": "40",
+         "url": "zz",
+         "createdAt": "2011-06-01 19:38:59+00:00",
+         "id": "id5000",
+         "total_view_count": "160",
+         "description": "a"
+        }
+       },
+       {
+        "k": 13,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "name": "x",
+         "followers": "80",
+         "url": "a",
+         "createdAt": "2012-01-15 21:28:29+00:00",
+         "id": "id5001",
+         "total_view_count": "160",
+         "description": "zz"
+        }
+       },
+       {
+        "k": 14,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "name": "a",
+         "followers": "160",
+         "url": "zz",
+         "createdAt": "2011-02-01 14:17:06+00:00",
+         "id": "id5002",
+         "total_view_count": "1",
+         "description": "b"
+        }
+       }
+      ],
+      "rels": [
+       {
+        "type": "PLAYS",
+        "from": 12,
+        "to": 0,
+        "props": {}
+       },
+       {
+        "type": "HAS_LANGUAGE",
+        "from": 12,
+        "to": 5,
+        "props": {}
+       },
+       {
+        "type": "HAS_LANGUAGE",
+        "from": 13,
+        "to": 3,
+        "props": {}
+       },
+       {
+        "type": "HAS_LANGUAGE",
+        "from": 14,
+        "to": 3,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 6,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 8,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 12,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 6,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 7,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 8,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 12,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 13,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 14,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "VIP",
+        "from": 8,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "VIP",
+        "from": 8,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "VIP",
+        "from": 12,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "VIP",
+        "from": 13,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "VIP",
+        "from": 14,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "HAS_TEAM",
+        "from": 13,
+        "to": 11,
+        "props": {}
+       },
+       {
+        "type": "HAS_TEAM",
+        "from": 13,
+        "to": 9,
+        "props": {}
+       },
+       {
+        "type": "HAS_TEAM",
+        "from": 14,
+        "to": 10,
+        "props": {}
+       },
+       {
+        "type": "HAS_TEAM",
+        "from": 14,
+        "to": 9,
+        "props": {}
+       }
+      ]
+     },
+     "minimal": {
+      "nodes": [
+       {
+        "k": 4,
+        "labels": [
+         "Language"
+        ],
+        "props": {
+         "name": "x"
+        }
+       },
+       {
+        "k": 5,
+        "labels": [
+         "Language"
+        ],
+        "props": {
+         "name": "x"
+        }
+       },
+       {
+        "k": 6,
+        "labels": [
+         "User"
+        ],
+        "props": {
+         "name": "zz"
+        }
+       },
+       {
+        "k": 7,
+        "labels": [
+         "User"
+        ],
+        "props": {}
+       },
+       {
+        "k": 8,
+        "labels": [
+         "User"
+        ],
+        "props": {
+         "name": "zz"
+        }
+       },
+       {
+        "k": 10,
+        "labels": [
+         "Team"
+        ],
+        "props": {
+         "id": "id4001"
+        }
+       },
+       {
+        "k": 12,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "id": "id5000",
+         "name": "b",
+         "followers": "40",
+         "url": "zz",
+         "createdAt": "2011-06-01 19:38:59+00:00",
+         "description": "a"
+        }
+       },
+       {
+        "k": 13,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "id": "id5001",
+         "followers": "80",
+         "total_view_count": "160"
+        }
+       },
+       {
+        "k": 14,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "id": "id5002",
+         "name": "a",
+         "followers": "160",
+         "total_view_count": "1"
+        }
+       }
+      ],
+      "rels": [
+       {
+        "type": "MODERATOR",
+        "from": 6,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 6,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 7,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 8,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 12,
+        "to": 14,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 13,
+        "to": 12,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 14,
+        "to": 13,
+        "props": {}
+       },
+       {
+        "type": "VIP",
+        "from": 13,
+        "to": 12,
+        "props": {}
+       }
+      ]
+     },
+     "params": {},
+     "results_on_minimal": {
+      "original": [
+       [
+        null,
+        1
+       ],
+       [
+        "a",
+        1
+       ],
+       [
+        "zz",
+        1
+       ],
+       [
+        null,
+        1
+       ],
+       [
+        "b",
+        1
+       ]
+      ],
+      "rewrite": [
+       [
+        null,
+        1
+       ],
+       [
+        "zz",
+        1
+       ],
+       [
+        "b",
+        1
+       ],
+       [
+        null,
+        1
+       ],
+       [
+        "zz",
+        1
+       ]
+      ]
+     },
+     "status": "counterexample"
+    },
+    "verification": "counterexample"
+   }
+  ]
+ },
+ {
+  "id": "T11",
+  "status": "tested",
+  "reason": null,
+  "chosen": "C2",
+  "speedup": 14.800416603893508,
+  "timing": [
+   {
+    "original_s": 2.6858206340000095,
+    "rewrite_s": 0.18146925900001065,
+    "speedup": 14.80041660389351
+   }
+  ],
+  "original": {
+   "seconds": [
+    2.8968201259999944
+   ],
+   "timeouts": [
+    false
+   ],
+   "rows": [
+    4692
+   ],
+   "plan_kind": "PROFILE",
+   "db_hits": 20230439
+  },
+  "verification": {
+   "target_bindings": 1,
+   "target_verdict": "equal",
+   "small_graphs": {
+    "random": 40,
+    "directed": 40,
+    "compared": 80,
+    "errors": 0
+   },
+   "coverage": {
+    "graphs": 80,
+    "nonempty": 18,
+    "clauses": [
+     {
+      "query": "rewrite",
+      "clause": "MATCH (s2:Stream) WHERE s2.followers > 10000",
+      "matched": 28
+     },
+     {
+      "query": "rewrite",
+      "clause": "MATCH (s2)-[r2:MODERATOR]->(m:Stream)",
+      "matched": 20
+     },
+     {
+      "query": "rewrite",
+      "clause": "MATCH (s1)-[r1:MODERATOR]->(m) WHERE r1 <> r2",
+      "matched": 18
+     },
+     {
+      "query": "original",
+      "clause": "MATCH (s1)-[:MODERATOR]->(m), (s2)-[:MODERATOR]->(m) WHERE s2.followers > 10000",
+      "matched": 18
+     }
+    ]
+   },
+   "llm_proposals": 0
+  },
+  "candidates": [
+   {
+    "id": "C1",
+    "round": 1,
+    "idea": "MODERATOR always ends at a Stream and only streams have followers: the two labels replace the scan of all nodes.",
+    "query": "MATCH (s1)-[:MODERATOR]->(m:Stream), (s2:Stream)-[:MODERATOR]->(m) WHERE s2.followers > 10000 RETURN DISTINCT s1",
+    "target_verdict": "equal",
+    "seconds": [
+     0.19536721500000453
+    ],
+    "speedup_first_run": 14.827565239131482,
+    "status": "tested",
+    "check": {
+     "small_graphs": {
+      "found": false,
+      "tried": {
+       "random": 40,
+       "directed": 40,
+       "compared": 80,
+       "errors": 0
+      },
+      "seconds": 1.8
+     },
+     "found": false,
+     "log": [],
+     "status": "tested",
+     "reasons": [],
+     "coverage": {
+      "graphs": 80,
+      "nonempty": 14,
+      "clauses": [
+       {
+        "query": "rewrite",
+        "clause": "MATCH (s1)-[:MODERATOR]->(m:Stream), (s2:Stream)-[:MODERATOR]->(m) WHERE s2.followers > 10000",
+        "matched": 14
+       },
+       {
+        "query": "original",
+        "clause": "MATCH (s1)-[:MODERATOR]->(m), (s2)-[:MODERATOR]->(m) WHERE s2.followers > 10000",
+        "matched": 14
+       }
+      ]
+     }
+    },
+    "verification": "tested"
+   },
+   {
+    "id": "C2",
+    "round": 1,
+    "idea": "Start from the streams with more than 10,000 followers; the two relationships must stay different.",
+    "query": "MATCH (s2:Stream) WHERE s2.followers > 10000 MATCH (s2)-[r2:MODERATOR]->(m:Stream) MATCH (s1)-[r1:MODERATOR]->(m) WHERE r1 <> r2 RETURN DISTINCT s1",
+    "target_verdict": "equal",
+    "seconds": [
+     0.18030505800001606
+    ],
+    "speedup_first_run": 16.066216655994957,
+    "status": "tested",
+    "check": {
+     "small_graphs": {
+      "found": false,
+      "tried": {
+       "random": 40,
+       "directed": 40,
+       "compared": 80,
+       "errors": 0
+      },
+      "seconds": 1.8
+     },
+     "found": false,
+     "log": [],
+     "status": "tested",
+     "reasons": [],
+     "coverage": {
+      "graphs": 80,
+      "nonempty": 18,
+      "clauses": [
+       {
+        "query": "rewrite",
+        "clause": "MATCH (s2:Stream) WHERE s2.followers > 10000",
+        "matched": 28
+       },
+       {
+        "query": "rewrite",
+        "clause": "MATCH (s2)-[r2:MODERATOR]->(m:Stream)",
+        "matched": 20
+       },
+       {
+        "query": "rewrite",
+        "clause": "MATCH (s1)-[r1:MODERATOR]->(m) WHERE r1 <> r2",
+        "matched": 18
+       },
+       {
+        "query": "original",
+        "clause": "MATCH (s1)-[:MODERATOR]->(m), (s2)-[:MODERATOR]->(m) WHERE s2.followers > 10000",
+        "matched": 18
+       }
+      ]
+     }
+    },
+    "verification": "tested"
+   }
+  ]
+ },
+ {
+  "id": "T16",
+  "status": "no verified rewrite",
+  "reason": null,
+  "chosen": null,
+  "speedup": null,
+  "timing": null,
+  "original": {
+   "seconds": [
+    2.73260559900001
+   ],
+   "timeouts": [
+    false
+   ],
+   "rows": [
+    3
+   ],
+   "plan_kind": "PROFILE",
+   "db_hits": 10390051
+  },
+  "verification": null,
+  "candidates": [
+   {
+    "id": "C1",
+    "round": 1,
+    "idea": "There are far fewer MODERATOR than CHATTER relationships: start from the moderators of each stream, then look for their CHATTER relationships to it.",
+    "query": "MATCH (s:Stream)<-[:MODERATOR]-(u:User) WITH DISTINCT s, u MATCH (u)-[:CHATTER]->(s) RETURN s.name AS stream, s.url AS url LIMIT 3",
+    "target_verdict": "equal",
+    "seconds": [
+     0.03064563899999939
+    ],
+    "speedup_first_run": 89.16784534987389,
+    "status": "counterexample",
+    "check": {
+     "found": true,
+     "method": "directed",
+     "iteration": 21,
+     "mutations": [
+      "depth=deep",
+      "second_instance"
+     ],
+     "tried": {
+      "random": 40,
+      "directed": 22,
+      "compared": 62,
+      "errors": 0
+     },
+     "seconds": 1.6,
+     "graph": {
+      "nodes": [
+       {
+        "k": 0,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "id": "id10000",
+         "name": "",
+         "url": "zz"
+        }
+       },
+       {
+        "k": 1,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "id": "id10001"
+        }
+       },
+       {
+        "k": 2,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "id": "id100002",
+         "name": "zz",
+         "url": ""
+        }
+       },
+       {
+        "k": 3,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "id": "id100003"
+        }
+       }
+      ],
+      "rels": [
+       {
+        "type": "CHATTER",
+        "from": 1,
+        "to": 0,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 1,
+        "to": 0,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 1,
+        "to": 0,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 1,
+        "to": 0,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 3,
+        "to": 2,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 3,
+        "to": 2,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 3,
+        "to": 2,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 3,
+        "to": 2,
+        "props": {}
+       }
+      ]
+     },
+     "minimal": {
+      "nodes": [
+       {
+        "k": 0,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "id": "id10000",
+         "name": "",
+         "url": "zz"
+        }
+       },
+       {
+        "k": 1,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "id": "id10001"
+        }
+       },
+       {
+        "k": 2,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "id": "id100002",
+         "url": ""
+        }
+       },
+       {
+        "k": 3,
+        "labels": [
+         "Stream",
+         "User"
+        ],
+        "props": {
+         "id": "id100003"
+        }
+       }
+      ],
+      "rels": [
+       {
+        "type": "CHATTER",
+        "from": 1,
+        "to": 0,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 1,
+        "to": 0,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 1,
+        "to": 0,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 3,
+        "to": 2,
+        "props": {}
+       },
+       {
+        "type": "MODERATOR",
+        "from": 3,
+        "to": 2,
+        "props": {}
+       },
+       {
+        "type": "CHATTER",
+        "from": 3,
+        "to": 2,
+        "props": {}
+       }
+      ]
+     },
+     "params": {},
+     "results_on_minimal": {
+      "original": [
+       [
+        "",
+        "zz"
+       ],
+       [
+        "",
+        "zz"
+       ],
+       [
+        null,
+        ""
+       ]
+      ],
+      "rewrite": [
+       [
+        "",
+        "zz"
+       ],
+       [
+        "",
+        "zz"
+       ],
+       [
+        null,
+        ""
+       ]
+      ]
+     },
+     "status": "counterexample"
+    },
+    "verification": "counterexample"
+   }
+  ]
+ },
+ {
+  "id": "T21",
+  "status": "tested",
+  "reason": null,
+  "chosen": "C1",
+  "speedup": 65.18113447896344,
+  "timing": [
+   {
+    "original_s": 2.275796311999983,
+    "rewrite_s": 0.03491495399998712,
+    "speedup": 65.18113447896344
+   }
+  ],
+  "original": {
+   "seconds": [
+    2.3697719759999814
+   ],
+   "timeouts": [
+    false
+   ],
+   "rows": [
+    3
+   ],
+   "plan_kind": "PROFILE",
+   "db_hits": 19303412
+  },
+  "verification": {
+   "target_bindings": 1,
+   "target_verdict": "equal",
+   "small_graphs": {
+    "random": 40,
+    "directed": 40,
+    "compared": 80,
+    "errors": 0
+   },
+   "coverage": {
+    "graphs": 80,
+    "nonempty": 77,
+    "clauses": [
+     {
+      "query": "rewrite",
+      "clause": "MATCH (u:User)-[r:MODERATOR]->(otherUser:Stream)",
+      "matched": 77
+     },
+     {
+      "query": "original",
+      "clause": "MATCH (u:User)-[r:MODERATOR]->(otherUser:User)",
+      "matched": 77
+     }
+    ]
+   },
+   "llm_proposals": 0
+  },
+  "candidates": [
+   {
+    "id": "C1",
+    "round": 1,
+    "idea": "MODERATOR always ends at a Stream, which is also a User: start from the few streams.",
+    "query": "MATCH (u:User)-[r:MODERATOR]->(otherUser:Stream) RETURN u.name AS user, count(r) AS num_moderator_relationships ORDER BY num_moderator_relationships DESC LIMIT 3",
+    "target_verdict": "equal",
+    "seconds": [
+     0.0506352090000064
+    ],
+    "speedup_first_run": 46.80087280768767,
+    "status": "tested",
+    "check": {
+     "small_graphs": {
+      "found": false,
+      "tried": {
+       "random": 40,
+       "directed": 40,
+       "compared": 80,
+       "errors": 0
+      },
+      "seconds": 1.4
+     },
+     "found": false,
+     "log": [],
+     "status": "tested",
+     "reasons": [],
+     "coverage": {
+      "graphs": 80,
+      "nonempty": 77,
+      "clauses": [
+       {
+        "query": "rewrite",
+        "clause": "MATCH (u:User)-[r:MODERATOR]->(otherUser:Stream)",
+        "matched": 77
+       },
+       {
+        "query": "original",
+        "clause": "MATCH (u:User)-[r:MODERATOR]->(otherUser:User)",
+        "matched": 77
+       }
+      ]
+     }
+    },
+    "verification": "tested"
+   }
+  ]
+ }
+]
