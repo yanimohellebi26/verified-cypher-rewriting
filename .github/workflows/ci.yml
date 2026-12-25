@@ -10,7 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     services:
-      neo4j:
+      target:
+        image: neo4j:5.26
+        env:
+          NEO4J_AUTH: none
+        ports: ["27687:7687"]
+        options: >-
+          --health-cmd "wget -qO- http://localhost:7474 || exit 1"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+      scratch:
         image: neo4j:5.26
         env:
           NEO4J_AUTH: none
@@ -23,7 +31,11 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install -e .[dev]
+      # Not editable: the tests run on the installed package.
+      - run: pip install .[dev,mcp]
       - run: pytest -q
+        env:
+          CYPHERTUNE_TEST_TARGET: bolt://127.0.0.1:27687
+          CYPHERTUNE_TEST_SCRATCH: bolt://127.0.0.1:27688
       # Every result shown on the demo page comes from the database, not from the page.
       - run: python pilot/export_demo.py --check
