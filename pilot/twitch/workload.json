@@ -1,0 +1,244 @@
+{
+ "counts": {
+  "queries": 1686,
+  "not_read_only_or_invalid": 0,
+  "failed": 0,
+  "timeout": 0,
+  "fast": 1640,
+  "too_many_rows": 5,
+  "slow": 41,
+  "slow_shapes": 34
+ },
+ "database": {
+  "nodes": 4680870,
+  "relationships": 10076938
+ },
+ "schema": "Graph schema (read from the database; only what is listed here may be assumed)\n\nNode kinds (label combinations present in the data) and property types\n- (Game): name (str)\n- (Language): name (str)\n- (Stream:User): createdAt (datetime), description (str), followers (int), id (str), name (str), total_view_count (int), url (str)\n- (Team): createdAt (datetime), id (str), name (str)\n- (User): name (str)\n\nRelationship types in their stored direction, with property types\n- (Stream)-[:PLAYS]->(Game)\n- (Stream)-[:HAS_LANGUAGE]->(Language)\n- (Stream|User)-[:MODERATOR]->(Stream)\n- (Stream|User)-[:CHATTER]->(Stream)\n- (Stream|User)-[:VIP]->(Stream)\n- (Stream)-[:HAS_TEAM]->(Team)\n\nNo cardinality is declared: a node may have any number of relationships of each type, including zero, several, and parallel relationships to the same node.\n\nIndexes\n- RANGE index on node Stream(name)\n- RANGE index on node Language(name)\n- RANGE index on node Team(id)\n- RANGE index on node User(name)\n- RANGE index on node Game(name)",
+ "queries": [
+  {
+   "instance_id": "instance_id_25450",
+   "question": "Name the first 3 users who are chatters in the most streams with different games.",
+   "cypher": "MATCH (u:User)-[:CHATTER]->(s:Stream)-[:PLAYS]->(g:Game) WITH u, count(DISTINCT g) AS gamesCount ORDER BY gamesCount DESC RETURN u.name LIMIT 3",
+   "scan_seconds": 13.9,
+   "rows": 3,
+   "id": "T01",
+   "plan": "ProduceResults `u.name` [rows=3 db_hits=0 est_rows=3]\n  Projection u.name AS `u.name` [rows=3 db_hits=3 est_rows=3]\n    Top gamesCount DESC LIMIT 3 [rows=3 db_hits=0 est_rows=3]\n      EagerAggregation u, count(DISTINCT g) ASC AS gamesCount [rows=3690003 db_hits=0 est_rows=3545.3]\n        Filter u:User [rows=15746301 db_hits=15746301 est_rows=12569191.3]\n          Expand(All) (s)<-[anon_0:CHATTER]-(u) [rows=15746301 db_hits=15778860 est_rows=12569191.3]\n            Filter s:Stream [rows=5696 db_hits=5696 est_rows=5696]\n              Expand(All) (g)<-[anon_1:PLAYS]-(s) [rows=5696 db_hits=6313 est_rows=5696]\n                NodeByLabelScan g:Game [rows=594 db_hits=595 est_rows=594]"
+  },
+  {
+   "instance_id": "instance_id_25757",
+   "question": "What are the names of the 3 users who chatter the most across different streams?",
+   "cypher": "MATCH (u:User)-[:CHATTER]->(s:Stream) WITH u, count(DISTINCT s) AS distinct_streams_chatted ORDER BY distinct_streams_chatted DESC LIMIT 3 RETURN u.name AS user_name, distinct_streams_chatted",
+   "scan_seconds": 10.102,
+   "rows": 3,
+   "id": "T02",
+   "plan": "ProduceResults user_name, distinct_streams_chatted [rows=3 db_hits=0 est_rows=3]\n  Projection u.name AS user_name [rows=3 db_hits=3 est_rows=3]\n    Top distinct_streams_chatted DESC LIMIT 3 [rows=3 db_hits=0 est_rows=3]\n      EagerAggregation u, count(DISTINCT s) ASC AS distinct_streams_chatted [rows=3690003 db_hits=0 est_rows=3165.2]\n        Filter u:User [rows=10018281 db_hits=10018281 est_rows=10018281]\n          Expand(All) (s)<-[anon_0:CHATTER]-(u) [rows=10018281 db_hits=10044110 est_rows=10018281]\n            NodeByLabelScan s:Stream [rows=4540 db_hits=4541 est_rows=4540]"
+  },
+  {
+   "instance_id": "instance_id_25521",
+   "question": "Name the top 5 users who have chatted in more than three streams.",
+   "cypher": "MATCH (u:User)-[:CHATTER]->(s:Stream) WITH u, count(DISTINCT s) AS streams_chatted_in WHERE streams_chatted_in > 3 RETURN u.name AS user_name, streams_chatted_in ORDER BY streams_chatted_in DESC LIMIT 5",
+   "scan_seconds": 9.947,
+   "rows": 5,
+   "id": "T03",
+   "plan": "ProduceResults user_name, streams_chatted_in [rows=5 db_hits=0 est_rows=5]\n  Projection u.name AS user_name [rows=5 db_hits=5 est_rows=5]\n    Top streams_chatted_in DESC LIMIT 5 [rows=5 db_hits=0 est_rows=5]\n      Filter streams_chatted_in > $autoint_0 [rows=664169 db_hits=0 est_rows=949.6]\n        EagerAggregation u, count(DISTINCT s) ASC AS streams_chatted_in [rows=3690003 db_hits=0 est_rows=3165.2]\n          Filter u:User [rows=10018281 db_hits=10018281 est_rows=10018281]\n            Expand(All) (s)<-[anon_0:CHATTER]-(u) [rows=10018281 db_hits=10044110 est_rows=10018281]\n              NodeByLabelScan s:Stream [rows=4540 db_hits=4541 est_rows=4540]"
+  },
+  {
+   "instance_id": "instance_id_25788",
+   "question": "How many users are chatters in more than one stream?",
+   "cypher": "MATCH (u:User)-[:CHATTER]->(s:Stream) WITH u, count(DISTINCT s) AS streams_count WHERE streams_count > 1 RETURN count(u) AS users_with_multiple_streams",
+   "scan_seconds": 9.709,
+   "rows": 1,
+   "id": "T04",
+   "plan": "ProduceResults users_with_multiple_streams [rows=1 db_hits=0 est_rows=1]\n  EagerAggregation count(u) AS users_with_multiple_streams [rows=1 db_hits=0 est_rows=1]\n    Filter streams_count > $autoint_0 [rows=3302152 db_hits=0 est_rows=949.6]\n      EagerAggregation u, count(DISTINCT s) ASC AS streams_count [rows=3690003 db_hits=0 est_rows=3165.2]\n        Filter u:User [rows=10018281 db_hits=10018281 est_rows=10018281]\n          Expand(All) (s)<-[anon_0:CHATTER]-(u) [rows=10018281 db_hits=10044110 est_rows=10018281]\n            NodeByLabelScan s:Stream [rows=4540 db_hits=4541 est_rows=4540]"
+  },
+  {
+   "instance_id": "instance_id_25753",
+   "question": "Which users are chatters in more than 3 different streams? List the top 5.",
+   "cypher": "MATCH (u:User)-[:CHATTER]->(s:Stream) WITH u, count(DISTINCT s) AS streams_count WHERE streams_count > 3 RETURN u.name, streams_count ORDER BY streams_count DESC LIMIT 5",
+   "scan_seconds": 9.615,
+   "rows": 5,
+   "id": "T05",
+   "plan": "ProduceResults `u.name`, streams_count [rows=5 db_hits=0 est_rows=5]\n  Projection u.name AS `u.name` [rows=5 db_hits=5 est_rows=5]\n    Top streams_count DESC LIMIT 5 [rows=5 db_hits=0 est_rows=5]\n      Filter streams_count > $autoint_0 [rows=664169 db_hits=0 est_rows=949.6]\n        EagerAggregation u, count(DISTINCT s) ASC AS streams_count [rows=3690003 db_hits=0 est_rows=3165.2]\n          Filter u:User [rows=10018281 db_hits=10018281 est_rows=10018281]\n            Expand(All) (s)<-[anon_0:CHATTER]-(u) [rows=10018281 db_hits=10044110 est_rows=10018281]\n              NodeByLabelScan s:Stream [rows=4540 db_hits=4541 est_rows=4540]"
+  },
+  {
+   "instance_id": "instance_id_25466",
+   "question": "Which users are chatters in the most streams, listing the first 5.",
+   "cypher": "MATCH (u:User)-[:CHATTER]->(s:Stream) WITH u, count(s) AS streams_count ORDER BY streams_count DESC LIMIT 5 RETURN u.name, streams_count",
+   "scan_seconds": 7.677,
+   "rows": 5,
+   "id": "T06",
+   "plan": "ProduceResults `u.name`, streams_count [rows=5 db_hits=0 est_rows=5]\n  Projection u.name AS `u.name` [rows=5 db_hits=5 est_rows=5]\n    Top streams_count DESC LIMIT 5 [rows=5 db_hits=0 est_rows=5]\n      EagerAggregation u, count(s) AS streams_count [rows=3690003 db_hits=0 est_rows=3165.2]\n        Filter u:User [rows=10018281 db_hits=10018281 est_rows=10018281]\n          Expand(All) (s)<-[anon_0:CHATTER]-(u) [rows=10018281 db_hits=10044110 est_rows=10018281]\n            NodeByLabelScan s:Stream [rows=4540 db_hits=4541 est_rows=4540]"
+  },
+  {
+   "instance_id": "instance_id_25552",
+   "question": "Which 3 users have chatted in the most streams and what are their names?",
+   "cypher": "MATCH (u:User)-[:CHATTER]->(s:Stream) WITH u, count(s) AS streams_chatted_in ORDER BY streams_chatted_in DESC LIMIT 3 RETURN u.name AS user_name, streams_chatted_in",
+   "scan_seconds": 7.579,
+   "rows": 3,
+   "id": "T07",
+   "plan": "ProduceResults user_name, streams_chatted_in [rows=3 db_hits=0 est_rows=3]\n  Projection u.name AS user_name [rows=3 db_hits=3 est_rows=3]\n    Top streams_chatted_in DESC LIMIT 3 [rows=3 db_hits=0 est_rows=3]\n      EagerAggregation u, count(s) AS streams_chatted_in [rows=3690003 db_hits=0 est_rows=3165.2]\n        Filter u:User [rows=10018281 db_hits=10018281 est_rows=10018281]\n          Expand(All) (s)<-[anon_0:CHATTER]-(u) [rows=10018281 db_hits=10044110 est_rows=10018281]\n            NodeByLabelScan s:Stream [rows=4540 db_hits=4541 est_rows=4540]"
+  },
+  {
+   "instance_id": "instance_id_37384",
+   "question": "Show the 3 streams with the most users as chatters.",
+   "cypher": "MATCH (s:Stream)<-[:CHATTER]-(u:User) RETURN s.name AS stream, count(u) AS chatter_count ORDER BY chatter_count DESC LIMIT 3",
+   "scan_seconds": 3.166,
+   "rows": 3,
+   "id": "T08",
+   "plan": "ProduceResults stream, chatter_count [rows=3 db_hits=0 est_rows=3]\n  Top chatter_count DESC LIMIT 3 [rows=3 db_hits=0 est_rows=3]\n    EagerAggregation cache[s.name] AS stream, count(u) AS chatter_count [rows=4538 db_hits=0 est_rows=3165.2]\n      Filter u:User [rows=10018281 db_hits=10018281 est_rows=10018281]\n        Expand(All) (s)<-[anon_0:CHATTER]-(u) [rows=10018281 db_hits=10044110 est_rows=10018281]\n          CacheProperties cache[s.name] [rows=4540 db_hits=4540 est_rows=4540]\n            NodeByLabelScan s:Stream [rows=4540 db_hits=4541 est_rows=4540]"
+  },
+  {
+   "instance_id": "instance_id_42932",
+   "question": "List the top 5 streams with the most chatters who are users.",
+   "cypher": "MATCH (s:Stream)<-[:CHATTER]-(u:User) WITH s, COUNT(u) AS chatterCount ORDER BY chatterCount DESC LIMIT 5 RETURN s.name AS streamName, chatterCount",
+   "scan_seconds": 2.842,
+   "rows": 5,
+   "id": "T09",
+   "plan": "ProduceResults streamName, chatterCount [rows=5 db_hits=0 est_rows=5]\n  Projection s.name AS streamName [rows=5 db_hits=5 est_rows=5]\n    Top chatterCount DESC LIMIT 5 [rows=5 db_hits=0 est_rows=5]\n      OrderedAggregation s, COUNT(u) AS chatterCount [rows=4538 db_hits=0 est_rows=3165.2]\n        Filter u:User [rows=10018281 db_hits=10018281 est_rows=10018281]\n          Expand(All) (s)<-[anon_0:CHATTER]-(u) [rows=10018281 db_hits=10044110 est_rows=10018281]\n            NodeByLabelScan s:Stream [rows=4540 db_hits=4541 est_rows=4540]"
+  },
+  {
+   "instance_id": "instance_id_43649",
+   "question": "Which 3 streams have the most chatter relationships?",
+   "cypher": "MATCH (s:Stream)<-[:CHATTER]-(u:User) WITH s, COUNT(u) AS chatterCount RETURN s.name AS streamName, chatterCount ORDER BY chatterCount DESC LIMIT 3",
+   "scan_seconds": 2.799,
+   "rows": 3,
+   "id": "T10",
+   "plan": "ProduceResults streamName, chatterCount [rows=3 db_hits=0 est_rows=3]\n  Projection s.name AS streamName [rows=3 db_hits=3 est_rows=3]\n    Top chatterCount DESC LIMIT 3 [rows=3 db_hits=0 est_rows=3]\n      OrderedAggregation s, COUNT(u) AS chatterCount [rows=4538 db_hits=0 est_rows=3165.2]\n        Filter u:User [rows=10018281 db_hits=10018281 est_rows=10018281]\n          Expand(All) (s)<-[anon_0:CHATTER]-(u) [rows=10018281 db_hits=10044110 est_rows=10018281]\n            NodeByLabelScan s:Stream [rows=4540 db_hits=4541 est_rows=4540]"
+  },
+  {
+   "instance_id": "instance_id_33773",
+   "question": "Find the streams that have a moderator who also moderates a stream with more than 10,000 followers.",
+   "cypher": "MATCH (s1)-[:MODERATOR]->(m), (s2)-[:MODERATOR]->(m) WHERE s2.followers > 10000 RETURN DISTINCT s1",
+   "scan_seconds": 2.775,
+   "rows": 4692,
+   "id": "T11",
+   "plan": "ProduceResults s1 [rows=4692 db_hits=11154 est_rows=53.3]\n  Distinct s1 [rows=4692 db_hits=0 est_rows=53.3]\n    Filter NOT anon_0 = anon_1 AND s2.followers > $autoint_0 [rows=9850 db_hits=391246 est_rows=56.1]\n      Expand(All) (m)<-[anon_1:MODERATOR]-(s2) [rows=420992 db_hits=574945 est_rows=189.0]\n        Expand(All) (s1)-[anon_0:MODERATOR]->(m) [rows=29746 db_hits=14572223 est_rows=29746]\n          AllNodesScan s1 [rows=4680870 db_hits=4680871 est_rows=4680870]"
+  },
+  {
+   "instance_id": "instance_id_43423",
+   "question": "What are the URLs of the first 3 streams with the most chatters?",
+   "cypher": "MATCH (s:Stream)<-[:CHATTER]-(u:User) WITH s, COUNT(u) AS chatterCount ORDER BY chatterCount DESC LIMIT 3 RETURN s.url",
+   "scan_seconds": 2.729,
+   "rows": 3,
+   "id": "T12",
+   "plan": "ProduceResults `s.url` [rows=3 db_hits=0 est_rows=3]\n  Projection s.url AS `s.url` [rows=3 db_hits=3 est_rows=3]\n    Top chatterCount DESC LIMIT 3 [rows=3 db_hits=0 est_rows=3]\n      OrderedAggregation s, COUNT(u) AS chatterCount [rows=4538 db_hits=0 est_rows=3165.2]\n        Filter u:User [rows=10018281 db_hits=10018281 est_rows=10018281]\n          Expand(All) (s)<-[anon_0:CHATTER]-(u) [rows=10018281 db_hits=10044110 est_rows=10018281]\n            NodeByLabelScan s:Stream [rows=4540 db_hits=4541 est_rows=4540]"
+  },
+  {
+   "instance_id": "instance_id_43533",
+   "question": "Which 3 users have moderated the most streams and users combined?",
+   "cypher": "MATCH (u:User)-[r:MODERATOR]->(s) WITH u, count(r) AS moderation_count ORDER BY moderation_count DESC LIMIT 3 RETURN u.name AS user, moderation_count",
+   "scan_seconds": 2.61,
+   "rows": 3,
+   "id": "T13",
+   "plan": "ProduceResults user, moderation_count [rows=3 db_hits=0 est_rows=3]\n  Projection u.name AS user [rows=3 db_hits=3 est_rows=3]\n    Top moderation_count DESC LIMIT 3 [rows=3 db_hits=0 est_rows=3]\n      EagerAggregation u, count(r) AS moderation_count [rows=21582 db_hits=0 est_rows=172.5]\n        Filter u:User [rows=29746 db_hits=29746 est_rows=29746]\n          Expand(All) (s)<-[r:MODERATOR]-(u) [rows=29746 db_hits=14594524 est_rows=29746]\n            AllNodesScan s [rows=4680870 db_hits=4680871 est_rows=4680870]"
+  },
+  {
+   "instance_id": "instance_id_25556",
+   "question": "Which 3 users have moderated the most streams and users combined?",
+   "cypher": "MATCH (u:User)-[:MODERATOR]->() WITH u, count(*) AS total_moderations ORDER BY total_moderations DESC LIMIT 3 RETURN u.name, total_moderations",
+   "scan_seconds": 2.554,
+   "rows": 3,
+   "id": "T14",
+   "plan": "ProduceResults `u.name`, total_moderations [rows=3 db_hits=0 est_rows=3]\n  Projection u.name AS `u.name` [rows=3 db_hits=3 est_rows=3]\n    Top total_moderations DESC LIMIT 3 [rows=3 db_hits=0 est_rows=3]\n      EagerAggregation u, count(*) AS total_moderations [rows=21582 db_hits=0 est_rows=172.5]\n        Filter u:User [rows=29746 db_hits=29746 est_rows=29746]\n          Expand(All) (anon_1)<-[anon_0:MODERATOR]-(u) [rows=29746 db_hits=14594524 est_rows=29746]\n            AllNodesScan anon_1 [rows=4680870 db_hits=4680871 est_rows=4680870]"
+  },
+  {
+   "instance_id": "instance_id_25634",
+   "question": "Find the top 5 users who moderate the highest number of other users.",
+   "cypher": "MATCH (u:User)-[:MODERATOR]->(moderated:User) WITH u, count(moderated) AS moderatedCount ORDER BY moderatedCount DESC LIMIT 5 RETURN u.name, moderatedCount",
+   "scan_seconds": 2.437,
+   "rows": 5,
+   "id": "T15",
+   "plan": "ProduceResults `u.name`, moderatedCount [rows=5 db_hits=0 est_rows=5]\n  Projection u.name AS `u.name` [rows=5 db_hits=5 est_rows=5]\n    Top moderatedCount DESC LIMIT 5 [rows=5 db_hits=0 est_rows=5]\n      OrderedAggregation u, count(moderated) AS moderatedCount [rows=21582 db_hits=0 est_rows=172.5]\n        Filter moderated:User [rows=29746 db_hits=29746 est_rows=29746]\n          Expand(All) (u)-[anon_0:MODERATOR]->(moderated) [rows=29746 db_hits=14565140 est_rows=29746]\n            NodeByLabelScan u:User [rows=4678779 db_hits=4678780 est_rows=4678779]"
+  },
+  {
+   "instance_id": "instance_id_36703",
+   "question": "What are the first 3 streams that have a chatter who is also a moderator?",
+   "cypher": "MATCH (s:Stream)<-[:CHATTER]-(u:User) WHERE exists{ (u)-[:MODERATOR]->(s) } RETURN s.name AS stream, s.url AS url LIMIT 3",
+   "scan_seconds": 2.437,
+   "rows": 3,
+   "id": "T16",
+   "plan": "ProduceResults stream, url [rows=3 db_hits=0 est_rows=0.0]\n  Projection cache[s.name] AS stream, cache[s.url] AS url [rows=3 db_hits=0 est_rows=0.0]\n    Limit 3 [rows=3 db_hits=0 est_rows=0.0]\n      Filter u:User [rows=3 db_hits=3 est_rows=0.0]\n        CacheProperties cache[s.name], cache[s.url] [rows=3 db_hits=6 est_rows=0.0]\n          SemiApply  [rows=3 db_hits=0 est_rows=0.0]\n            Expand(All) (s)<-[anon_0:CHATTER]-(u) [rows=1389625 db_hits=1390446 est_rows=10018281]\n              NodeByLabelScan s:Stream [rows=141 db_hits=142 est_rows=4540]\n            Expand(Into) (u)-[anon_1:MODERATOR]->(s) [rows=0 db_hits=8999454 est_rows=14.0]\n              Argument s, u [rows=1389625 db_hits=0 est_rows=10018281]"
+  },
+  {
+   "instance_id": "instance_id_43628",
+   "question": "Which 3 users have the most moderator relationships with other users?",
+   "cypher": "MATCH (u1:User)-[r:MODERATOR]->(u2:User) WITH u1, COUNT(r) AS moderator_count ORDER BY moderator_count DESC LIMIT 3 RETURN u1.name AS user, moderator_count",
+   "scan_seconds": 2.396,
+   "rows": 3,
+   "id": "T17",
+   "plan": "ProduceResults user, moderator_count [rows=3 db_hits=0 est_rows=3]\n  Projection u1.name AS user [rows=3 db_hits=3 est_rows=3]\n    Top moderator_count DESC LIMIT 3 [rows=3 db_hits=0 est_rows=3]\n      OrderedAggregation u1, COUNT(r) AS moderator_count [rows=21582 db_hits=0 est_rows=172.5]\n        Filter u2:User [rows=29746 db_hits=29746 est_rows=29746]\n          Expand(All) (u1)-[r:MODERATOR]->(u2) [rows=29746 db_hits=14565140 est_rows=29746]\n            NodeByLabelScan u1:User [rows=4678779 db_hits=4678780 est_rows=4678779]"
+  },
+  {
+   "instance_id": "instance_id_36955",
+   "question": "Find the top 5 users who moderate the highest number of other users.",
+   "cypher": "MATCH (u:User)-[:MODERATOR]->(otherUser:User) WITH u, count(otherUser) AS num_moderated_users ORDER BY num_moderated_users DESC LIMIT 5 RETURN u.name AS user, num_moderated_users",
+   "scan_seconds": 2.379,
+   "rows": 5,
+   "id": "T18",
+   "plan": "ProduceResults user, num_moderated_users [rows=5 db_hits=0 est_rows=5]\n  Projection u.name AS user [rows=5 db_hits=5 est_rows=5]\n    Top num_moderated_users DESC LIMIT 5 [rows=5 db_hits=0 est_rows=5]\n      OrderedAggregation u, count(otherUser) AS num_moderated_users [rows=21582 db_hits=0 est_rows=172.5]\n        Filter otherUser:User [rows=29746 db_hits=29746 est_rows=29746]\n          Expand(All) (u)-[anon_0:MODERATOR]->(otherUser) [rows=29746 db_hits=14565140 est_rows=29746]\n            NodeByLabelScan u:User [rows=4678779 db_hits=4678780 est_rows=4678779]"
+  },
+  {
+   "instance_id": "instance_id_36948",
+   "question": "Which 3 users have moderated the most streams and users combined?",
+   "cypher": "MATCH (u:User)-[:MODERATOR]->(s) WHERE s:Stream OR s:User WITH u, count(s) AS moderations RETURN u.name AS user, moderations ORDER BY moderations DESC LIMIT 3",
+   "scan_seconds": 2.376,
+   "rows": 3,
+   "id": "T19",
+   "plan": "ProduceResults user, moderations [rows=3 db_hits=0 est_rows=3]\n  Projection u.name AS user [rows=3 db_hits=3 est_rows=3]\n    Top moderations DESC LIMIT 3 [rows=3 db_hits=0 est_rows=3]\n      EagerAggregation u, count(s) AS moderations [rows=21582 db_hits=0 est_rows=211.2]\n        Filter u:User [rows=29746 db_hits=29746 est_rows=44619]\n          Expand(All) (s)<-[anon_0:MODERATOR]-(u) [rows=29746 db_hits=14587441 est_rows=44619]\n            UnionNodeByLabelsScan s:Stream|User [rows=4678779 db_hits=4683321 est_rows=4678783.4]"
+  },
+  {
+   "instance_id": "instance_id_24559",
+   "question": "Which 3 users have the most moderator relationships with other users?",
+   "cypher": "MATCH (u:User)-[:MODERATOR]->(:User) WITH u, count(*) AS moderator_count ORDER BY moderator_count DESC LIMIT 3 RETURN u.name, moderator_count",
+   "scan_seconds": 2.361,
+   "rows": 3,
+   "id": "T20",
+   "plan": "ProduceResults `u.name`, moderator_count [rows=3 db_hits=0 est_rows=3]\n  Projection u.name AS `u.name` [rows=3 db_hits=3 est_rows=3]\n    Top moderator_count DESC LIMIT 3 [rows=3 db_hits=0 est_rows=3]\n      OrderedAggregation u, count(*) AS moderator_count [rows=21582 db_hits=0 est_rows=172.5]\n        Filter anon_1:User [rows=29746 db_hits=29746 est_rows=29746]\n          Expand(All) (u)-[anon_0:MODERATOR]->(anon_1) [rows=29746 db_hits=14565140 est_rows=29746]\n            NodeByLabelScan u:User [rows=4678779 db_hits=4678780 est_rows=4678779]"
+  },
+  {
+   "instance_id": "instance_id_36665",
+   "question": "Which 3 users have the most moderator relationships with other users?",
+   "cypher": "MATCH (u:User)-[r:MODERATOR]->(otherUser:User) RETURN u.name AS user, count(r) AS num_moderator_relationships ORDER BY num_moderator_relationships DESC LIMIT 3",
+   "scan_seconds": 2.346,
+   "rows": 3,
+   "id": "T21",
+   "plan": "ProduceResults user, num_moderator_relationships [rows=3 db_hits=0 est_rows=3]\n  Top num_moderator_relationships DESC LIMIT 3 [rows=3 db_hits=0 est_rows=3]\n    EagerAggregation u.name AS user, count(r) AS num_moderator_relationships [rows=21582 db_hits=29746 est_rows=172.5]\n      Filter otherUser:User [rows=29746 db_hits=29746 est_rows=29746]\n        Expand(All) (u)-[r:MODERATOR]->(otherUser) [rows=29746 db_hits=14565140 est_rows=29746]\n          NodeByLabelScan u:User [rows=4678779 db_hits=4678780 est_rows=4678779]"
+  },
+  {
+   "instance_id": "instance_id_43537",
+   "question": "Find the top 5 users who moderate the highest number of other users.",
+   "cypher": "MATCH (u:User)-[:MODERATOR]->(otherUser:User) WITH u, COUNT(otherUser) AS moderatedUsersCount ORDER BY moderatedUsersCount DESC LIMIT 5 RETURN u.name AS userName, moderatedUsersCount",
+   "scan_seconds": 2.34,
+   "rows": 5,
+   "id": "T22",
+   "plan": "ProduceResults userName, moderatedUsersCount [rows=5 db_hits=0 est_rows=5]\n  Projection u.name AS userName [rows=5 db_hits=5 est_rows=5]\n    Top moderatedUsersCount DESC LIMIT 5 [rows=5 db_hits=0 est_rows=5]\n      OrderedAggregation u, COUNT(otherUser) AS moderatedUsersCount [rows=21582 db_hits=0 est_rows=172.5]\n        Filter otherUser:User [rows=29746 db_hits=29746 est_rows=29746]\n          Expand(All) (u)-[anon_0:MODERATOR]->(otherUser) [rows=29746 db_hits=14565140 est_rows=29746]\n            NodeByLabelScan u:User [rows=4678779 db_hits=4678780 est_rows=4678779]"
+  },
+  {
+   "instance_id": "instance_id_25534",
+   "question": "Which 3 users have the highest number of chatter relationships?",
+   "cypher": "MATCH (u:User) WITH u, count{(u)-[:CHATTER]->()} AS chatterCount ORDER BY chatterCount DESC LIMIT 3 RETURN u.name, chatterCount",
+   "scan_seconds": 2.201,
+   "rows": 3,
+   "id": "T23",
+   "plan": "ProduceResults `u.name`, chatterCount [rows=3 db_hits=0 est_rows=3]\n  Projection u.name AS `u.name` [rows=3 db_hits=3 est_rows=3]\n    Top chatterCount DESC LIMIT 3 [rows=3 db_hits=0 est_rows=3]\n      Projection getDegree((u)-[:CHATTER]->()) AS chatterCount [rows=4678779 db_hits=4678779 est_rows=4678779]\n        NodeByLabelScan u:User [rows=4678779 db_hits=4678780 est_rows=4678779]"
+  },
+  {
+   "instance_id": "instance_id_34151",
+   "question": "Find the stream with the most chatters.",
+   "cypher": "MATCH (s:Stream)<-[:CHATTER]-(u) WITH s, count(DISTINCT u) AS chatter_count RETURN s.id, chatter_count ORDER BY chatter_count DESC LIMIT 1",
+   "scan_seconds": 2.1,
+   "rows": 1,
+   "id": "T24",
+   "plan": "ProduceResults `s.id`, chatter_count [rows=1 db_hits=0 est_rows=1]\n  Projection s.id AS `s.id` [rows=1 db_hits=1 est_rows=1]\n    Top chatter_count DESC LIMIT 1 [rows=1 db_hits=0 est_rows=1]\n      OrderedAggregation s, count(DISTINCT u) AS chatter_count [rows=4538 db_hits=0 est_rows=3165.2]\n        Expand(All) (s)<-[anon_0:CHATTER]-(u) [rows=10018281 db_hits=10044110 est_rows=10018281]\n          NodeByLabelScan s:Stream [rows=4540 db_hits=4541 est_rows=4540]"
+  },
+  {
+   "instance_id": "instance_id_37114",
+   "question": "List the top 3 streams that have the most chatters.",
+   "cypher": "MATCH (s:Stream)<-[:CHATTER]-() RETURN s.name AS stream, s.url AS url, count(*) AS chatter_count ORDER BY chatter_count DESC LIMIT 3",
+   "scan_seconds": 1.931,
+   "rows": 3,
+   "id": "T25",
+   "plan": "ProduceResults stream, url, chatter_count [rows=3 db_hits=0 est_rows=3]\n  Top chatter_count DESC LIMIT 3 [rows=3 db_hits=0 est_rows=3]\n    EagerAggregation cache[s.name] AS stream, cache[s.url] AS url, count(*) AS chatter_count [rows=4538 db_hits=0 est_rows=3165.2]\n      Expand(All) (s)<-[anon_0:CHATTER]-(anon_1) [rows=10018281 db_hits=10044110 est_rows=10018281]\n        CacheProperties cache[s.name], cache[s.url] [rows=4540 db_hits=9080 est_rows=4540]\n          NodeByLabelScan s:Stream [rows=4540 db_hits=4541 est_rows=4540]"
+  }
+ ]
+}

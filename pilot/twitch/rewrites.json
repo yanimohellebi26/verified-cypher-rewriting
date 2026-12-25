@@ -1,0 +1,111 @@
+{
+ "T01": [
+  {"idea": "A user reaches at most (number of CHATTER) x (most games of one stream) games. The third best count among the 100 users with the most CHATTER gives a lower bound; users that cannot reach it are skipped.",
+   "query": "MATCH (s:Stream) WITH max(COUNT { (s)-[:PLAYS]->() }) AS m MATCH (u:User) WITH m, u, COUNT { (u)-[:CHATTER]->() } AS d WHERE d > 0 WITH m, u, d ORDER BY d DESC LIMIT 100 WITH m, COUNT { MATCH (u)-[:CHATTER]->(:Stream)-[:PLAYS]->(g:Game) RETURN DISTINCT g } AS c ORDER BY c DESC LIMIT 3 WITH m, min(c) AS t MATCH (u:User) WHERE COUNT { (u)-[:CHATTER]->() } * m >= t WITH u, COUNT { MATCH (u)-[:CHATTER]->(:Stream)-[:PLAYS]->(g:Game) RETURN DISTINCT g } AS gamesCount WHERE gamesCount > 0 WITH u, gamesCount ORDER BY gamesCount DESC LIMIT 3 RETURN u.name"},
+  {"idea": "Count the distinct games user by user instead of in one aggregation over all the paths.",
+   "query": "MATCH (u:User) WITH u, COUNT { MATCH (u)-[:CHATTER]->(:Stream)-[:PLAYS]->(g:Game) RETURN DISTINCT g } AS gamesCount WHERE gamesCount > 0 WITH u, gamesCount ORDER BY gamesCount DESC LIMIT 3 RETURN u.name"}
+ ],
+ "T02": [
+  {"idea": "The number of distinct streams is at most the degree. The third best count among the 100 highest degrees is a lower bound for the answer; only users whose degree reaches it are counted exactly.",
+   "query": "MATCH (u:User) WITH u, COUNT { (u)-[:CHATTER]->() } AS d WHERE d > 0 WITH u, d ORDER BY d DESC LIMIT 100 WITH COUNT { MATCH (u)-[:CHATTER]->(s:Stream) RETURN DISTINCT s } AS c ORDER BY c DESC LIMIT 3 WITH min(c) AS t MATCH (u:User) WHERE COUNT { (u)-[:CHATTER]->() } >= t WITH u, COUNT { MATCH (u)-[:CHATTER]->(s:Stream) RETURN DISTINCT s } AS distinct_streams_chatted ORDER BY distinct_streams_chatted DESC LIMIT 3 RETURN u.name AS user_name, distinct_streams_chatted"},
+  {"idea": "Count the distinct streams user by user, skipping users without any CHATTER relationship.",
+   "query": "MATCH (u:User) WHERE COUNT { (u)-[:CHATTER]->() } > 0 WITH u, COUNT { MATCH (u)-[:CHATTER]->(s:Stream) RETURN DISTINCT s } AS distinct_streams_chatted ORDER BY distinct_streams_chatted DESC LIMIT 3 RETURN u.name AS user_name, distinct_streams_chatted"}
+ ],
+ "T03": [
+  {"idea": "The degree is an upper bound of the number of distinct streams: users with at most 3 CHATTER relationships are dropped before the exact count.",
+   "query": "MATCH (u:User) WHERE COUNT { (u)-[:CHATTER]->() } > 3 WITH u, COUNT { MATCH (u)-[:CHATTER]->(s:Stream) RETURN DISTINCT s } AS streams_chatted_in WHERE streams_chatted_in > 3 WITH u, streams_chatted_in ORDER BY streams_chatted_in DESC LIMIT 5 RETURN u.name AS user_name, streams_chatted_in"},
+  {"idea": "Same, with a lower bound taken from the 100 users with the highest degree, so that few users need an exact count.",
+   "query": "MATCH (u:User) WITH u, COUNT { (u)-[:CHATTER]->() } AS d WHERE d > 3 WITH u, d ORDER BY d DESC LIMIT 100 WITH COUNT { MATCH (u)-[:CHATTER]->(s:Stream) RETURN DISTINCT s } AS c ORDER BY c DESC LIMIT 5 WITH min(c) AS t MATCH (u:User) WHERE COUNT { (u)-[:CHATTER]->() } >= t WITH u, COUNT { MATCH (u)-[:CHATTER]->(s:Stream) RETURN DISTINCT s } AS streams_chatted_in WHERE streams_chatted_in > 3 WITH u, streams_chatted_in ORDER BY streams_chatted_in DESC LIMIT 5 RETURN u.name AS user_name, streams_chatted_in"}
+ ],
+ "T04": [
+  {"idea": "Users with fewer than two CHATTER relationships cannot chat in two streams: the degree removes them before the exact count.",
+   "query": "MATCH (u:User) WHERE COUNT { (u)-[:CHATTER]->() } > 1 AND COUNT { MATCH (u)-[:CHATTER]->(s:Stream) RETURN DISTINCT s } > 1 RETURN count(u) AS users_with_multiple_streams"},
+  {"idea": "Aggregate only the relationships of users with a degree of at least two.",
+   "query": "MATCH (u:User) WHERE COUNT { (u)-[:CHATTER]->() } > 1 MATCH (u)-[:CHATTER]->(s:Stream) WITH u, count(DISTINCT s) AS streams_count WHERE streams_count > 1 RETURN count(u) AS users_with_multiple_streams"}
+ ],
+ "T05": [
+  {"idea": "The degree is an upper bound of the number of distinct streams: users with at most 3 CHATTER relationships are dropped before the exact count.",
+   "query": "MATCH (u:User) WHERE COUNT { (u)-[:CHATTER]->() } > 3 WITH u, COUNT { MATCH (u)-[:CHATTER]->(s:Stream) RETURN DISTINCT s } AS streams_count WHERE streams_count > 3 WITH u, streams_count ORDER BY streams_count DESC LIMIT 5 RETURN u.name, streams_count"},
+  {"idea": "Same, with a lower bound taken from the 100 users with the highest degree, so that few users need an exact count.",
+   "query": "MATCH (u:User) WITH u, COUNT { (u)-[:CHATTER]->() } AS d WHERE d > 3 WITH u, d ORDER BY d DESC LIMIT 100 WITH COUNT { MATCH (u)-[:CHATTER]->(s:Stream) RETURN DISTINCT s } AS c ORDER BY c DESC LIMIT 5 WITH min(c) AS t MATCH (u:User) WHERE COUNT { (u)-[:CHATTER]->() } >= t WITH u, COUNT { MATCH (u)-[:CHATTER]->(s:Stream) RETURN DISTINCT s } AS streams_count WHERE streams_count > 3 WITH u, streams_count ORDER BY streams_count DESC LIMIT 5 RETURN u.name, streams_count"}
+ ],
+ "T06": [
+  {"idea": "CHATTER always ends at a Stream, so count(s) is the degree of the user, read without expanding.",
+   "query": "MATCH (u:User) WITH u, COUNT { (u)-[:CHATTER]->() } AS streams_count WHERE streams_count > 0 WITH u, streams_count ORDER BY streams_count DESC LIMIT 5 RETURN u.name, streams_count"}
+ ],
+ "T07": [
+  {"idea": "CHATTER always ends at a Stream, so count(s) is the degree of the user, read without expanding.",
+   "query": "MATCH (u:User) WITH u, COUNT { (u)-[:CHATTER]->() } AS streams_chatted_in WHERE streams_chatted_in > 0 WITH u, streams_chatted_in ORDER BY streams_chatted_in DESC LIMIT 3 RETURN u.name AS user_name, streams_chatted_in"}
+ ],
+ "T08": [
+  {"idea": "Every source of CHATTER is a User, so the count per stream is its degree; streams that share a name are added up.",
+   "query": "MATCH (s:Stream) WITH s, COUNT { (s)<-[:CHATTER]-() } AS c WHERE c > 0 RETURN s.name AS stream, sum(c) AS chatter_count ORDER BY chatter_count DESC LIMIT 3"}
+ ],
+ "T09": [
+  {"idea": "Every source of CHATTER is a User, so the count per stream is its degree.",
+   "query": "MATCH (s:Stream) WITH s, COUNT { (s)<-[:CHATTER]-() } AS chatterCount WHERE chatterCount > 0 WITH s, chatterCount ORDER BY chatterCount DESC LIMIT 5 RETURN s.name AS streamName, chatterCount"}
+ ],
+ "T10": [
+  {"idea": "Every source of CHATTER is a User, so the count per stream is its degree.",
+   "query": "MATCH (s:Stream) WITH s, COUNT { (s)<-[:CHATTER]-() } AS chatterCount WHERE chatterCount > 0 RETURN s.name AS streamName, chatterCount ORDER BY chatterCount DESC LIMIT 3"}
+ ],
+ "T11": [
+  {"idea": "MODERATOR always ends at a Stream and only streams have followers: the two labels replace the scan of all nodes.",
+   "query": "MATCH (s1)-[:MODERATOR]->(m:Stream), (s2:Stream)-[:MODERATOR]->(m) WHERE s2.followers > 10000 RETURN DISTINCT s1"},
+  {"idea": "Start from the streams with more than 10,000 followers; the two relationships must stay different.",
+   "query": "MATCH (s2:Stream) WHERE s2.followers > 10000 MATCH (s2)-[r2:MODERATOR]->(m:Stream) MATCH (s1)-[r1:MODERATOR]->(m) WHERE r1 <> r2 RETURN DISTINCT s1"}
+ ],
+ "T12": [
+  {"idea": "Every source of CHATTER is a User, so the count per stream is its degree.",
+   "query": "MATCH (s:Stream) WITH s, COUNT { (s)<-[:CHATTER]-() } AS chatterCount WHERE chatterCount > 0 WITH s, chatterCount ORDER BY chatterCount DESC LIMIT 3 RETURN s.url"}
+ ],
+ "T13": [
+  {"idea": "MODERATOR always ends at a Stream: start from the few streams instead of all nodes.",
+   "query": "MATCH (u:User)-[r:MODERATOR]->(s:Stream) WITH u, count(r) AS moderation_count ORDER BY moderation_count DESC LIMIT 3 RETURN u.name AS user, moderation_count"}
+ ],
+ "T14": [
+  {"idea": "MODERATOR always ends at a Stream: start from the few streams instead of all nodes.",
+   "query": "MATCH (u:User)-[:MODERATOR]->(:Stream) WITH u, count(*) AS total_moderations ORDER BY total_moderations DESC LIMIT 3 RETURN u.name, total_moderations"}
+ ],
+ "T15": [
+  {"idea": "MODERATOR always ends at a Stream, which is also a User: start from the few streams.",
+   "query": "MATCH (u:User)-[:MODERATOR]->(moderated:Stream) WITH u, count(moderated) AS moderatedCount ORDER BY moderatedCount DESC LIMIT 5 RETURN u.name, moderatedCount"}
+ ],
+ "T16": [
+  {"idea": "There are far fewer MODERATOR than CHATTER relationships: start from the moderators of each stream, then look for their CHATTER relationships to it.",
+   "query": "MATCH (s:Stream)<-[:MODERATOR]-(u:User) WITH DISTINCT s, u MATCH (u)-[:CHATTER]->(s) RETURN s.name AS stream, s.url AS url LIMIT 3"}
+ ],
+ "T17": [
+  {"idea": "MODERATOR always ends at a Stream, which is also a User: start from the few streams.",
+   "query": "MATCH (u1:User)-[r:MODERATOR]->(u2:Stream) WITH u1, COUNT(r) AS moderator_count ORDER BY moderator_count DESC LIMIT 3 RETURN u1.name AS user, moderator_count"}
+ ],
+ "T18": [
+  {"idea": "MODERATOR always ends at a Stream, which is also a User: start from the few streams.",
+   "query": "MATCH (u:User)-[:MODERATOR]->(otherUser:Stream) WITH u, count(otherUser) AS num_moderated_users ORDER BY num_moderated_users DESC LIMIT 5 RETURN u.name AS user, num_moderated_users"}
+ ],
+ "T19": [
+  {"idea": "MODERATOR always ends at a Stream, so the OR is always true: start from the few streams.",
+   "query": "MATCH (u:User)-[:MODERATOR]->(s:Stream) WITH u, count(s) AS moderations RETURN u.name AS user, moderations ORDER BY moderations DESC LIMIT 3"}
+ ],
+ "T20": [
+  {"idea": "MODERATOR always ends at a Stream, which is also a User: start from the few streams.",
+   "query": "MATCH (u:User)-[:MODERATOR]->(:Stream) WITH u, count(*) AS moderator_count ORDER BY moderator_count DESC LIMIT 3 RETURN u.name, moderator_count"}
+ ],
+ "T21": [
+  {"idea": "MODERATOR always ends at a Stream, which is also a User: start from the few streams.",
+   "query": "MATCH (u:User)-[r:MODERATOR]->(otherUser:Stream) RETURN u.name AS user, count(r) AS num_moderator_relationships ORDER BY num_moderator_relationships DESC LIMIT 3"}
+ ],
+ "T22": [
+  {"idea": "MODERATOR always ends at a Stream, which is also a User: start from the few streams.",
+   "query": "MATCH (u:User)-[:MODERATOR]->(otherUser:Stream) WITH u, COUNT(otherUser) AS moderatedUsersCount ORDER BY moderatedUsersCount DESC LIMIT 5 RETURN u.name AS userName, moderatedUsersCount"}
+ ],
+ "T23": [],
+ "T24": [
+  {"idea": "The number of distinct chatters is at most the degree. The best count among the 10 streams with the highest degree is a lower bound; only streams whose degree reaches it are counted exactly.",
+   "query": "MATCH (s:Stream) WITH s, COUNT { (s)<-[:CHATTER]-() } AS d WHERE d > 0 WITH s, d ORDER BY d DESC LIMIT 10 WITH max(COUNT { MATCH (s)<-[:CHATTER]-(u) RETURN DISTINCT u }) AS t MATCH (s:Stream) WHERE COUNT { (s)<-[:CHATTER]-() } >= t WITH s, COUNT { MATCH (s)<-[:CHATTER]-(u) RETURN DISTINCT u } AS chatter_count RETURN s.id, chatter_count ORDER BY chatter_count DESC LIMIT 1"}
+ ],
+ "T25": [
+  {"idea": "The count per stream is its degree; streams that share a name and a URL are added up.",
+   "query": "MATCH (s:Stream) WITH s, COUNT { (s)<-[:CHATTER]-() } AS c WHERE c > 0 RETURN s.name AS stream, s.url AS url, sum(c) AS chatter_count ORDER BY chatter_count DESC LIMIT 3"}
+ ]
+}
