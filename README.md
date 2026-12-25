@@ -33,6 +33,19 @@ two cities, parallel relationships, a value exactly on a range boundary, or a re
 Counterexample graphs proposed by a language model and confirmed by execution caught all 18 held-out wrong rewrites,
 with no false alarm. See `pilot/FINDINGS_V.md` and `pilot/FINDINGS_V3.md`.
 
+Share of wrong rewrites caught, on the 18 of pilot 3 (written and frozen before the last two searches were run on them):
+
+| Check | Wrong rewrites caught | Correct rewrites rejected (of 6) |
+|---|---:|---:|
+| Same result on the target database (LDBC SF1, 5 bindings) | 10 of 18 | 0 |
+| 60 random graphs that conform to the schema | 10 of 18 | 0 |
+| 60 graphs built from the query patterns | 12 of 18 | 0 |
+| Random and pattern graphs together | 13 of 18 | 0 |
+| Graphs proposed by a model, confirmed by execution | **18 of 18** | 0 |
+
+Two models were tried for the last line, `gemini-3.8-flash` and `gpt-oss-120b`, with the same result. Every wrong
+rewrite in this set is a small edit of the original query. A rewrite that changes more of the query may be harder to catch.
+
 ## Install
 
 ```
