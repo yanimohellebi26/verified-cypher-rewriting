@@ -44,11 +44,11 @@ def run(session, text: str, params: dict, timeout: float) -> dict:
         res.consume()
         return {"ok": True, "rows": rows, "keys": keys, "seconds": time.perf_counter() - t0}
     except Exception as e:  # timeouts, syntax errors, memory limits
-        return {"ok": False, "error": f"{type(e).__name__}: {_short(e)}", "seconds": time.perf_counter() - t0,
+        return {"ok": False, "error": f"{type(e).__name__}: {short(e)}", "seconds": time.perf_counter() - t0,
                 "timeout": "TransactionTimedOut" in str(e) or "timed out" in str(e).lower()}
 
 
-def _short(e: Exception) -> str:
+def short(e: Exception) -> str:
     m = re.search(r"\{message: (.*?)\}", str(e), flags=re.S)
     return (m.group(1) if m else str(e))[:300]
 
@@ -66,7 +66,7 @@ def query_type(session, text: str) -> tuple[str | None, str | None]:
         summary = session.run("EXPLAIN " + text).consume()
         return summary.query_type, None
     except Exception as e:
-        return None, f"{type(e).__name__}: {_short(e)}"
+        return None, f"{type(e).__name__}: {short(e)}"
 
 
 def _walk(plan, depth=0, out=None):
@@ -101,7 +101,7 @@ def plan(session, text: str, params: dict, timeout: float, profile: bool) -> dic
         return {"ok": True, "kind": "PROFILE" if profile else "EXPLAIN", "text": "\n".join(lines[:80]),
                 "db_hits": total, "seconds": time.perf_counter() - t0}
     except Exception as e:
-        return {"ok": False, "error": f"{type(e).__name__}: {_short(e)}", "seconds": time.perf_counter() - t0}
+        return {"ok": False, "error": f"{type(e).__name__}: {short(e)}", "seconds": time.perf_counter() - t0}
 
 
 def indexes(session) -> str:

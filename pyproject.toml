@@ -12,7 +12,7 @@ authors = [{ name = "Yani Mohellebi" }]
 dependencies = ["neo4j>=5.20"]
 
 [project.optional-dependencies]
-mcp = ["mcp>=1.2"]
+mcp = ["mcp>=2,<3"]
 dev = ["pytest>=8"]
 bench = ["pandas>=2", "pyarrow>=15"]
 

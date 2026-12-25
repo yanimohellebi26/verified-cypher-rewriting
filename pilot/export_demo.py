@@ -3,7 +3,8 @@
     python pilot/export_demo.py            # writes demo/cases.json
     python pilot/export_demo.py --check    # replays and fails if a result differs from demo/cases.json (used in CI)
 
-Needs an empty scratch Neo4j database at CYPHERTUNE_SCRATCH (default bolt://127.0.0.1:27688). It is wiped before each graph.
+Needs an empty scratch Neo4j database at CYPHERTUNE_SCRATCH (default bolt://127.0.0.1:27688). It is wiped before each graph;
+a database that holds data and that CypherTune has never used is refused.
 """
 from __future__ import annotations
 
@@ -15,6 +16,7 @@ import sys
 os.environ["CYPHERTUNE_CASES"] = "m"
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import verif_pilot as v  # noqa: E402
+from cyphertune.verify import claim_scratch  # noqa: E402
 from neo4j import GraphDatabase  # noqa: E402
 
 DEMO = pathlib.Path(__file__).resolve().parents[1] / "demo" / "cases.json"
@@ -42,6 +44,7 @@ def main() -> int:
     found, out = verdicts(), []
     driver = GraphDatabase.driver(v.SCRATCH, auth=None)
     with driver.session() as s:
+        claim_scratch(None, s)
         for case in v.verif_cases.CASES:
             base, rewrite = v.resolve(case)
             entry = {"id": case["id"], "equivalent": case["kind"] == "pos", "note": case["note"], "base": base.strip(),

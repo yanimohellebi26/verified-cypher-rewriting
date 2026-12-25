@@ -2,12 +2,13 @@
 from __future__ import annotations
 
 import dataclasses
-import datetime as dt
 import json
 import math
 import random
 import statistics
 import time
+
+from verifier.llm_cex import LLMUnavailable, jsonable
 
 from . import db, rewrite, verify
 
@@ -27,11 +28,7 @@ class Config:
     max_verified: int = 3                         # candidates that go through small-graph verification
     profile_limit: float = 60.0                   # PROFILE the original only if it runs faster than this
     verify_all: bool = False                      # experiment mode: verify every candidate equal on the target database
-
-
-def jsonable(params: dict) -> str:
-    return json.dumps({k: (v.isoformat().replace("+00:00", "Z") if isinstance(v, (dt.datetime, dt.date)) else v)
-                       for k, v in params.items()}, default=str)
+    max_seconds: float | None = None              # total time; None = no limit
 
 
 def _fmt_s(x: float | None) -> str:
@@ -43,30 +40,59 @@ def _gmean(xs):
     return math.exp(sum(math.log(x) for x in xs) / len(xs)) if xs else None
 
 
-def paired_timing(session, a: str, b: str, bindings: list[dict], repeats: int, timeout: float, seed: int = 0) -> list[dict]:
-    """Warm, unprofiled, alternating executions in random order; median per binding."""
+class _OutOfTime(Exception):
+    pass
+
+
+def paired_timing(session, a: str, b: str, bindings: list[dict], repeats: int, timeout: float, seed: int = 0,
+                  deadline: float | None = None) -> list[dict]:
+    """Warm, unprofiled, alternating executions in random order; median per binding. Past `deadline`, one round only."""
     rng = random.Random(seed)
     out = []
     for p in bindings:
         db.run(session, a, p, timeout)
         db.run(session, b, p, timeout)
         ta, tb = [], []
-        for _ in range(repeats):
+        for i in range(repeats):
+            if i and deadline is not None and time.monotonic() > deadline:
+                break
             order = [("a", a), ("b", b)]
             rng.shuffle(order)
             for name, text in order:
                 r = db.run(session, text, p, timeout)
                 (ta if name == "a" else tb).append(r["seconds"] if r["ok"] else float("nan"))
         ma, mb = statistics.median(ta), statistics.median(tb)
-        out.append({"original_s": ma, "rewrite_s": mb, "speedup": ma / mb if mb > 0 else None})
+        out.append({"original_s": ma, "rewrite_s": mb, "speedup": ma / mb if mb > 0 and not math.isnan(ma) else None})
     return out
 
 
 def optimize(session, scratch_session, query: str, bindings: list[dict], schema_text: str, cfg: Config,
              log=print) -> dict:
     t_start = time.time()
+    verify.claim_scratch(session, scratch_session)
     report = {"query": query, "bindings": [jsonable(b) for b in bindings], "config": dataclasses.asdict(cfg),
               "candidates": [], "llm": {"calls": 0, "seconds": 0.0, "in": 0, "out": 0}}
+    try:
+        return _optimize(session, scratch_session, query, bindings, schema_text, cfg, log, report, t_start)
+    except LLMUnavailable as e:
+        report.update(status="llm unavailable", reason=str(e))
+    except _OutOfTime:
+        report.update(status="out of time", reason=f"the limit of {cfg.max_seconds:.0f} s was reached before a rewrite was verified")
+    report["seconds"] = round(time.time() - t_start, 1)
+    return report
+
+
+def _optimize(session, scratch_session, query, bindings, schema_text, cfg, log, report, t_start) -> dict:
+    deadline = time.monotonic() + cfg.max_seconds if cfg.max_seconds else None
+
+    def cap(seconds: float) -> float:
+        """`seconds`, or what is left of the total time."""
+        if deadline is None:
+            return seconds
+        left = deadline - time.monotonic()
+        if left <= 0:
+            raise _OutOfTime
+        return min(seconds, left)
 
     qt, err = db.query_type(session, query)
     if err or qt != "r":
@@ -76,7 +102,7 @@ def optimize(session, scratch_session, query: str, bindings: list[dict], schema_
     # 1. the original on every binding (results are the reference on the target database)
     orig = []
     for i, p in enumerate(bindings):
-        r = db.run(session, query, p, cfg.timeout)
+        r = db.run(session, query, p, cap(cfg.timeout))
         orig.append(r)
         log(f"original, binding {i}: " + (f"{_fmt_s(r['seconds'])}, {len(r['rows'])} rows" if r["ok"] else r["error"][:120]))
     if all(not r["ok"] and not r.get("timeout") for r in orig):
@@ -84,7 +110,7 @@ def optimize(session, scratch_session, query: str, bindings: list[dict], schema_
         return report
     t0 = orig[0]["seconds"] if orig[0]["ok"] else cfg.timeout
     profile = orig[0]["ok"] and t0 < cfg.profile_limit
-    pl = db.plan(session, query, bindings[0], cfg.timeout * 2, profile)
+    pl = db.plan(session, query, bindings[0], cap(cfg.timeout * 2), profile)
     report["original"] = {"seconds": [r["seconds"] if r["ok"] else None for r in orig],
                           "timeouts": [bool(r.get("timeout")) for r in orig], "rows": [len(r.get("rows") or []) for r in orig],
                           "plan_kind": pl.get("kind"), "db_hits": pl.get("db_hits")}
@@ -95,9 +121,10 @@ def optimize(session, scratch_session, query: str, bindings: list[dict], schema_
 
     feedback, verified, n = "", [], 0
     for rnd in range(cfg.rounds):
+        cap(1)
         log(f"round {rnd + 1}: asking {cfg.model} for {cfg.k} rewrites")
         cands, usage = rewrite.propose(cfg.model, schema_text, query, jsonable(bindings[0]), timing,
-                                       pl.get("kind", "EXPLAIN"), pl.get("text", pl.get("error", "")), cfg.k, feedback)
+                                       pl.get("kind", "EXPLAIN"), pl.get("text", pl.get("error", "")), cfg.k, feedback, deadline)
         log(f"  {len(cands)} candidate(s) received ({usage['calls']} call(s), {usage['seconds']:.0f} s)")
         for key in ("calls", "in", "out"):
             report["llm"][key] += usage[key]
@@ -121,8 +148,8 @@ def optimize(session, scratch_session, query: str, bindings: list[dict], schema_
                 rec["unchecked_bindings"] = unchecked     # the original did not finish: no reference result there
             for i, p in enumerate(bindings):
                 o = orig[i]
-                cap = cfg.timeout if not o["ok"] else min(cfg.timeout, max(10.0, 3 * o["seconds"]))
-                r = db.run(session, c["query"], p, cap)
+                limit = cfg.timeout if not o["ok"] else min(cfg.timeout, max(10.0, 3 * o["seconds"]))
+                r = db.run(session, c["query"], p, cap(limit))
                 if not r["ok"]:
                     verdict = "timeout" if r.get("timeout") else "error"
                     rec["reason"] = r["error"]
@@ -162,33 +189,31 @@ def optimize(session, scratch_session, query: str, bindings: list[dict], schema_
                              key=lambda r: -(r["speedup_first_run"] or 0))[:cfg.max_verified]
         for rec in pending:
             faster = rec["status"] == "candidate"
-            sg = verify.small_graphs(scratch_session, query, rec["query"], bindings, cfg.random_budget, cfg.directed_budget,
-                                     seed=rec["id"])
-            rec["small_graphs"] = sg
-            if sg["found"]:
-                rec["verification"] = "counterexample"
-                if faster:
-                    rec["status"] = "counterexample"
-                log(f"  {rec['id']}: COUNTEREXAMPLE ({sg['method']} graph, {len(sg['graph']['nodes'])} nodes)")
-                outcomes.append((rec["id"], rec, "a counterexample was found on a small graph: "
-                                 + json.dumps(sg["graph"])[:1200] + f" with parameters {sg['params']}"))
-                continue
-            lm = verify.llm_search(scratch_session, list(cfg.cex_models), query, rec["query"], bindings[0], cfg.cex_attempts)
-            rec["llm_search"] = lm
-            if lm["found"]:
-                rec["verification"] = "counterexample"
-                if faster:
-                    rec["status"] = "counterexample"
-                log(f"  {rec['id']}: COUNTEREXAMPLE proposed by {lm['method']} and confirmed by execution")
-                outcomes.append((rec["id"], rec, f"a counterexample was found: {lm.get('reason')}; graph "
-                                 + json.dumps(lm["graph"])[:1200]))
-                continue
-            rec["verification"] = "tested"
+            cap(1)
+            res = verify.check(scratch_session, query, rec["query"], bindings, cfg.random_budget, cfg.directed_budget,
+                               list(cfg.cex_models), cfg.cex_attempts, rec["id"], deadline)
+            if res["status"] == "tested" and len(rec.get("unchecked_bindings", [])) == len(bindings):
+                res.update(status="inconclusive", reasons=["the original query finished on no binding: the results were "
+                                                           "never compared on the target database"])
+            rec["check"] = res
+            rec["verification"] = res["status"]
             if faster:
-                rec["status"] = "tested"
+                rec["status"] = res["status"]
+            if res["found"]:
+                log(f"  {rec['id']}: COUNTEREXAMPLE ({res['method']} graph, {len(res['graph']['nodes'])} nodes)")
+                outcomes.append((rec["id"], rec, f"a counterexample was found on a small graph: {res.get('reason', '')} "
+                                 + json.dumps(res["graph"])[:1200] + f" with parameters {res['params']}"))
+                continue
+            if res["status"] == "inconclusive":
+                rec["reason"] = "; ".join(res["reasons"])
+                log(f"  {rec['id']}: inconclusive: {rec['reason'][:200]}")
+                outcomes.append((rec["id"], rec, f"could not be verified: {rec['reason'][:400]}"))
+                continue
+            if faster:
                 verified.append(rec)
-            log(f"  {rec['id']}: no counterexample ({sg['tried']['random']} random + {sg['tried']['directed']} directed "
-                f"graphs, {sum(x['attempts'] for x in lm['log'])} LLM proposals)")
+            log(f"  {rec['id']}: no counterexample ({res['small_graphs']['tried']['random']} random + "
+                f"{res['small_graphs']['tried']['directed']} directed graphs, "
+                f"{sum(x['compared'] for x in res['log'])} LLM proposals)")
         if verified:
             break
         feedback = "Your previous proposals and what happened to them:\n" + "\n".join(
@@ -198,19 +223,24 @@ def optimize(session, scratch_session, query: str, bindings: list[dict], schema_
     # 4. final timing and report
     if not verified:
         report.update(status="no verified rewrite", seconds=round(time.time() - t_start, 1))
+        unsure = [r for r in report["candidates"] if r.get("status") == "inconclusive"]
+        if unsure:
+            report.update(status="inconclusive", reason=f"{unsure[0]['id']} is faster, but {unsure[0]['reason']}")
         return report
     best = min(verified, key=lambda r: sum(r["seconds"]))
     log(f"timing {best['id']} against the original ({cfg.repeats} paired runs per binding)")
-    pt = paired_timing(session, query, best["query"], bindings, cfg.repeats, cfg.timeout)
-    speedups = [x["speedup"] for x in pt if x["speedup"] and not math.isnan(x["speedup"])]
+    pt = paired_timing(session, query, best["query"], bindings, cfg.repeats, cfg.timeout, deadline=deadline)
+    speedups = [x["speedup"] for x in pt]
     gain = statistics.mean([x["original_s"] - x["rewrite_s"] for x in pt if not math.isnan(x["original_s"])] or [0])
     elapsed = time.time() - t_start
     report.update(status="tested", chosen=best["id"], rewrite=best["query"], idea=best["idea"], timing=pt,
                   speedup=_gmean(speedups), seconds=round(elapsed, 1),
                   break_even_executions=(math.ceil(elapsed / gain) if gain > 0 else None),
-                  verification={"target_bindings": len(bindings), "target_verdict": best["target_verdict"],
-                                "small_graphs": best["small_graphs"]["tried"],
-                                "llm_proposals": sum(x["attempts"] for x in best["llm_search"]["log"])})
+                  verification={"target_bindings": len(bindings) - len(best.get("unchecked_bindings", [])),
+                                "target_verdict": best["target_verdict"],
+                                "small_graphs": best["check"]["small_graphs"]["tried"],
+                                "coverage": best["check"]["coverage"],
+                                "llm_proposals": sum(x["compared"] for x in best["check"]["log"])})
     return report
 
 
@@ -220,19 +250,27 @@ def markdown(report: dict) -> str:
         lines.append(f"Reason: {report['reason']}")
     if report["status"] == "tested":
         v = report["verification"]
-        lines += ["", f"Speed-up (geometric mean over {len(report['timing'])} binding(s), warm, paired): "
-                      f"**{report['speedup']:.1f}x**",
-                  f"Break-even: the optimisation took {report['seconds']:.0f} s; it pays off after "
-                  f"{report['break_even_executions']} execution(s).", "",
-                  "Verification: same result as the original on the target database for every binding "
-                  f"({v['target_verdict']}); no counterexample on {v['small_graphs']['random']} random and "
-                  f"{v['small_graphs']['directed']} query-directed small graphs, nor among {v['llm_proposals']} "
-                  "counterexamples proposed by a language model. This is testing, not a proof.", "",
+        timed = [t for t in report["timing"] if t["speedup"]]
+        cov = v["coverage"]
+        least = min((c["matched"] for c in cov["clauses"]), default=None)
+        lines += ["", f"Speed-up (geometric mean over {len(timed)} binding(s), warm, paired): "
+                      + (f"**{report['speedup']:.1f}x**" if timed else "not measured, the original did not finish"),
+                  f"Break-even: the optimisation took {report['seconds']:.0f} s; " + (
+                      f"it pays off after {report['break_even_executions']} execution(s)."
+                      if report["break_even_executions"] else "the time saved per execution was not measured."), "",
+                  f"Verification: same result as the original on the target database for {v['target_bindings']} of "
+                  f"{len(report['timing'])} binding(s) ({v['target_verdict']}); no counterexample on "
+                  f"{v['small_graphs']['compared']} small graphs ({v['small_graphs']['random']} random and "
+                  f"{v['small_graphs']['directed']} query-directed tried), nor among {v['llm_proposals']} "
+                  "counterexamples proposed by a language model. "
+                  f"The queries returned rows that depend on the graph on {cov['nonempty']} of {cov['graphs']} graphs"
+                  + (f"; the MATCH clause that matched least often did so on {least}" if least is not None else "")
+                  + ". This is testing, not a proof.", "",
                   f"Idea: {report['idea']}", "", "```cypher", report["rewrite"], "```", "",
                   "| binding | original | rewrite | speed-up |", "|---|---|---|---|"]
         for i, t in enumerate(report["timing"]):
             lines.append(f"| {i} | {_fmt_s(t['original_s'])} | {_fmt_s(t['rewrite_s'])} | "
-                         f"{t['speedup']:.1f}x |" if t["speedup"] else f"| {i} | {t['original_s']} | {t['rewrite_s']} | n/a |")
+                         f"{t['speedup']:.1f}x |" if t["speedup"] else f"| {i} | n/a | {_fmt_s(t['rewrite_s'])} | n/a |")
     lines += ["", "## Candidates", "", "| id | round | outcome | speed-up (first runs) | note |", "|---|---|---|---|---|"]
     for c in report["candidates"]:
         su = f"{c['speedup_first_run']:.1f}x" if c.get("speedup_first_run") else ""

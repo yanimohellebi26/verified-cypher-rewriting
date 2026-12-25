@@ -24,6 +24,7 @@ from neo4j import GraphDatabase, Query
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import harness as h  # noqa: E402
 from eval_rewrites import parse_candidates  # noqa: E402
+from cyphertune.verify import distinct_databases  # noqa: E402
 from verifier import graphs as G  # noqa: E402
 from verifier import schema_ldbc as S  # noqa: E402
 
@@ -208,6 +209,7 @@ def cmd_d5(a):
 
 def cmd_d6(a):
     from verifier import llm_cex
+    llm_cex.LOG = llm_cex.LOG or str(h.PILOT / "llm_calls.jsonl")
     llm_cex.run_cases(a, cases(a), SCRATCH, run_pair, write, witness_graph)
 
 
@@ -270,6 +272,7 @@ def cmd_d2(a):
     dst = GraphDatabase.driver(SCRATCH, auth=None)
     ddl = (h.ROOT / "third_party" / "ldbc_snb_bi" / "neo4j" / "ddl" / "indices.cypher").read_text(encoding="utf-8")
     with src.session() as ss, dst.session() as ds:
+        distinct_databases(ss, ds)
         for stmt in [x.strip() for x in ddl.split(";") if x.strip()]:
             try:
                 ds.run(stmt).consume()
