@@ -6,5 +6,8 @@ workload (https://github.com/ldbc/ldbc_snb_bi and https://github.com/ldbc/ldbc_s
 Council and its contributors. The queries are under the Apache License 2.0, the descriptions under CC BY 4.0.
 Modified copies: examples/ldbc, pilot/queries_light.md, pilot/queries_strong.md, pilot/rewrites, demo/cases.json.
 
+pilot/twitch/workload.json includes questions and queries from the Neo4j Text2Cypher (2024) dataset
+(https://huggingface.co/datasets/neo4j/text2cypher-2024v1), under the Apache License 2.0.
+
 The demo page includes the fonts Commissioner and IBM Plex Mono, under the SIL Open Font License 1.1
 (demo/fonts/OFL-Commissioner.txt and demo/fonts/OFL-IBMPlexMono.txt).

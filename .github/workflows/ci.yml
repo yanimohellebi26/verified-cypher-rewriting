@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main]
+    branches: [main, portfolio-upgrade]
   pull_request:
 permissions:
   contents: read
@@ -9,6 +9,15 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Three independent parts, each with its own two databases.
+    strategy:
+      fail-fast: false
+      matrix:
+        run:
+          - pytest -q tests/test_neo4j.py
+          - pytest -q --ignore=tests/test_neo4j.py
+          # Every result shown on the demo page comes from the database, not from the page.
+          - python pilot/export_demo.py --check
     services:
       target:
         image: neo4j:5.26
@@ -33,9 +42,7 @@ jobs:
           python-version: "3.12"
       # Not editable: the tests run on the installed package.
       - run: pip install .[dev,mcp]
-      - run: pytest -q
+      - run: ${{ matrix.run }}
         env:
           CYPHERTUNE_TEST_TARGET: bolt://127.0.0.1:27687
           CYPHERTUNE_TEST_SCRATCH: bolt://127.0.0.1:27688
-      # Every result shown on the demo page comes from the database, not from the page.
-      - run: python pilot/export_demo.py --check

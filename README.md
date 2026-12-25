@@ -46,6 +46,26 @@ Share of wrong rewrites caught, on the 18 of pilot 3 (written and frozen before 
 Two models were tried for the last line, `gemini-3.8-flash` and `gpt-oss-120b`, with the same result. Every wrong
 rewrite in this set is a small edit of the original query. A rewrite that changes more of the query may be harder to catch.
 
+## How much faster
+
+Pilot 4 took the 25 slowest queries, one per shape, that a public text-to-Cypher dataset contains for Neo4j's Twitch
+graph (4.7M nodes, 10.1M relationships). At most three rewrites per query were written by a coding assistant, frozen, then measured once
+through the normal checks:
+
+| | |
+|---|---:|
+| Queries with a kept rewrite at least 2x faster | 16 of 25 |
+| Geometric mean of the speed-ups, 17 kept rewrites | 77.7x |
+| Geometric mean over the 25 queries (1x when nothing is kept) | 19.3x |
+
+Two ideas explain 14 of the 17: starting from the few streams instead of all the nodes, and reading a node's degree instead
+of following its relationships. The rewrites do not come from the models that CypherTune calls, so this shows what
+rewriting can gain, not how good those models are. Every query, the rejected rewrites and the limits are in
+`pilot/FINDINGS_T.md`.
+
+One known weakness showed up there: when a query cuts tied rows with `WITH ... ORDER BY ... LIMIT`, a rewrite that keeps
+other tied rows is reported as a `counterexample`, although both answers are valid.
+
 ## Install
 
 ```
@@ -113,7 +133,7 @@ starting new work after 900 seconds (`CYPHERTUNE_MCP_SECONDS`).
 |---|---|
 | `cyphertune/` | CLI, optimisation loop, schema introspection, MCP server |
 | `verifier/` | small-graph generators (random, query-directed), LLM counterexample search, result comparison |
-| `pilot/` | the first three pilots: pre-registrations, queries, raw results and findings |
+| `pilot/` | the four pilots: pre-registrations, queries, raw results and findings |
 | `demo/` | the demo page |
 | `tests/` | unit tests, and end-to-end tests on two Neo4j databases with a fake language model |
 
@@ -135,6 +155,7 @@ CYPHERTUNE_TEST_TARGET=bolt://127.0.0.1:27687 CYPHERTUNE_TEST_SCRATCH=bolt://127
 | 1 | How much does the wording of a Cypher query change its speed on LDBC SNB BI? | `pilot/FINDINGS.md` |
 | 2 | How many wrong rewrites does each check let through? | `pilot/FINDINGS_V.md` |
 | 3 | Do query-directed and model-proposed graphs do better on cases written beforehand? | `pilot/FINDINGS_V3.md` |
+| 4 | Does rewriting also speed up slow queries on another graph than LDBC SNB? | `pilot/FINDINGS_T.md` |
 
 The 24 cases of pilot 3 were frozen before the detectors existed. `pilot/PREREGISTRATION_V3.sha256` holds their hash
 (computed on Windows line endings: `sed 's/$/\r/' pilot/verif_cases_m.py | sha256sum`). The detectors have been improved

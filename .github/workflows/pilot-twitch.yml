@@ -1,0 +1,68 @@
+name: Pilot 4 (Twitch)
+# Measures the frozen rewrites, or selects the slow queries again when "select" is ticked.
+on:
+  workflow_dispatch:
+    inputs:
+      select:
+        description: Select the slow queries instead of measuring the rewrites
+        type: boolean
+        default: false
+  push:
+    branches: [portfolio-upgrade]
+    paths: [pilot/twitch/rewrites.json]
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    # One machine per part: a query and its rewrites are always timed on the same machine, with nothing else running.
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(inputs.select && '["select"]' || '["1/5", "2/5", "3/5", "4/5", "5/5"]') }}
+    env:
+      DUMP: https://media.githubusercontent.com/media/neo4j-graph-examples/twitch/30c706ecd2a1d7ad4564cdc05da8e34842a4a61b/data/twitch-50.dump
+      DUMP_SHA256: bb0eed2e8901158db2472d2cbe3a9b5ffc6388b934496563cdadd44a82f26631
+      T2C: https://huggingface.co/datasets/neo4j/text2cypher-2024v1/resolve/d9f15541ab2f99a0f54797a0109b50663554f512/data
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install .[bench]
+      - name: Load the Twitch graph
+        run: |
+          mkdir -p data/dump data/neo4j
+          curl -fsSL --retry 3 -o data/dump/neo4j.dump "$DUMP"
+          echo "$DUMP_SHA256  data/dump/neo4j.dump" | sha256sum -c
+          chmod -R a+rwX data
+          docker run --rm -v "$PWD/data/neo4j:/data" -v "$PWD/data/dump:/dump" neo4j:5.26 \
+            neo4j-admin database load neo4j --from-path=/dump --overwrite-destination=true
+          docker run -d --name target -p 127.0.0.1:27687:7687 -v "$PWD/data/neo4j:/data" -e NEO4J_AUTH=none \
+            -e NEO4J_server_memory_heap_initial__size=4G -e NEO4J_server_memory_heap_max__size=4G \
+            -e NEO4J_server_memory_pagecache_size=4G neo4j:5.26
+          docker run -d --name scratch -p 127.0.0.1:27688:7687 -e NEO4J_AUTH=none \
+            -e NEO4J_server_memory_heap_max__size=1G -e NEO4J_server_memory_pagecache_size=256M neo4j:5.26
+          for c in target scratch; do
+            timeout 180 bash -c "until docker exec $c cypher-shell 'RETURN 1' >/dev/null 2>&1; do sleep 2; done"
+          done
+      - name: Select the slow queries
+        if: matrix.part == 'select'
+        run: |
+          curl -fsSL --retry 3 -o data/train.parquet "$T2C/train-00000-of-00001.parquet"
+          curl -fsSL --retry 3 -o data/test.parquet "$T2C/test-00000-of-00001.parquet"
+          python pilot/twitch.py select --parquet data/train.parquet data/test.parquet
+      - name: Measure the frozen rewrites
+        if: matrix.part != 'select'
+        run: |
+          rm -f pilot/twitch/results-*.json
+          python pilot/twitch.py run --part ${{ matrix.part }}
+          python pilot/twitch.py report | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: failure()
+        run: docker logs --tail 80 target
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: twitch-${{ strategy.job-index }}
+          path: pilot/twitch/
