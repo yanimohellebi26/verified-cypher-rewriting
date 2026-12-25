@@ -1,7 +1,7 @@
 """Pilot 4: the speed-up on a second dataset, the public Twitch graph of Neo4j (protocol: PREREGISTRATION_T.md).
 
     python pilot/twitch.py select --parquet data/train.parquet data/test.parquet    # writes pilot/twitch/workload.json
-    python pilot/twitch.py run                                                      # writes pilot/twitch/results.json
+    python pilot/twitch.py run                                                      # writes pilot/twitch/results-1.json
     python pilot/twitch.py report
 
 `run` sends the frozen rewrites of pilot/twitch/rewrites.json through the optimisation loop of CypherTune, in the place
@@ -99,7 +99,8 @@ def cmd_select(a, session):
 
 
 def cmd_run(a, session):
-    work, frozen = load("workload.json")["queries"], load("rewrites.json")
+    part, parts = map(int, a.part.split("/"))        # each part runs on its own machine; pairs are never split
+    work, frozen = load("workload.json")["queries"][part - 1::parts], load("rewrites.json")
     schema = read_schema(session)
     out = []
     with GraphDatabase.driver(a.scratch_uri, auth=None, notifications_min_severity="OFF") as drv, drv.session() as scratch:
@@ -116,11 +117,14 @@ def cmd_run(a, session):
             print(f"=== {w['id']}: {rep['status']}, {rep.get('speedup')}, {time.time() - t0:.0f} s", flush=True)
             out.append({"id": w["id"], **{k: rep.get(k) for k in ("status", "reason", "chosen", "speedup", "timing", "original",
                                                                 "verification", "candidates")}})
-            save("results.json", out)
+            save(f"results-{part}.json", out)
 
 
 def cmd_report(a, session=None):
-    work, res = {w["id"]: w for w in load("workload.json")["queries"]}, load("results.json")
+    work = {w["id"]: w for w in load("workload.json")["queries"]}
+    res = sorted((r for f in DIR.glob("results-*.json") for r in load(f.name)), key=lambda r: r["id"])
+    if [r["id"] for r in res] != sorted(work):
+        print("incomplete: no result for " + ", ".join(sorted(set(work) - {r["id"] for r in res})) + "\n")
     print("| Query | Original | Rewrite | Speed-up | Outcome |\n|---|---:|---:|---:|---|")
     gains = []
     for r in res:
@@ -145,7 +149,7 @@ if __name__ == "__main__":
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("select")
     p.add_argument("--parquet", nargs="+", required=True)
-    sub.add_parser("run")
+    sub.add_parser("run").add_argument("--part", default="1/1", metavar="I/N", help="every N-th query, starting at the I-th")
     sub.add_parser("report")
     args = ap.parse_args()
     if args.cmd == "report":
